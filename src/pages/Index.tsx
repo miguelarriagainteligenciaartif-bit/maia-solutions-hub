@@ -42,7 +42,7 @@ const Index = () => {
               <img
                 src="/lovable-uploads/623caa80-1d1e-4950-867b-6a9dc84ab310.png"
                 alt="MAIA Logo - Inteligencia Artificial"
-                className="w-48 h-48 object-contain animate-glow-pulse rounded-full"
+                className="w-64 h-64 object-contain animate-glow-pulse rounded-full"
                 onError={(e) => {
                   // Fallback placeholder if image doesn't load
                   const target = e.target as HTMLImageElement;
@@ -51,16 +51,12 @@ const Index = () => {
                 }}
               />
               {/* Fallback placeholder */}
-              <div className="hidden w-48 h-48 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center animate-glow-pulse">
-                <Brain className="w-24 h-24 text-primary-foreground" />
+              <div className="hidden w-64 h-64 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center animate-glow-pulse">
+                <Brain className="w-32 h-32 text-primary-foreground" />
               </div>
             </div>
           </div>
 
-          {/* Brand Title */}
-          <h1 className="text-6xl md:text-8xl font-montserrat font-bold text-foreground tracking-tight">
-            MAIA
-          </h1>
 
           {/* Subtitle */}
           <p className="text-xl md:text-2xl font-open-sans text-muted-foreground max-w-3xl mx-auto leading-relaxed">
