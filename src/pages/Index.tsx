@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Brain, Zap, ArrowUp } from 'lucide-react';
+import { Brain } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import BrainNetworkIcon from '@/components/icons/BrainNetworkIcon';
+import ChartGearIcon from '@/components/icons/ChartGearIcon';
+import GridArrowIcon from '@/components/icons/GridArrowIcon';
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState('hero');
@@ -92,9 +95,7 @@ const Index = () => {
               onClick={() => navigate('/agentes')}
             >
               <div className="flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Brain className="w-8 h-8 text-primary stroke-2" />
-                </div>
+                <BrainNetworkIcon />
               </div>
               <h3 className="text-2xl font-montserrat font-semibold text-foreground">
                 Agentes IA coordinados
@@ -107,9 +108,7 @@ const Index = () => {
             {/* Service 2: Optimización inteligente */}
             <div className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300">
               <div className="flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Zap className="w-8 h-8 text-primary stroke-2" />
-                </div>
+                <ChartGearIcon />
               </div>
               <h3 className="text-2xl font-montserrat font-semibold text-foreground">
                 Optimización inteligente
@@ -122,9 +121,7 @@ const Index = () => {
             {/* Service 3: Escalabilidad real */}
             <div className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300">
               <div className="flex justify-center">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                  <ArrowUp className="w-8 h-8 text-primary stroke-2" />
-                </div>
+                <GridArrowIcon />
               </div>
               <h3 className="text-2xl font-montserrat font-semibold text-foreground">
                 Escalabilidad real
