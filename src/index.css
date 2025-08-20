@@ -135,4 +135,24 @@ All colors MUST be HSL.
     box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
     transform: translateY(-2px);
   }
+
+  /* MAIA watermark */
+  .maia-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: 768px) {
+    .maia-watermark {
+      width: 60vw;
+      height: 60vw;
+    }
+  }
 }

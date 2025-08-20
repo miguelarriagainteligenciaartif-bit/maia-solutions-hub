@@ -58,7 +58,16 @@ const AgentsGallery = () => {
   ];
 
   return (
-    <div className="min-h-screen agents-bg">
+    <div className="min-h-screen agents-bg relative">
+      {/* MAIA Watermark */}
+      <div className="maia-watermark">
+        <img
+          src="/lovable-uploads/623caa80-1d1e-4950-867b-6a9dc84ab310.png"
+          alt=""
+          className="w-full h-full object-contain"
+        />
+      </div>
+
       {/* Header */}
       <header className="py-8 px-6 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
