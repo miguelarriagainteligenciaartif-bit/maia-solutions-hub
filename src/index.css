@@ -96,3 +96,43 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  /* Agents gallery background gradient */
+  .agents-bg {
+    background: linear-gradient(to bottom, hsl(var(--background)), hsl(211 50% 98%));
+  }
+
+  /* Agent card image filter for unified futuristic look */
+  .agent-image {
+    filter: sepia(10%) saturate(120%) hue-rotate(200deg) brightness(105%) contrast(110%);
+    transition: all 0.3s ease;
+  }
+
+  /* Agent card hover effects */
+  .agent-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+  }
+
+  .agent-card:hover {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+  }
+
+  .agent-card:hover .agent-title {
+    font-weight: 700;
+  }
+
+  /* Sticky button with glow effect */
+  .sticky-button {
+    position: sticky;
+    bottom: 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .sticky-button:hover {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+    transform: translateY(-2px);
+  }
+}

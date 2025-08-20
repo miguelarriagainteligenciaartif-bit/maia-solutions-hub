@@ -58,9 +58,9 @@ const AgentsGallery = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen agents-bg">
       {/* Header */}
-      <header className="py-8 px-6 border-b border-border">
+      <header className="py-8 px-6 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
           <Button
             onClick={() => navigate('/')}
@@ -89,18 +89,19 @@ const AgentsGallery = () => {
             {agents.map((agent) => (
               <Card 
                 key={agent.id} 
-                className="overflow-hidden hover:shadow-lg transition-shadow duration-300 bg-card border border-border"
+                className="agent-card overflow-hidden bg-card/90 backdrop-blur-sm cursor-pointer"
+                data-agent-id={agent.id}
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={agent.image}
                     alt={agent.alt}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    className="agent-image w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 
                 <CardHeader className="pb-4">
-                  <CardTitle className="text-xl font-montserrat font-semibold text-foreground">
+                  <CardTitle className="agent-title text-xl font-montserrat font-semibold text-foreground transition-all duration-300">
                     {agent.title}
                   </CardTitle>
                 </CardHeader>
@@ -122,7 +123,7 @@ const AgentsGallery = () => {
           <Button
             onClick={() => navigate('/')}
             size="lg"
-            className="text-lg px-8 py-6 font-montserrat font-semibold hover:scale-105 transition-transform duration-200 mb-8"
+            className="sticky-button text-lg px-8 py-6 font-montserrat font-semibold mb-8"
           >
             Volver a MAIA
           </Button>
