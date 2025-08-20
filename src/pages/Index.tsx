@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Brain, Zap, ArrowUp } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState('hero');
+  const navigate = useNavigate();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -85,7 +87,10 @@ const Index = () => {
           {/* Services Grid */}
           <div className="grid md:grid-cols-3 gap-12 mb-20">
             {/* Service 1: Agentes IA coordinados */}
-            <div className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300">
+            <div 
+              className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300 cursor-pointer hover:scale-105 transition-transform"
+              onClick={() => navigate('/agentes')}
+            >
               <div className="flex justify-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                   <Brain className="w-8 h-8 text-primary stroke-2" />
