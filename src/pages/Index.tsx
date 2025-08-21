@@ -23,7 +23,7 @@ const Index = () => {
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-16 h-16 object-contain"
+              className="w-32 h-32 object-contain"
             />
           </div>
 
