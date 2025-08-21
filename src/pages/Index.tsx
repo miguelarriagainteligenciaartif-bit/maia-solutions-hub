@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
-import aiAgentsImage from '@/assets/ai-agents-futuristic.jpg';
+import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 
 const Index = () => {
   return (
@@ -80,7 +80,7 @@ const Index = () => {
               <div className="relative">
                 <img
                   src={aiAgentsImage}
-                  alt="Agentes de IA trabajando en equipo en un entorno futurista"
+                  alt="Humanos y agentes de IA colaborando en un entorno moderno y profesional"
                   className="w-full h-auto rounded-2xl shadow-2xl"
                 />
                 {/* Overlay glow effect */}
