@@ -1,159 +1,96 @@
-import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Brain } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import BrainNetworkIcon from '@/components/icons/BrainNetworkIcon';
-import ChartGearIcon from '@/components/icons/ChartGearIcon';
-import GridArrowIcon from '@/components/icons/GridArrowIcon';
+import { Check } from 'lucide-react';
+import aiAgentsImage from '@/assets/ai-agents-futuristic.jpg';
 
 const Index = () => {
-  const [activeSection, setActiveSection] = useState('hero');
-  const navigate = useNavigate();
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const heroSection = document.getElementById('hero');
-      const servicesSection = document.getElementById('services');
-      
-      if (heroSection && servicesSection) {
-        const scrollPosition = window.scrollY + window.innerHeight / 2;
-        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
-        
-        if (scrollPosition < heroBottom) {
-          setActiveSection('hero');
-        } else {
-          setActiveSection('services');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section id="hero" className="min-h-screen flex flex-col items-center justify-center px-6 py-20">
-        <div className="text-center max-w-4xl mx-auto space-y-12">
-          {/* Logo with Animation */}
-          <div className="flex justify-center">
-            <div className="relative">
-              <img
-                src="/lovable-uploads/623caa80-1d1e-4950-867b-6a9dc84ab310.png"
-                alt="MAIA Logo - Inteligencia Artificial"
-                className="w-64 h-64 object-contain animate-glow-pulse rounded-full"
-                onError={(e) => {
-                  // Fallback placeholder if image doesn't load
-                  const target = e.target as HTMLImageElement;
-                  target.style.display = 'none';
-                  target.nextElementSibling?.classList.remove('hidden');
-                }}
-              />
-              {/* Fallback placeholder */}
-              <div className="hidden w-64 h-64 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center animate-glow-pulse">
-                <Brain className="w-32 h-32 text-primary-foreground" />
-              </div>
-            </div>
+    <div className="min-h-screen bg-maia-gradient relative overflow-hidden">
+      {/* Animated floating balls */}
+      <div className="floating-balls">
+        <div className="floating-ball ball-1"></div>
+        <div className="floating-ball ball-2"></div>
+        <div className="floating-ball ball-3"></div>
+        <div className="floating-ball ball-4"></div>
+        <div className="floating-ball ball-5"></div>
+        <div className="floating-ball ball-6"></div>
+      </div>
+
+      {/* Fixed Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          {/* Logo */}
+          <div className="flex items-center space-x-2">
+            <img
+              src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
+              alt="MAIA Logo"
+              className="w-10 h-10 object-contain"
+            />
+            <span className="text-2xl font-bold text-maia-blue">MAIA</span>
           </div>
-
-
-          {/* Subtitle */}
-          <p className="text-xl md:text-2xl font-open-sans text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Inteligencia Artificial que multiplica tu tiempo y tu negocio.
-          </p>
 
           {/* CTA Button */}
-          <Button
-            onClick={() => scrollToSection('services')}
-            size="lg"
-            className="text-lg px-8 py-6 font-montserrat font-semibold hover:scale-105 transition-transform duration-200"
-          >
-            Descubre cómo
+          <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+            Solicita tu demo gratuita
           </Button>
         </div>
-      </section>
+      </header>
 
-      {/* Services Section */}
-      <section id="services" className="min-h-screen py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Title */}
-          <h2 className="text-4xl md:text-5xl font-montserrat font-bold text-center text-foreground mb-20">
-            Lo que ofrecemos
-          </h2>
-
-          {/* Services Grid */}
-          <div className="grid md:grid-cols-3 gap-12 mb-20">
-            {/* Service 1: Agentes IA coordinados */}
-            <div 
-              className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300 cursor-pointer hover:scale-105 transition-transform"
-              onClick={() => navigate('/agentes')}
-            >
-              <div className="flex justify-center">
-                <BrainNetworkIcon />
-              </div>
-              <h3 className="text-2xl font-montserrat font-semibold text-foreground">
-                Agentes IA coordinados
-              </h3>
-              <p className="font-open-sans text-muted-foreground leading-relaxed">
-                Automatizamos procesos, atención y ventas con agentes que trabajan 24/7 y se comunican entre sí.
+      {/* Hero Section */}
+      <section className="pt-24 pb-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+            {/* Left Column - Text */}
+            <div className="space-y-8 z-10 relative">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-maia-blue leading-tight">
+                La nueva era del trabajo: agentes de IA que potencian tu negocio como nunca antes.
+              </h1>
+              
+              <p className="text-xl md:text-2xl text-gray-700 font-medium">
+                Con MAIA, la inteligencia artificial se convierte en tu mejor equipo.
               </p>
+
+              {/* Benefits List */}
+              <div className="space-y-4">
+                {[
+                  'Automatiza tareas complejas de principio a fin.',
+                  'Reduce costes operativos hasta un 80%.',
+                  'Procesa datos y ejecuta acciones en segundos.',
+                  'Libera a tu equipo de tareas repetitivas.',
+                  'Se integra fácilmente con tus sistemas actuales.'
+                ].map((benefit, index) => (
+                  <div key={index} className="flex items-center space-x-3">
+                    <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 text-lg">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Main CTA Button */}
+              <Button 
+                size="lg" 
+                className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+              >
+                🚀 Obtén tu Agente de IA
+              </Button>
             </div>
 
-            {/* Service 2: Optimización inteligente */}
-            <div className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300">
-              <div className="flex justify-center">
-                <ChartGearIcon />
+            {/* Right Column - Image */}
+            <div className="relative z-10">
+              <div className="relative">
+                <img
+                  src={aiAgentsImage}
+                  alt="Agentes de IA trabajando en equipo en un entorno futurista"
+                  className="w-full h-auto rounded-2xl shadow-2xl"
+                />
+                {/* Overlay glow effect */}
+                <div className="absolute inset-0 rounded-2xl bg-maia-blue/10 opacity-50"></div>
               </div>
-              <h3 className="text-2xl font-montserrat font-semibold text-foreground">
-                Optimización inteligente
-              </h3>
-              <p className="font-open-sans text-muted-foreground leading-relaxed">
-                Decisiones basadas en datos: dashboards, alertas y mejora continua para ahorrar tiempo y costes.
-              </p>
             </div>
-
-            {/* Service 3: Escalabilidad real */}
-            <div className="text-center space-y-6 p-8 rounded-lg bg-card border border-border hover:shadow-lg transition-shadow duration-300">
-              <div className="flex justify-center">
-                <GridArrowIcon />
-              </div>
-              <h3 className="text-2xl font-montserrat font-semibold text-foreground">
-                Escalabilidad real
-              </h3>
-              <p className="font-open-sans text-muted-foreground leading-relaxed">
-                Integramos IA en tus sistemas para crecer sin fricciones y con control total.
-              </p>
-            </div>
-          </div>
-
-          {/* Back to Top Button */}
-          <div className="text-center">
-            <Button
-              onClick={() => scrollToSection('hero')}
-              variant="outline"
-              size="lg"
-              className="text-lg px-8 py-6 font-montserrat font-semibold hover:scale-105 transition-transform duration-200"
-            >
-              Volver al inicio
-            </Button>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-card border-t border-border py-8 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="font-open-sans text-muted-foreground">
-            © 2025 MAIA. Todos los derechos reservados. | miguelarriagainteligenciaartif@gmail.com
-          </p>
-        </div>
-      </footer>
     </div>
   );
 };
