@@ -105,7 +105,7 @@ All colors MUST be HSL.
 
   /* Agent card image filter for unified futuristic look */
   .agent-image {
-    filter: sepia(10%) saturate(120%) hue-rotate(200deg) brightness(105%) contrast(110%);
+    filter: hue-rotate(190deg) saturate(110%) brightness(102%);
     transition: all 0.3s ease;
   }
 
