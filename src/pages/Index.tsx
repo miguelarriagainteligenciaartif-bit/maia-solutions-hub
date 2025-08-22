@@ -68,14 +68,16 @@ const Index = () => {
               </div>
 
               {/* Main CTA Button */}
-              <Link to="/contacto">
-                <Button 
-                  size="lg" 
-                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
-                >
-                  Obtén tu Agente de IA
-                </Button>
-              </Link>
+              <div className="mt-12">
+                <Link to="/contacto">
+                  <Button 
+                    size="lg" 
+                    className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+                  >
+                    Obtén tu Agente de IA
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {/* Right Column - Image */}
