@@ -147,14 +147,7 @@ const ContactPage = () => {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center">
-            <img
-              src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
-              alt="MAIA Logo"
-              className="w-32 h-32 object-contain"
-            />
-          </Link>
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-end">
           <Link to="/">
             <Button variant="outline" className="flex items-center gap-2">
               <ArrowLeft className="w-4 h-4" />
