@@ -30,9 +30,11 @@ const Index = () => {
           </div>
 
           {/* CTA Button */}
-          <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
-            Solicita tu demo gratuita
-          </Button>
+          <Link to="/contacto">
+            <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+              Solicita tu demo gratuita
+            </Button>
+          </Link>
         </div>
       </header>
 
