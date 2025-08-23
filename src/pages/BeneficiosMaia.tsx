@@ -100,17 +100,6 @@ const BeneficiosMaia = () => {
             </div>
           </div>
 
-          {/* CTA Section */}
-          <div className="text-center mt-16">
-            <Link to="/contacto">
-              <Button 
-                size="lg" 
-                className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
-              >
-                Solicita tu demo gratuita
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
     </div>
