@@ -269,17 +269,17 @@ All colors MUST be HSL.
     }
   }
 
-  /* MAIA Logo Rotation Animation */
+  /* MAIA Logo 3D Rotation Animation */
   .animate-spin-slow {
-    animation: spin-slow 12s linear infinite;
+    animation: spin-3d-slow 12s linear infinite;
   }
 
-  @keyframes spin-slow {
+  @keyframes spin-3d-slow {
     from {
-      transform: rotate(0deg);
+      transform: rotateY(0deg);
     }
     to {
-      transform: rotate(360deg);
+      transform: rotateY(360deg);
     }
   }
 }
