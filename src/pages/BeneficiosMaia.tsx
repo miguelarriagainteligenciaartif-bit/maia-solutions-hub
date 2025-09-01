@@ -55,8 +55,8 @@ const BeneficiosMaia = () => {
           {/* Benefits Grid */}
           <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
             {/* Benefit 1 */}
-            <div className="text-center space-y-6">
-              <div className="flex justify-center">
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
                 <Clock 
                   className="w-16 h-16" 
                   color="#007BFF" 
@@ -64,7 +64,7 @@ const BeneficiosMaia = () => {
                   fill="none"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue">
+              <h3 className="text-2xl font-bold text-maia-blue mb-4">
                 Disponible 24/7
               </h3>
               <p className="text-lg text-gray-700">
@@ -73,8 +73,8 @@ const BeneficiosMaia = () => {
             </div>
 
             {/* Benefit 2 */}
-            <div className="text-center space-y-6">
-              <div className="flex justify-center">
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
                 <Zap 
                   className="w-16 h-16" 
                   color="#007BFF" 
@@ -83,7 +83,7 @@ const BeneficiosMaia = () => {
                   style={{ filter: 'drop-shadow(0 0 8px rgba(0, 123, 255, 0.3))' }}
                 />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue">
+              <h3 className="text-2xl font-bold text-maia-blue mb-4">
                 Ejecución instantánea
               </h3>
               <p className="text-lg text-gray-700">
@@ -92,8 +92,8 @@ const BeneficiosMaia = () => {
             </div>
 
             {/* Benefit 3 */}
-            <div className="text-center space-y-6">
-              <div className="flex justify-center">
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
                 <TrendingUp 
                   className="w-16 h-16" 
                   color="#007BFF" 
@@ -101,7 +101,7 @@ const BeneficiosMaia = () => {
                   fill="none"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue">
+              <h3 className="text-2xl font-bold text-maia-blue mb-4">
                 Escalabilidad global
               </h3>
               <p className="text-lg text-gray-700">
