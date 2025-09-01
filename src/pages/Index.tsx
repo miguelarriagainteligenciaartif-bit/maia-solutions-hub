@@ -24,7 +24,7 @@ const Index = () => {
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-64 h-64 object-contain drop-shadow-lg"
+              className="w-64 h-64 object-contain drop-shadow-lg animate-spin-slow"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
