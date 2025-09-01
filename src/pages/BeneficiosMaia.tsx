@@ -57,9 +57,12 @@ const BeneficiosMaia = () => {
             {/* Benefit 1 */}
             <div className="text-center space-y-6">
               <div className="flex justify-center">
-                <div className="w-16 h-16 bg-maia-blue rounded-full flex items-center justify-center">
-                  <Clock className="w-8 h-8 text-white" />
-                </div>
+                <Clock 
+                  className="w-16 h-16" 
+                  color="#007BFF" 
+                  strokeWidth={2}
+                  fill="none"
+                />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue">
                 Disponible 24/7
@@ -72,9 +75,13 @@ const BeneficiosMaia = () => {
             {/* Benefit 2 */}
             <div className="text-center space-y-6">
               <div className="flex justify-center">
-                <div className="w-16 h-16 bg-maia-blue rounded-full flex items-center justify-center">
-                  <Zap className="w-8 h-8 text-white" />
-                </div>
+                <Zap 
+                  className="w-16 h-16" 
+                  color="#007BFF" 
+                  strokeWidth={2}
+                  fill="none"
+                  style={{ filter: 'drop-shadow(0 0 8px rgba(0, 123, 255, 0.3))' }}
+                />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue">
                 Ejecución instantánea
@@ -87,9 +94,12 @@ const BeneficiosMaia = () => {
             {/* Benefit 3 */}
             <div className="text-center space-y-6">
               <div className="flex justify-center">
-                <div className="w-16 h-16 bg-maia-blue rounded-full flex items-center justify-center">
-                  <TrendingUp className="w-8 h-8 text-white" />
-                </div>
+                <TrendingUp 
+                  className="w-16 h-16" 
+                  color="#007BFF" 
+                  strokeWidth={2}
+                  fill="none"
+                />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue">
                 Escalabilidad global
