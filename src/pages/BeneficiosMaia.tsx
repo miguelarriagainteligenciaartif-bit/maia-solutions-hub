@@ -40,7 +40,7 @@ const BeneficiosMaia = () => {
       </header>
 
       {/* Main Content */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-48 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Title Section */}
           <div className="text-center mb-16">
