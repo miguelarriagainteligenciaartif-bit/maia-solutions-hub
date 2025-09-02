@@ -100,7 +100,7 @@ const Index = () => {
       </section>
 
       {/* Agents Section */}
-      <section className="py-20 px-6 bg-white/80 backdrop-blur-sm relative">
+      <section className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             Conoce a tus Agentes MAIA
