@@ -102,7 +102,7 @@ const Index = () => {
       {/* Agents Section */}
       <section className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
             Conoce a tus Agentes MAIA
           </h2>
           <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
@@ -113,43 +113,43 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8 mt-16">
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <Headphones className="w-8 h-8 text-maia-blue" />
+              <div className="flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
+                <Headphones className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Clara — Atención al Cliente</h3>
+              <h3 className="text-2xl font-bold text-white mb-3">Clara — Atención al Cliente</h3>
               <p className="text-red-600 font-semibold mb-4">
                 Problema: altos tiempos de espera y respuestas inconsistentes.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Responde 24/7 por chat, email y voz, gestiona FAQs, recupera pedidos y escala casos complejos a humanos.
+                <span className="font-semibold text-white">Solución:</span> Responde 24/7 por chat, email y voz, gestiona FAQs, recupera pedidos y escala casos complejos a humanos.
               </p>
             </div>
 
             {/* Diego - Sales */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <TrendingUp className="w-8 h-8 text-maia-blue" />
+              <div className="flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
+                <TrendingUp className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Diego — Comercial de Ventas</h3>
+              <h3 className="text-2xl font-bold text-white mb-3">Diego — Comercial de Ventas</h3>
               <p className="text-red-600 font-semibold mb-4">
                 Problema: pipeline irregular y falta de seguimiento.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Califica leads, agenda demos y ejecuta secuencias de ventas automatizadas conectadas a tu CRM.
+                <span className="font-semibold text-white">Solución:</span> Califica leads, agenda demos y ejecuta secuencias de ventas automatizadas conectadas a tu CRM.
               </p>
             </div>
 
             {/* Marta - Appointments */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <Calendar className="w-8 h-8 text-maia-blue" />
+              <div className="flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-6">
+                <Calendar className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Marta — Programadora de Citas</h3>
+              <h3 className="text-2xl font-bold text-white mb-3">Marta — Programadora de Citas</h3>
               <p className="text-red-600 font-semibold mb-4">
                 Problema: interminables idas y vueltas para cerrar reuniones.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Gestiona disponibilidad, envía recordatorios automáticos y reprograma citas en tiempo real.
+                <span className="font-semibold text-white">Solución:</span> Gestiona disponibilidad, envía recordatorios automáticos y reprograma citas en tiempo real.
               </p>
             </div>
           </div>
