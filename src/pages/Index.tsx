@@ -2,8 +2,19 @@ import { Button } from '@/components/ui/button';
 import { Check, Headphones, TrendingUp, Calendar } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 
 const Index = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   return (
     <div className="min-h-screen bg-maia-gradient relative overflow-hidden">
       {/* Animated floating balls */}
@@ -17,7 +28,11 @@ const Index = () => {
       </div>
 
       {/* Fixed Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/80 backdrop-blur-md shadow-lg' 
+          : 'bg-transparent'
+      }`}>
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
