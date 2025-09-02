@@ -98,6 +98,18 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Agents Section */}
+      <section className="py-20 px-6 bg-white/80 backdrop-blur-sm relative">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+            Conoce a tus Agentes MAIA
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto">
+            Descubre cómo los agentes de IA pueden integrarse en tu negocio y asumir tareas clave.
+          </p>
+        </div>
+      </section>
     </div>
   );
 };
