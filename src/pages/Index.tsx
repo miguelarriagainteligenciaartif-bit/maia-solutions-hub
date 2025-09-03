@@ -6,9 +6,46 @@ import diegoImage from '@/assets/agent-sales.jpg';
 import martaImage from '@/assets/agent-appointments.jpg';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showQuiz, setShowQuiz] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [answers, setAnswers] = useState<string[]>([]);
+
+  const quizQuestions = [
+    {
+      question: "¿Cuál es tu principal desafío empresarial?",
+      options: [
+        { text: "Atención al cliente lenta e inconsistente", agent: "clara" },
+        { text: "Falta de seguimiento de leads y ventas", agent: "diego" },
+        { text: "Programación caótica de reuniones", agent: "marta" }
+      ]
+    },
+    {
+      question: "¿Qué proceso te consume más tiempo?",
+      options: [
+        { text: "Responder consultas repetitivas", agent: "clara" },
+        { text: "Calificar leads y hacer seguimiento", agent: "diego" },
+        { text: "Coordinar horarios y citas", agent: "marta" }
+      ]
+    },
+    {
+      question: "¿Cuál sería tu prioridad inmediata?",
+      options: [
+        { text: "Mejorar la satisfacción del cliente", agent: "clara" },
+        { text: "Aumentar las conversiones de ventas", agent: "diego" },
+        { text: "Optimizar la gestión del tiempo", agent: "marta" }
+      ]
+    }
+  ];
+
+  const agents = {
+    clara: { name: "Clara", role: "Atención al Cliente", image: claraImage },
+    diego: { name: "Diego", role: "Comercial de Ventas", image: diegoImage },
+    marta: { name: "Marta", role: "Programadora de Citas", image: martaImage }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +55,39 @@ const Index = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleAnswerSelect = (option: any) => {
+    const newAnswers = [...answers, option.agent];
+    setAnswers(newAnswers);
+    
+    if (currentStep < quizQuestions.length - 1) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const getRecommendedAgent = () => {
+    const agentCounts = answers.reduce((acc, agent) => {
+      acc[agent] = (acc[agent] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+    
+    return Object.keys(agentCounts).reduce((a, b) => 
+      agentCounts[a] > agentCounts[b] ? a : b
+    );
+  };
+
+  const resetQuiz = () => {
+    setCurrentStep(0);
+    setAnswers([]);
+    setShowQuiz(false);
+  };
+
+  const goBack = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+      setAnswers(answers.slice(0, -1));
+    }
+  };
   return (
     <div className="min-h-screen bg-maia-gradient relative overflow-hidden">
       {/* Animated floating balls */}
@@ -176,13 +246,117 @@ const Index = () => {
           <div className="mt-12 text-center">
             <Button 
               size="lg" 
+              onClick={() => setShowQuiz(!showQuiz)}
               className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
-              Descubre tu agente ideal
+              {showQuiz ? 'Ocultar cuestionario' : 'Descubre tu agente ideal'}
             </Button>
           </div>
         </div>
       </section>
+
+      {/* Quiz Section */}
+      {showQuiz && (
+        <section className="py-20 px-6 bg-white">
+          <div className="max-w-4xl mx-auto">
+            {answers.length < quizQuestions.length ? (
+              <div className="text-center">
+                <div className="mb-8">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-maia-blue/10 rounded-full px-4 py-2">
+                      <span className="text-maia-blue font-semibold">
+                        Pregunta {currentStep + 1} de {quizQuestions.length}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-2xl md:text-3xl font-bold text-maia-blue mb-8">
+                    {quizQuestions[currentStep].question}
+                  </h3>
+                </div>
+
+                <div className="space-y-4 max-w-2xl mx-auto">
+                  {quizQuestions[currentStep].options.map((option, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleAnswerSelect(option)}
+                      className="w-full p-6 text-left bg-gray-50 hover:bg-maia-blue/10 rounded-xl border-2 border-transparent hover:border-maia-blue/20 transition-all duration-300 group"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg text-gray-700 group-hover:text-maia-blue font-medium">
+                          {option.text}
+                        </span>
+                        <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-maia-blue" />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {currentStep > 0 && (
+                  <div className="mt-8">
+                    <Button
+                      onClick={goBack}
+                      variant="outline"
+                      className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
+                    >
+                      <ChevronLeft className="w-4 h-4 mr-2" />
+                      Anterior
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center">
+                <div className="bg-maia-blue/5 rounded-2xl p-8 mb-8">
+                  <h3 className="text-3xl font-bold text-maia-blue mb-6">
+                    ¡Tu agente ideal es {agents[getRecommendedAgent() as keyof typeof agents].name}!
+                  </h3>
+                  
+                  <div className="flex justify-center mb-6">
+                    <div className="w-32 h-32 rounded-xl overflow-hidden shadow-lg">
+                      <img 
+                        src={agents[getRecommendedAgent() as keyof typeof agents].image} 
+                        alt={agents[getRecommendedAgent() as keyof typeof agents].name}
+                        className="w-full h-full object-cover" 
+                      />
+                    </div>
+                  </div>
+                  
+                  <p className="text-xl text-gray-700 mb-6">
+                    <span className="font-semibold text-maia-blue">
+                      {agents[getRecommendedAgent() as keyof typeof agents].name}
+                    </span> - {agents[getRecommendedAgent() as keyof typeof agents].role}
+                  </p>
+                  
+                  <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+                    Basado en tus respuestas, este agente puede resolver tus principales desafíos empresariales de manera más eficiente.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link to="/contacto">
+                    <Button 
+                      size="lg"
+                      className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-3 rounded-xl font-semibold"
+                    >
+                      Solicitar demo personalizada
+                    </Button>
+                  </Link>
+                  
+                  <Button 
+                    onClick={resetQuiz}
+                    variant="outline"
+                    size="lg"
+                    className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-3 rounded-xl font-semibold"
+                  >
+                    Repetir cuestionario
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
