@@ -1,6 +1,9 @@
 import { Button } from '@/components/ui/button';
-import { Check, Headphones, TrendingUp, Calendar } from 'lucide-react';
+import { Check } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
+import claraImage from '@/assets/agent-customer-service.jpg';
+import diegoImage from '@/assets/agent-sales.jpg';
+import martaImage from '@/assets/agent-appointments.jpg';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
@@ -128,8 +131,8 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8 mt-16">
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <Headphones className="w-8 h-8 text-maia-blue" />
+              <div className="w-16 h-16 rounded-full mb-6 overflow-hidden">
+                <img src={claraImage} alt="Clara - AI Customer Service Agent" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue mb-3">Clara — Atención al Cliente</h3>
               <p className="text-red-600 font-semibold mb-4">
@@ -142,8 +145,8 @@ const Index = () => {
 
             {/* Diego - Sales */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <TrendingUp className="w-8 h-8 text-maia-blue" />
+              <div className="w-16 h-16 rounded-full mb-6 overflow-hidden">
+                <img src={diegoImage} alt="Diego - AI Sales Agent" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue mb-3">Diego — Comercial de Ventas</h3>
               <p className="text-red-600 font-semibold mb-4">
@@ -156,8 +159,8 @@ const Index = () => {
 
             {/* Marta - Appointments */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
-              <div className="flex items-center justify-center w-16 h-16 bg-maia-blue/20 rounded-full mb-6">
-                <Calendar className="w-8 h-8 text-maia-blue" />
+              <div className="w-16 h-16 rounded-full mb-6 overflow-hidden">
+                <img src={martaImage} alt="Marta - AI Appointments Agent" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-2xl font-bold text-maia-blue mb-3">Marta — Programadora de Citas</h3>
               <p className="text-red-600 font-semibold mb-4">
