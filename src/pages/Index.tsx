@@ -16,27 +16,24 @@ const Index = () => {
 
   const quizQuestions = [
     {
-      question: "¿Cuál es tu principal desafío empresarial?",
+      question: "Selecciona tu sector",
       options: [
-        { text: "Atención al cliente lenta e inconsistente", agent: "clara" },
-        { text: "Falta de seguimiento de leads y ventas", agent: "diego" },
-        { text: "Programación caótica de reuniones", agent: "marta" }
+        { text: "Recursos Humanos", value: "rrhh" },
+        { text: "Educación", value: "educacion" },
+        { text: "Legal", value: "legal" },
+        { text: "Retail", value: "retail" },
+        { text: "Turismo", value: "turismo" },
+        { text: "Finanzas", value: "finanzas" },
+        { text: "Sector Público", value: "publico" }
       ]
     },
     {
-      question: "¿Qué proceso te consume más tiempo?",
+      question: "Selecciona tu necesidad principal",
       options: [
-        { text: "Responder consultas repetitivas", agent: "clara" },
-        { text: "Calificar leads y hacer seguimiento", agent: "diego" },
-        { text: "Coordinar horarios y citas", agent: "marta" }
-      ]
-    },
-    {
-      question: "¿Cuál sería tu prioridad inmediata?",
-      options: [
-        { text: "Mejorar la satisfacción del cliente", agent: "clara" },
-        { text: "Aumentar las conversiones de ventas", agent: "diego" },
-        { text: "Optimizar la gestión del tiempo", agent: "marta" }
+        { text: "Reducir costes", value: "costes" },
+        { text: "Mejorar atención al cliente", value: "atencion" },
+        { text: "Automatizar ventas", value: "ventas" },
+        { text: "Procesar datos rápidamente", value: "datos" }
       ]
     }
   ];
@@ -57,7 +54,7 @@ const Index = () => {
   }, []);
 
   const handleAnswerSelect = (option: any) => {
-    const newAnswers = [...answers, option.agent];
+    const newAnswers = [...answers, option.value];
     setAnswers(newAnswers);
     
     if (currentStep < quizQuestions.length - 1) {
@@ -309,27 +306,26 @@ const Index = () => {
               <div className="text-center">
                 <div className="bg-maia-blue/5 rounded-2xl p-8 mb-8">
                   <h3 className="text-3xl font-bold text-maia-blue mb-6">
-                    ¡Tu agente ideal es {agents[getRecommendedAgent() as keyof typeof agents].name}!
+                    ¡Cuestionario completado!
                   </h3>
                   
-                  <div className="flex justify-center mb-6">
-                    <div className="w-32 h-32 rounded-xl overflow-hidden shadow-lg">
-                      <img 
-                        src={agents[getRecommendedAgent() as keyof typeof agents].image} 
-                        alt={agents[getRecommendedAgent() as keyof typeof agents].name}
-                        className="w-full h-full object-cover" 
-                      />
+                  <p className="text-xl text-gray-700 mb-6">
+                    Gracias por completar nuestro cuestionario.
+                  </p>
+                  
+                  <div className="bg-white rounded-xl p-6 mb-6 max-w-md mx-auto">
+                    <h4 className="font-semibold text-maia-blue mb-4">Tus respuestas:</h4>
+                    <div className="space-y-2 text-left">
+                      {answers.map((answer, index) => (
+                        <div key={index} className="text-gray-600">
+                          <span className="font-medium">Pregunta {index + 1}:</span> {answer}
+                        </div>
+                      ))}
                     </div>
                   </div>
                   
-                  <p className="text-xl text-gray-700 mb-6">
-                    <span className="font-semibold text-maia-blue">
-                      {agents[getRecommendedAgent() as keyof typeof agents].name}
-                    </span> - {agents[getRecommendedAgent() as keyof typeof agents].role}
-                  </p>
-                  
                   <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                    Basado en tus respuestas, este agente puede resolver tus principales desafíos empresariales de manera más eficiente.
+                    Pronto implementaremos la lógica para recomendarte el agente ideal basado en tus respuestas.
                   </p>
                 </div>
 
