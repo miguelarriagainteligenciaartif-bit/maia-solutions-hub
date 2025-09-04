@@ -155,16 +155,28 @@ const Index = () => {
                 ))}
               </div>
 
-              {/* Main CTA Button */}
-              <div className="mt-12">
+              {/* Main CTA Buttons */}
+              <div className="mt-12 flex flex-col sm:flex-row gap-4">
                 <Link to="/beneficios">
                   <Button 
                     size="lg" 
-                    className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+                    className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
                   >
                     Beneficios de MAIA
                   </Button>
                 </Link>
+                
+                <Button 
+                  size="lg" 
+                  onClick={() => {
+                    const agentsSection = document.getElementById('agents-section');
+                    agentsSection?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  variant="outline"
+                  className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                >
+                  Conoce a tus agentes MAIA
+                </Button>
               </div>
             </div>
 
@@ -185,7 +197,7 @@ const Index = () => {
       </section>
 
       {/* Agents Section */}
-      <section className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             Conoce a tus Agentes MAIA
