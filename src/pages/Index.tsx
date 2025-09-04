@@ -23,6 +23,7 @@ const Index = () => {
         { text: "Legal", value: "legal" },
         { text: "Retail", value: "retail" },
         { text: "Turismo", value: "turismo" },
+        { text: "Restauración", value: "restauracion" },
         { text: "Finanzas", value: "finanzas" },
         { text: "Sector Público", value: "publico" }
       ]
