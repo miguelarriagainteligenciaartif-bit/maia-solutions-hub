@@ -167,17 +167,15 @@ const Index = () => {
                   </Button>
                 </Link>
                 
-                <Button 
-                  size="lg" 
-                  onClick={() => {
-                    const agentsSection = document.getElementById('agents-section');
-                    agentsSection?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  variant="outline"
-                  className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
-                >
-                  Conoce a tus agentes MAIA
-                </Button>
+                <Link to="/agentes">
+                  <Button 
+                    size="lg" 
+                    variant="outline"
+                    className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                  >
+                    Conoce a tus agentes MAIA
+                  </Button>
+                </Link>
               </div>
             </div>
 
