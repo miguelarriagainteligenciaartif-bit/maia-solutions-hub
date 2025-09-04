@@ -255,7 +255,18 @@ const Index = () => {
           <div className="mt-12 text-center">
             <Button 
               size="lg" 
-              onClick={() => setShowQuiz(!showQuiz)}
+              onClick={() => {
+                if (!showQuiz) {
+                  setShowQuiz(true);
+                  // Hacer scroll al cuestionario después de un pequeño delay para que se renderice
+                  setTimeout(() => {
+                    const quizSection = document.getElementById('quiz-section');
+                    quizSection?.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                } else {
+                  setShowQuiz(false);
+                }
+              }}
               className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
               {showQuiz ? 'Ocultar cuestionario' : 'Descubre tu agente ideal'}
@@ -266,7 +277,7 @@ const Index = () => {
 
       {/* Quiz Section */}
       {showQuiz && (
-        <section className="py-20 px-6 bg-white">
+        <section id="quiz-section" className="py-20 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             {answers.length < quizQuestions.length ? (
               <div className="text-center">
