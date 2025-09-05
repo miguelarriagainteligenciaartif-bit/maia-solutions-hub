@@ -71,86 +71,181 @@ const Index = () => {
   const getRecommendedAgent = () => {
     const [sector, necesidad] = answers;
     
-    // Lógica de recomendación basada en sector específico
-    switch (sector) {
-      case "rrhh":
-        return "sofia";
-      case "educacion":
-        return "ana";
-      case "legal":
-        return "pablo";
-      case "retail":
-        return "nico";
-      case "turismo":
-        return "clara";
-      case "restauracion":
-        return "lucia";
-      case "finanzas":
-        return "diego";
-      case "publico":
-        return "carmen";
-      default:
-        return "clara"; // Por defecto
-    }
+    // Lógica de recomendación basada en sector y necesidad específica
+    const recommendations: { [key: string]: { [key: string]: string } } = {
+      rrhh: {
+        costes: "sofia",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "david"
+      },
+      educacion: {
+        costes: "ana",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "david"
+      },
+      legal: {
+        costes: "pablo",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "david"
+      },
+      retail: {
+        costes: "nico",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "david"
+      },
+      turismo: {
+        costes: "nico",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "david"
+      },
+      restauracion: {
+        costes: "nico",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "bruno"
+      },
+      finanzas: {
+        costes: "iker",
+        atencion: "clara",
+        ventas: "diego",
+        datos: "iker"
+      },
+      publico: {
+        costes: "nico",
+        atencion: "carmen",
+        ventas: "carmen",
+        datos: "david"
+      }
+    };
+    
+    return recommendations[sector]?.[necesidad] || "clara";
   };
 
   const getAgentDetails = (agentKey: string) => {
+    const [sector, necesidad] = answers;
+    
     const agentDetails = {
       sofia: {
         name: "Sofía",
         role: "Gestora de RRHH Inteligente",
-        description: "Problema: procesos administrativos lentos y repetitivos. Solución: automatiza nóminas, gestión de beneficios y reportes de personal.",
+        description: "Automatiza nóminas, beneficios, onboarding y reportes para reducir costes y tiempos administrativos.",
         image: martaImage,
         benefits: ["Automatiza nóminas y beneficios", "Genera reportes de personal automáticamente", "Reduce tiempos administrativos hasta 70%"]
       },
       ana: {
         name: "Ana",
         role: "Coordinadora Académica Virtual",
-        description: "Problema: matrículas, dudas de alumnos y coordinación de clases consumen demasiado tiempo. Solución: responde a estudiantes, optimiza matrículas y organiza tutorías automáticamente.",
+        description: "Optimiza matrículas y logística académica, atendiendo consultas recurrentes.",
         image: claraImage,
         benefits: ["Gestiona matrículas automáticamente", "Responde dudas de estudiantes 24/7", "Organiza tutorías y clases eficientemente"]
       },
       pablo: {
         name: "Pablo",
         role: "Asistente Jurídico Virtual",
-        description: "Problema: alta carga de consultas y preparación de borradores legales. Solución: atiende consultas iniciales, genera borradores de documentos y organiza reuniones jurídicas.",
+        description: "Atiende consultas iniciales y prepara borradores de documentos.",
         image: diegoImage,
         benefits: ["Atiende consultas jurídicas iniciales", "Genera borradores de documentos legales", "Organiza reuniones y citas jurídicas"]
       },
       nico: {
         name: "Nico",
         role: "Compras Inteligentes",
-        description: "Problema: inventarios descontrolados y costes en proveedores. Solución: optimiza el stock, automatiza compras y predice la demanda.",
+        description: necesidad === "costes" && (sector === "retail" || sector === "turismo" || sector === "restauracion") 
+          ? "Optimiza stock y proveedores; prevé demanda y reduce mermas." 
+          : "Optimiza licitaciones, proveedores y stocks.",
         image: martaImage,
         benefits: ["Optimiza niveles de stock automáticamente", "Automatiza órdenes de compra", "Predice demanda con IA"]
       },
       clara: {
         name: "Clara",
         role: "Atención al Cliente",
-        description: "Problema: consultas y reservas de clientes saturan el equipo humano. Solución: gestiona reservas, atiende 24/7 y mejora la experiencia del viajero.",
+        description: sector === "rrhh" 
+          ? "Responde 24/7 por chat/voz/email, resuelve FAQs y escala casos complejos."
+          : sector === "educacion"
+          ? "Atiende dudas de alumnos/padres 24/7 y gestiona información académica."
+          : sector === "legal"
+          ? "Primer contacto, clasificación de casos y seguimiento básico."
+          : sector === "retail"
+          ? "Soporte 24/7 en pedidos, devoluciones y seguimiento."
+          : sector === "turismo"
+          ? "Gestiona reservas y atención multicanal 24/7."
+          : sector === "restauracion"
+          ? "Gestiona reservas y pedidos con atención 24/7."
+          : "Soporte a clientes y seguimiento de solicitudes 24/7.",
         image: claraImage,
         benefits: ["Respuesta inmediata 24/7", "Gestiona reservas automáticamente", "Mejora satisfacción del cliente"]
       },
       lucia: {
         name: "Lucía",
         role: "Gestora de Reservas y Pedidos",
-        description: "Problema: errores en reservas y pedidos que generan mala experiencia al cliente. Solución: gestiona reservas en tiempo real, envía recordatorios y coordina pedidos para llevar o delivery.",
+        description: "Gestiona reservas en tiempo real, envía recordatorios y coordina pedidos para llevar o delivery.",
         image: claraImage,
         benefits: ["Gestiona reservas en tiempo real", "Coordina pedidos delivery eficientemente", "Elimina errores en reservas"]
       },
       diego: {
         name: "Diego",
         role: "Comercial de Ventas",
-        description: "Problema: leads poco cualificados y procesos de venta largos. Solución: califica leads, agenda demos y automatiza el seguimiento en CRM.",
+        description: sector === "rrhh"
+          ? "Califica leads, agenda demos y automatiza seguimiento en el CRM."
+          : sector === "educacion"
+          ? "Promociona programas y automatiza el pipeline de admisiones."
+          : sector === "legal"
+          ? "Capta y cualifica clientes jurídicos; agenda reuniones."
+          : sector === "retail"
+          ? "Secuencias de ventas, upselling y recuperación de carritos."
+          : sector === "turismo"
+          ? "Automatiza captación y upselling de paquetes turísticos."
+          : sector === "restauracion"
+          ? "Promociones, fidelización y reactivación de clientes."
+          : "Automatiza pipeline comercial y coordinación de demos.",
         image: diegoImage,
         benefits: ["Califica leads automáticamente", "Agenda demos y seguimientos", "Automatiza pipeline de ventas"]
       },
       carmen: {
         name: "Carmen",
         role: "Centralita Inteligente",
-        description: "Problema: alta demanda en la atención ciudadana y turnos mal gestionados. Solución: gestiona turnos, responde consultas frecuentes y organiza citas con eficiencia.",
+        description: necesidad === "atencion"
+          ? "Gestiona turnos y atención ciudadana multicanal."
+          : "Automatiza interacción y derivaciones; mejora tiempos de respuesta.",
         image: martaImage,
         benefits: ["Gestiona turnos ciudadanos eficientemente", "Responde consultas frecuentes 24/7", "Organiza citas públicas automáticamente"]
+      },
+      david: {
+        name: "David",
+        role: "Analista de Datos",
+        description: sector === "rrhh"
+          ? "Convierte datos en insights con dashboards y alertas en tiempo real."
+          : sector === "educacion"
+          ? "Analiza rendimiento y asistencia; genera reportes claros."
+          : sector === "legal"
+          ? "Agrupa y analiza documentación para acelerar decisiones."
+          : sector === "retail"
+          ? "Dashboards de ventas, productos y horas pico en tiempo real."
+          : sector === "turismo"
+          ? "Analiza ocupación, reservas y previsiones para decisiones ágiles."
+          : "Consolida expedientes y métricas; genera informes operativos.",
+        image: diegoImage,
+        benefits: ["Analiza datos en tiempo real", "Genera dashboards automáticos", "Proporciona insights accionables"]
+      },
+      bruno: {
+        name: "Bruno",
+        role: "Analista de Operaciones en Restauración",
+        description: "Reportes de ventas/stock y tiempos de servicio; optimiza turnos del personal.",
+        image: martaImage,
+        benefits: ["Optimiza turnos de personal", "Controla tiempos de servicio", "Genera reportes operativos"]
+      },
+      iker: {
+        name: "Iker",
+        role: "Analista Financiero Virtual",
+        description: necesidad === "costes"
+          ? "Controla gastos, previsiones y rentabilidad con informes en tiempo real."
+          : "Consolida y analiza datos financieros para decisiones rápidas.",
+        image: diegoImage,
+        benefits: ["Controla gastos automáticamente", "Genera previsiones financieras", "Analiza rentabilidad en tiempo real"]
       }
     };
     
