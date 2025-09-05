@@ -307,7 +307,7 @@ const Index = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-maia-gradient relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
       {/* Animated floating balls */}
       <div className="floating-balls">
         <div className="floating-ball ball-1"></div>
@@ -345,7 +345,7 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-32 pb-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             {/* Left Column - Text */}
