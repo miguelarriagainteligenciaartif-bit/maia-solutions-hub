@@ -497,7 +497,7 @@ const Index = () => {
       </section>
 
       {/* Integrations Section */}
-      <section id="integrations-section" className="py-20 px-6 bg-gradient-to-b from-maia-blue/5 to-white">
+      <section id="integrations-section" className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             Conecta MAIA con tus herramientas favoritas
@@ -562,7 +562,7 @@ const Index = () => {
       </section>
 
       {/* Blog Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-maia-blue mb-6">
@@ -733,7 +733,7 @@ const Index = () => {
 
       {/* Quiz Section */}
       {showQuiz && (
-        <section id="quiz-section" className="py-20 px-6 bg-white">
+        <section id="quiz-section" className="py-20 px-6 bg-maia-gradient">
           <div className="max-w-4xl mx-auto">
             {answers.length < quizQuestions.length ? (
               <div className="text-center">
