@@ -718,6 +718,16 @@ const Index = () => {
               </div>
             </article>
           </div>
+          
+          {/* "Explora todos los artículos" Button */}
+          <div className="text-center mt-12">
+            <Button 
+              size="lg" 
+              className="bg-maia-blue hover:bg-maia-blue/90 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              Explora todos los artículos
+            </Button>
+          </div>
         </div>
       </section>
 
