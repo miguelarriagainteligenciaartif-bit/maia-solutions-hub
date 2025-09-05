@@ -40,9 +40,14 @@ const Index = () => {
   ];
 
   const agents = {
+    sofia: { name: "Sofía", role: "Gestora de RRHH Inteligente", image: martaImage },
+    ana: { name: "Ana", role: "Coordinadora Académica Virtual", image: claraImage },
+    pablo: { name: "Pablo", role: "Asistente Jurídico Virtual", image: diegoImage },
+    nico: { name: "Nico", role: "Compras Inteligentes", image: martaImage },
     clara: { name: "Clara", role: "Atención al Cliente", image: claraImage },
+    lucia: { name: "Lucía", role: "Gestora de Reservas y Pedidos", image: claraImage },
     diego: { name: "Diego", role: "Comercial de Ventas", image: diegoImage },
-    marta: { name: "Marta", role: "Programadora de Citas", image: martaImage }
+    carmen: { name: "Carmen", role: "Centralita Inteligente", image: martaImage }
   };
 
   useEffect(() => {
@@ -66,40 +71,86 @@ const Index = () => {
   const getRecommendedAgent = () => {
     const [sector, necesidad] = answers;
     
-    // Lógica de recomendación basada en sector y necesidad
-    if (necesidad === "atencion" || sector === "retail" || sector === "turismo" || sector === "restauracion") {
-      return "clara";
-    } else if (necesidad === "ventas" || sector === "finanzas") {
-      return "diego";
-    } else if (necesidad === "datos" || sector === "rrhh" || sector === "educacion" || sector === "legal" || sector === "publico") {
-      return "marta";
-    } else {
-      return "clara"; // Por defecto
+    // Lógica de recomendación basada en sector específico
+    switch (sector) {
+      case "rrhh":
+        return "sofia";
+      case "educacion":
+        return "ana";
+      case "legal":
+        return "pablo";
+      case "retail":
+        return "nico";
+      case "turismo":
+        return "clara";
+      case "restauracion":
+        return "lucia";
+      case "finanzas":
+        return "diego";
+      case "publico":
+        return "carmen";
+      default:
+        return "clara"; // Por defecto
     }
   };
 
   const getAgentDetails = (agentKey: string) => {
     const agentDetails = {
+      sofia: {
+        name: "Sofía",
+        role: "Gestora de RRHH Inteligente",
+        description: "Problema: procesos administrativos lentos y repetitivos. Solución: automatiza nóminas, gestión de beneficios y reportes de personal.",
+        image: martaImage,
+        benefits: ["Automatiza nóminas y beneficios", "Genera reportes de personal automáticamente", "Reduce tiempos administrativos hasta 70%"]
+      },
+      ana: {
+        name: "Ana",
+        role: "Coordinadora Académica Virtual",
+        description: "Problema: matrículas, dudas de alumnos y coordinación de clases consumen demasiado tiempo. Solución: responde a estudiantes, optimiza matrículas y organiza tutorías automáticamente.",
+        image: claraImage,
+        benefits: ["Gestiona matrículas automáticamente", "Responde dudas de estudiantes 24/7", "Organiza tutorías y clases eficientemente"]
+      },
+      pablo: {
+        name: "Pablo",
+        role: "Asistente Jurídico Virtual",
+        description: "Problema: alta carga de consultas y preparación de borradores legales. Solución: atiende consultas iniciales, genera borradores de documentos y organiza reuniones jurídicas.",
+        image: diegoImage,
+        benefits: ["Atiende consultas jurídicas iniciales", "Genera borradores de documentos legales", "Organiza reuniones y citas jurídicas"]
+      },
+      nico: {
+        name: "Nico",
+        role: "Compras Inteligentes",
+        description: "Problema: inventarios descontrolados y costes en proveedores. Solución: optimiza el stock, automatiza compras y predice la demanda.",
+        image: martaImage,
+        benefits: ["Optimiza niveles de stock automáticamente", "Automatiza órdenes de compra", "Predice demanda con IA"]
+      },
       clara: {
         name: "Clara",
-        role: "Especialista en Atención al Cliente",
-        description: "Clara revoluciona la atención al cliente respondiendo 24/7 por chat, email y voz. Gestiona FAQs, recupera pedidos y escala casos complejos a humanos, reduciendo tiempos de espera y mejorando la satisfacción del cliente.",
+        role: "Atención al Cliente",
+        description: "Problema: consultas y reservas de clientes saturan el equipo humano. Solución: gestiona reservas, atiende 24/7 y mejora la experiencia del viajero.",
         image: claraImage,
-        benefits: ["Respuesta inmediata 24/7", "Reduce costes operativos hasta 80%", "Mejora satisfacción del cliente"]
+        benefits: ["Respuesta inmediata 24/7", "Gestiona reservas automáticamente", "Mejora satisfacción del cliente"]
+      },
+      lucia: {
+        name: "Lucía",
+        role: "Gestora de Reservas y Pedidos",
+        description: "Problema: errores en reservas y pedidos que generan mala experiencia al cliente. Solución: gestiona reservas en tiempo real, envía recordatorios y coordina pedidos para llevar o delivery.",
+        image: claraImage,
+        benefits: ["Gestiona reservas en tiempo real", "Coordina pedidos delivery eficientemente", "Elimina errores en reservas"]
       },
       diego: {
         name: "Diego",
-        role: "Especialista en Ventas y Comercial",
-        description: "Diego automatiza tu pipeline de ventas calificando leads, agendando demos y ejecutando secuencias automatizadas. Se conecta con tu CRM para mantener un seguimiento constante y aumentar las conversiones.",
+        role: "Comercial de Ventas",
+        description: "Problema: leads poco cualificados y procesos de venta largos. Solución: califica leads, agenda demos y automatiza el seguimiento en CRM.",
         image: diegoImage,
-        benefits: ["Automatiza pipeline de ventas", "Califica leads automáticamente", "Aumenta conversiones hasta 60%"]
+        benefits: ["Califica leads automáticamente", "Agenda demos y seguimientos", "Automatiza pipeline de ventas"]
       },
-      marta: {
-        name: "Marta",
-        role: "Especialista en Gestión y Programación",
-        description: "Marta elimina las complicaciones de programar citas gestionando disponibilidad, enviando recordatorios automáticos y reprogramando en tiempo real. Perfecta para gestión de recursos humanos y procesos administrativos.",
+      carmen: {
+        name: "Carmen",
+        role: "Centralita Inteligente",
+        description: "Problema: alta demanda en la atención ciudadana y turnos mal gestionados. Solución: gestiona turnos, responde consultas frecuentes y organiza citas con eficiencia.",
         image: martaImage,
-        benefits: ["Gestiona disponibilidad en tiempo real", "Automatiza recordatorios", "Elimina idas y vueltas"]
+        benefits: ["Gestiona turnos ciudadanos eficientemente", "Responde consultas frecuentes 24/7", "Organiza citas públicas automáticamente"]
       }
     };
     
