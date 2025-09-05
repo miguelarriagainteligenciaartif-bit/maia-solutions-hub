@@ -64,14 +64,46 @@ const Index = () => {
   };
 
   const getRecommendedAgent = () => {
-    const agentCounts = answers.reduce((acc, agent) => {
-      acc[agent] = (acc[agent] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
+    const [sector, necesidad] = answers;
     
-    return Object.keys(agentCounts).reduce((a, b) => 
-      agentCounts[a] > agentCounts[b] ? a : b
-    );
+    // Lógica de recomendación basada en sector y necesidad
+    if (necesidad === "atencion" || sector === "retail" || sector === "turismo" || sector === "restauracion") {
+      return "clara";
+    } else if (necesidad === "ventas" || sector === "finanzas") {
+      return "diego";
+    } else if (necesidad === "datos" || sector === "rrhh" || sector === "educacion" || sector === "legal" || sector === "publico") {
+      return "marta";
+    } else {
+      return "clara"; // Por defecto
+    }
+  };
+
+  const getAgentDetails = (agentKey: string) => {
+    const agentDetails = {
+      clara: {
+        name: "Clara",
+        role: "Especialista en Atención al Cliente",
+        description: "Clara revoluciona la atención al cliente respondiendo 24/7 por chat, email y voz. Gestiona FAQs, recupera pedidos y escala casos complejos a humanos, reduciendo tiempos de espera y mejorando la satisfacción del cliente.",
+        image: claraImage,
+        benefits: ["Respuesta inmediata 24/7", "Reduce costes operativos hasta 80%", "Mejora satisfacción del cliente"]
+      },
+      diego: {
+        name: "Diego",
+        role: "Especialista en Ventas y Comercial",
+        description: "Diego automatiza tu pipeline de ventas calificando leads, agendando demos y ejecutando secuencias automatizadas. Se conecta con tu CRM para mantener un seguimiento constante y aumentar las conversiones.",
+        image: diegoImage,
+        benefits: ["Automatiza pipeline de ventas", "Califica leads automáticamente", "Aumenta conversiones hasta 60%"]
+      },
+      marta: {
+        name: "Marta",
+        role: "Especialista en Gestión y Programación",
+        description: "Marta elimina las complicaciones de programar citas gestionando disponibilidad, enviando recordatorios automáticos y reprogramando en tiempo real. Perfecta para gestión de recursos humanos y procesos administrativos.",
+        image: martaImage,
+        benefits: ["Gestiona disponibilidad en tiempo real", "Automatiza recordatorios", "Elimina idas y vueltas"]
+      }
+    };
+    
+    return agentDetails[agentKey as keyof typeof agentDetails] || agentDetails.clara;
   };
 
   const resetQuiz = () => {
@@ -327,52 +359,81 @@ const Index = () => {
                 )}
               </div>
             ) : (
-              <div className="text-center">
-                <div className="bg-maia-blue/5 rounded-2xl p-8 mb-8">
-                  <h3 className="text-3xl font-bold text-maia-blue mb-6">
-                    ¡Cuestionario completado!
-                  </h3>
-                  
-                  <p className="text-xl text-gray-700 mb-6">
-                    Gracias por completar nuestro cuestionario.
-                  </p>
-                  
-                  <div className="bg-white rounded-xl p-6 mb-6 max-w-md mx-auto">
-                    <h4 className="font-semibold text-maia-blue mb-4">Tus respuestas:</h4>
-                    <div className="space-y-2 text-left">
-                      {answers.map((answer, index) => (
-                        <div key={index} className="text-gray-600">
-                          <span className="font-medium">Pregunta {index + 1}:</span> {answer}
+              (() => {
+                const recommendedAgentKey = getRecommendedAgent();
+                const recommendedAgent = getAgentDetails(recommendedAgentKey);
+                
+                return (
+                  <div className="text-center">
+                    <div className="bg-maia-blue/5 rounded-2xl p-8 mb-8">
+                      <h3 className="text-3xl font-bold text-maia-blue mb-6">
+                        ¡Tu agente MAIA ideal es...!
+                      </h3>
+                      
+                      {/* Agent Recommendation Card */}
+                      <div className="bg-white rounded-2xl p-8 mb-8 shadow-lg max-w-2xl mx-auto">
+                        <div className="flex flex-col md:flex-row items-center gap-6">
+                          {/* Agent Image */}
+                          <div className="w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0">
+                            <img 
+                              src={recommendedAgent.image} 
+                              alt={`${recommendedAgent.name} - ${recommendedAgent.role}`}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          
+                          {/* Agent Info */}
+                          <div className="flex-1 text-left">
+                            <h4 className="text-2xl font-bold text-maia-blue mb-2">
+                              {recommendedAgent.name}
+                            </h4>
+                            <p className="text-lg font-semibold text-gray-600 mb-3">
+                              {recommendedAgent.role}
+                            </p>
+                            <p className="text-gray-700 leading-relaxed mb-4">
+                              {recommendedAgent.description}
+                            </p>
+                            
+                            {/* Benefits */}
+                            <div className="space-y-2">
+                              {recommendedAgent.benefits.map((benefit, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                  <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                                  <span className="text-sm text-gray-600">{benefit}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
                         </div>
-                      ))}
+                      </div>
+                      
+                      <p className="text-lg text-gray-700 mb-8">
+                        Basado en tu sector y necesidades, <strong>{recommendedAgent.name}</strong> es el agente perfecto para transformar tu negocio.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                      <Link to="/contacto">
+                        <Button 
+                          size="lg"
+                          className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                        >
+                          Solicitar demo gratuita con {recommendedAgent.name}
+                        </Button>
+                      </Link>
+                      
+                      <Button 
+                        onClick={resetQuiz}
+                        variant="outline"
+                        size="lg"
+                        className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-lg w-full sm:w-auto"
+                      >
+                        Repetir cuestionario
+                      </Button>
                     </div>
                   </div>
-                  
-                  <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                    Pronto implementaremos la lógica para recomendarte el agente ideal basado en tus respuestas.
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/contacto">
-                    <Button 
-                      size="lg"
-                      className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-3 rounded-xl font-semibold"
-                    >
-                      Solicitar demo personalizada
-                    </Button>
-                  </Link>
-                  
-                  <Button 
-                    onClick={resetQuiz}
-                    variant="outline"
-                    size="lg"
-                    className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-3 rounded-xl font-semibold"
-                  >
-                    Repetir cuestionario
-                  </Button>
-                </div>
-              </div>
+                );
+              })()
             )}
           </div>
         </section>
