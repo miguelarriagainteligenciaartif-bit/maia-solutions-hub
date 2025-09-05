@@ -1,12 +1,19 @@
 import { Button } from '@/components/ui/button';
-import { Check, Folder, FileSpreadsheet, MessageCircle, BarChart3, FileText, ShoppingBag } from 'lucide-react';
+import { Check, ChevronRight, ChevronLeft } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import claraImage from '@/assets/agent-customer-service.jpg';
 import diegoImage from '@/assets/agent-sales.jpg';
 import martaImage from '@/assets/agent-appointments.jpg';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
+
+// Import integration logos
+import googleDriveLogo from '@/assets/logos/google-drive.png';
+import microsoftExcelLogo from '@/assets/logos/microsoft-excel.png';
+import slackLogo from '@/assets/logos/slack.png';
+import salesforceLogo from '@/assets/logos/salesforce.png';
+import notionLogo from '@/assets/logos/notion.png';
+import shopifyLogo from '@/assets/logos/shopify.png';
 
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -468,37 +475,37 @@ const Index = () => {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-4xl mx-auto">
             {/* Google Drive */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <Folder className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={googleDriveLogo} alt="Google Drive" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Google Drive</span>
             </div>
 
             {/* Excel */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <FileSpreadsheet className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={microsoftExcelLogo} alt="Microsoft Excel" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Excel</span>
             </div>
 
             {/* Slack */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <MessageCircle className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={slackLogo} alt="Slack" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Slack</span>
             </div>
 
             {/* Salesforce */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <BarChart3 className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={salesforceLogo} alt="Salesforce" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Salesforce</span>
             </div>
 
             {/* Notion */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <FileText className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={notionLogo} alt="Notion" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Notion</span>
             </div>
 
             {/* Shopify */}
             <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <ShoppingBag className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <img src={shopifyLogo} alt="Shopify" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
               <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Shopify</span>
             </div>
           </div>
