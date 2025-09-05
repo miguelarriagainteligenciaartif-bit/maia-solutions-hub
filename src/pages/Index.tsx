@@ -559,10 +559,10 @@ const Index = () => {
       </section>
 
       {/* Blog Section */}
-      <section className="py-20 px-6 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-maia-blue mb-6">
               Blog de MAIA
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
