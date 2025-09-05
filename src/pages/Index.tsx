@@ -21,6 +21,11 @@ import trelloLogo from '@/assets/logos/trello.png';
 import hubspotLogo from '@/assets/logos/hubspot.png';
 import asanaLogo from '@/assets/logos/asana.png';
 
+// Import blog images
+import blogAIAgents from '@/assets/blog-ai-agents-coordination.jpg';
+import blogSalesTransformation from '@/assets/blog-ai-sales-transformation.jpg';
+import blogExcelToAI from '@/assets/blog-excel-to-ai.jpg';
+
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
@@ -549,6 +554,94 @@ const Index = () => {
                 </span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section className="py-20 px-6 bg-gradient-to-br from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Blog de MAIA
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Ideas y tendencias sobre Inteligencia Artificial aplicada a los negocios.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Article 1 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogAIAgents} 
+                  alt="El futuro del trabajo con agentes de IA coordinados"
+                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                  El futuro del trabajo con agentes de IA coordinados
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Descubre cómo los equipos de agentes inteligentes están revolucionando la colaboración empresarial y creando nuevas oportunidades de productividad.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
+
+            {/* Article 2 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogSalesTransformation} 
+                  alt="Cómo la IA está transformando las ventas en 2025"
+                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                  Cómo la IA está transformando las ventas en 2025
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Explora las nuevas estrategias de ventas impulsadas por inteligencia artificial que están redefiniendo la experiencia del cliente y mejorando los resultados.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
+
+            {/* Article 3 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogExcelToAI} 
+                  alt="Del Excel al Agente MAIA: la nueva era de la productividad"
+                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                  Del Excel al Agente MAIA: la nueva era de la productividad
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Un recorrido por la evolución de las herramientas de productividad, desde las hojas de cálculo hasta los agentes de IA inteligentes.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
