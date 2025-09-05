@@ -14,12 +14,19 @@ import slackLogo from '@/assets/logos/slack.png';
 import salesforceLogo from '@/assets/logos/salesforce.png';
 import notionLogo from '@/assets/logos/notion.png';
 import shopifyLogo from '@/assets/logos/shopify.png';
+import zapierLogo from '@/assets/logos/zapier.png';
+import gmailLogo from '@/assets/logos/gmail.png';
+import wordpressLogo from '@/assets/logos/wordpress.png';
+import trelloLogo from '@/assets/logos/trello.png';
+import hubspotLogo from '@/assets/logos/hubspot.png';
+import asanaLogo from '@/assets/logos/asana.png';
 
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
+  const [integrationsVisible, setIntegrationsVisible] = useState(false);
 
   const quizQuestions = [
     {
@@ -62,8 +69,28 @@ const Index = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
+    // Observer for integrations animation
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIntegrationsVisible(true);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const integrationsSection = document.getElementById('integrations-section');
+    if (integrationsSection) {
+      observer.observe(integrationsSection);
+    }
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const handleAnswerSelect = (option: any) => {
@@ -462,7 +489,7 @@ const Index = () => {
       </section>
 
       {/* Integrations Section */}
-      <section className="py-20 px-6 bg-gradient-to-b from-maia-blue/5 to-white">
+      <section id="integrations-section" className="py-20 px-6 bg-gradient-to-b from-maia-blue/5 to-white">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             Conecta MAIA con tus herramientas favoritas
@@ -472,42 +499,54 @@ const Index = () => {
           </p>
 
           {/* Logos Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-5xl mx-auto">
-            {/* Google Drive */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={googleDriveLogo} alt="Google Drive" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Google Drive</span>
-            </div>
-
-            {/* Excel */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={microsoftExcelLogo} alt="Microsoft Excel" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Excel</span>
-            </div>
-
-            {/* Slack */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={slackLogo} alt="Slack" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Slack</span>
-            </div>
-
-            {/* Salesforce */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={salesforceLogo} alt="Salesforce" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Salesforce</span>
-            </div>
-
-            {/* Notion */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={notionLogo} alt="Notion" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Notion</span>
-            </div>
-
-            {/* Shopify */}
-            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
-              <img src={shopifyLogo} alt="Shopify" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Shopify</span>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 max-w-6xl mx-auto">
+            {[
+              { logo: googleDriveLogo, name: 'Google Drive', delay: 0 },
+              { logo: microsoftExcelLogo, name: 'Excel', delay: 100 },
+              { logo: slackLogo, name: 'Slack', delay: 200 },
+              { logo: salesforceLogo, name: 'Salesforce', delay: 300 },
+              { logo: notionLogo, name: 'Notion', delay: 400 },
+              { logo: shopifyLogo, name: 'Shopify', delay: 500 },
+              { logo: zapierLogo, name: 'Zapier', delay: 600 },
+              { logo: gmailLogo, name: 'Gmail', delay: 700 },
+              { logo: wordpressLogo, name: 'WordPress', delay: 800 },
+              { logo: trelloLogo, name: 'Trello', delay: 900 },
+              { logo: hubspotLogo, name: 'HubSpot', delay: 1000 },
+              { logo: asanaLogo, name: 'Asana', delay: 1100 }
+            ].map((integration, index) => (
+              <div 
+                key={integration.name}
+                className={`
+                  flex flex-col items-center justify-center p-6 bg-white/80 backdrop-blur-sm rounded-xl 
+                  border border-white/50 transition-all duration-500 cursor-pointer group
+                  hover:bg-white hover:border-maia-blue/30 hover:shadow-2xl hover:shadow-maia-blue/20
+                  hover:-translate-y-3 hover:scale-105
+                  ${integrationsVisible ? 'animate-fade-in opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+                `}
+                style={{
+                  animationDelay: integrationsVisible ? `${integration.delay}ms` : '0ms',
+                  filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.filter = 'drop-shadow(0 8px 25px rgba(59, 130, 246, 0.4))';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.filter = 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))';
+                }}
+              >
+                <div className="relative group-hover:animate-pulse">
+                  <img 
+                    src={integration.logo} 
+                    alt={integration.name} 
+                    className="w-12 h-12 mb-3 transition-all duration-300 group-hover:scale-110 group-hover:brightness-110" 
+                  />
+                  <div className="absolute inset-0 bg-maia-blue/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"></div>
+                </div>
+                <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue transition-colors duration-300">
+                  {integration.name}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
