@@ -350,7 +350,7 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             {/* Left Column - Text */}
             <div className="space-y-8 z-10 relative">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-maia-blue leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight">
                 La nueva era del trabajo: agentes de IA que potencian tu negocio como nunca antes.
               </h1>
               
@@ -420,7 +420,7 @@ const Index = () => {
       {/* Agents Section */}
       <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
             Conoce a tus Agentes MAIA
           </h2>
           <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
@@ -499,7 +499,7 @@ const Index = () => {
       {/* Integrations Section */}
       <section id="integrations-section" className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
             Conecta MAIA con tus herramientas favoritas
           </h2>
           <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
@@ -565,7 +565,7 @@ const Index = () => {
       <section className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-maia-blue mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
               Blog de MAIA
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
