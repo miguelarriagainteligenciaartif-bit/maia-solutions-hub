@@ -462,7 +462,7 @@ const Index = () => {
       </section>
 
       {/* Integrations Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-gradient-to-b from-maia-blue/5 to-white">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             Conecta MAIA con tus herramientas favoritas
@@ -472,41 +472,41 @@ const Index = () => {
           </p>
 
           {/* Logos Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-5xl mx-auto">
             {/* Google Drive */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={googleDriveLogo} alt="Google Drive" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Google Drive</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={googleDriveLogo} alt="Google Drive" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Google Drive</span>
             </div>
 
             {/* Excel */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={microsoftExcelLogo} alt="Microsoft Excel" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Excel</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={microsoftExcelLogo} alt="Microsoft Excel" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Excel</span>
             </div>
 
             {/* Slack */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={slackLogo} alt="Slack" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Slack</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={slackLogo} alt="Slack" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Slack</span>
             </div>
 
             {/* Salesforce */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={salesforceLogo} alt="Salesforce" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Salesforce</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={salesforceLogo} alt="Salesforce" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Salesforce</span>
             </div>
 
             {/* Notion */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={notionLogo} alt="Notion" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Notion</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={notionLogo} alt="Notion" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Notion</span>
             </div>
 
             {/* Shopify */}
-            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
-              <img src={shopifyLogo} alt="Shopify" className="w-12 h-12 mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Shopify</span>
+            <div className="flex flex-col items-center justify-center p-8 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 hover:bg-white hover:border-maia-blue/20 transition-all duration-300 hover:shadow-lg hover:scale-105 group">
+              <img src={shopifyLogo} alt="Shopify" className="w-14 h-14 mb-4 group-hover:scale-110 transition-transform" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue">Shopify</span>
             </div>
           </div>
         </div>
