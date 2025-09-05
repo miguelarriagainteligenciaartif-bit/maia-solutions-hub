@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Check, ChevronRight, ChevronLeft } from 'lucide-react';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import claraImage from '@/assets/agent-customer-service.jpg';
 import diegoImage from '@/assets/agent-sales.jpg';
@@ -835,6 +841,123 @@ const Index = () => {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 px-6 bg-maia-gradient">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
+              Preguntas Frecuentes
+            </h2>
+          </div>
+
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            <AccordionItem value="item-1" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Qué es un agente MAIA?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Son inteligencias artificiales personalizadas que automatizan procesos específicos de tu negocio.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-2" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Necesito saber programar para usar MAIA?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  No, MAIA se integra fácilmente y tú solo defines lo que quieres automatizar.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-3" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿En qué sectores se puede aplicar MAIA?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Recursos Humanos, Finanzas, Retail, Turismo, Restauración, Educación, Legal y Sector Público.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-4" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Cómo se integra con mis herramientas actuales?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  MAIA cuenta con más de 8.000 integraciones con software como Excel, Notion, Slack o Salesforce.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-5" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Puedo probar un agente antes de contratarlo?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Sí, ofrecemos demos gratuitas para que experimentes cómo funciona en tu propio entorno.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-6" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Es seguro usar agentes MAIA?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Sí, trabajamos con protocolos de seguridad y protección de datos para empresas.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-7" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Cuánto tiempo tarda en implementarse un agente?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Generalmente entre 24 y 72 horas según el tipo de agente y el sector.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-8" className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg border-0 px-6">
+              <AccordionTrigger className="text-left py-6 hover:no-underline">
+                <span className="text-lg font-semibold text-blue-900">
+                  ¿Qué diferencia a MAIA de otros asistentes de IA?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-6">
+                <p className="text-gray-700 leading-relaxed">
+                  Nuestros agentes no son genéricos, están coordinados entre sí y adaptados a cada sector.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </section>
 
