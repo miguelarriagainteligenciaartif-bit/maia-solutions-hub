@@ -350,11 +350,11 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             {/* Left Column - Text */}
             <div className="space-y-8 z-10 relative">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
                 La nueva era del trabajo: agentes de IA que potencian tu negocio como nunca antes.
               </h1>
               
-              <p className="text-xl md:text-2xl text-gray-700 font-medium">
+              <p className="text-xl md:text-2xl text-blue-800 font-medium">
                 Con MAIA, la inteligencia artificial se convierte en tu mejor equipo.
               </p>
 
@@ -371,7 +371,7 @@ const Index = () => {
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" />
                     </div>
-                    <span className="text-gray-700 text-lg">{benefit}</span>
+                    <span className="text-blue-800 text-lg">{benefit}</span>
                   </div>
                 ))}
               </div>
