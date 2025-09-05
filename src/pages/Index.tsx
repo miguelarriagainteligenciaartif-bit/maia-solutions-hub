@@ -521,28 +521,30 @@ const Index = () => {
                   border border-white/50 transition-all duration-500 cursor-pointer group
                   hover:bg-white hover:border-maia-blue/30 hover:shadow-2xl hover:shadow-maia-blue/20
                   hover:-translate-y-3 hover:scale-105
-                  ${integrationsVisible ? 'animate-fade-in opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+                  ${integrationsVisible ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'}
                 `}
                 style={{
                   animationDelay: integrationsVisible ? `${integration.delay}ms` : '0ms',
                   filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.filter = 'drop-shadow(0 8px 25px rgba(59, 130, 246, 0.4))';
+                  e.currentTarget.style.filter = 'drop-shadow(0 8px 25px rgba(59, 130, 246, 0.4)) brightness(1.1)';
+                  e.currentTarget.style.transform = 'translateY(-8px) scale(1.05)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.filter = 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))';
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
                 }}
               >
                 <div className="relative group-hover:animate-pulse">
                   <img 
                     src={integration.logo} 
                     alt={integration.name} 
-                    className="w-12 h-12 mb-3 transition-all duration-300 group-hover:scale-110 group-hover:brightness-110" 
+                    className="w-12 h-12 mb-3 transition-all duration-300 group-hover:scale-110 group-hover:brightness-110 group-hover:saturate-150" 
                   />
-                  <div className="absolute inset-0 bg-maia-blue/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-maia-blue/20 to-cyan-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"></div>
                 </div>
-                <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue transition-colors duration-300">
+                <span className="text-sm font-medium text-gray-600 group-hover:text-maia-blue group-hover:font-semibold transition-all duration-300">
                   {integration.name}
                 </span>
               </div>
