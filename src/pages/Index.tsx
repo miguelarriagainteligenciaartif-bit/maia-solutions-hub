@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
+import { Check, Folder, FileSpreadsheet, MessageCircle, BarChart3, FileText, ShoppingBag } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import claraImage from '@/assets/agent-customer-service.jpg';
 import diegoImage from '@/assets/agent-sales.jpg';
@@ -450,6 +450,57 @@ const Index = () => {
             >
               {showQuiz ? 'Ocultar cuestionario' : 'Descubre tu agente ideal'}
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Integrations Section */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+            Conecta MAIA con tus herramientas favoritas
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
+            Más de 8.000 integraciones disponibles para que trabajes con lo que ya usas.
+          </p>
+
+          {/* Logos Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 max-w-4xl mx-auto">
+            {/* Google Drive */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <Folder className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Google Drive</span>
+            </div>
+
+            {/* Excel */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <FileSpreadsheet className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Excel</span>
+            </div>
+
+            {/* Slack */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <MessageCircle className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Slack</span>
+            </div>
+
+            {/* Salesforce */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <BarChart3 className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Salesforce</span>
+            </div>
+
+            {/* Notion */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <FileText className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Notion</span>
+            </div>
+
+            {/* Shopify */}
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-lg group">
+              <ShoppingBag className="w-12 h-12 text-gray-600 mb-3 group-hover:text-gray-800 transition-colors" />
+              <span className="text-sm font-medium text-gray-600 group-hover:text-gray-800">Shopify</span>
+            </div>
           </div>
         </div>
       </section>
