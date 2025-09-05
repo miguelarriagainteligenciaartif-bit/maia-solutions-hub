@@ -25,6 +25,9 @@ import asanaLogo from '@/assets/logos/asana.png';
 import blogAIAgents from '@/assets/blog-ai-agents-coordination.jpg';
 import blogSalesTransformation from '@/assets/blog-ai-sales-transformation.jpg';
 import blogExcelToAI from '@/assets/blog-excel-to-ai.jpg';
+import blogAIFinance from '@/assets/blog-ai-finance.jpg';
+import blogSmartRestaurant from '@/assets/blog-smart-restaurant.jpg';
+import blogAIEducation from '@/assets/blog-ai-education.jpg';
 
 const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -572,17 +575,17 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Article 1 */}
-            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
               <div className="relative overflow-hidden">
                 <img 
                   src={blogAIAgents} 
                   alt="El futuro del trabajo con agentes de IA coordinados"
-                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
                   El futuro del trabajo con agentes de IA coordinados
                 </h3>
                 <p className="text-gray-600 text-sm mb-4 line-clamp-2">
@@ -596,17 +599,17 @@ const Index = () => {
             </article>
 
             {/* Article 2 */}
-            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
               <div className="relative overflow-hidden">
                 <img 
                   src={blogSalesTransformation} 
                   alt="Cómo la IA está transformando las ventas en 2025"
-                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
                   Cómo la IA está transformando las ventas en 2025
                 </h3>
                 <p className="text-gray-600 text-sm mb-4 line-clamp-2">
@@ -620,21 +623,93 @@ const Index = () => {
             </article>
 
             {/* Article 3 */}
-            <article className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
               <div className="relative overflow-hidden">
                 <img 
                   src={blogExcelToAI} 
                   alt="Del Excel al Agente MAIA: la nueva era de la productividad"
-                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
                   Del Excel al Agente MAIA: la nueva era de la productividad
                 </h3>
                 <p className="text-gray-600 text-sm mb-4 line-clamp-2">
                   Un recorrido por la evolución de las herramientas de productividad, desde las hojas de cálculo hasta los agentes de IA inteligentes.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
+
+            {/* Article 4 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogAIFinance} 
+                  alt="IA y Finanzas: cómo automatizar decisiones clave"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
+                  IA y Finanzas: cómo automatizar decisiones clave
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Descubre cómo la inteligencia artificial está transformando el sector financiero con decisiones automatizadas más rápidas y precisas.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
+
+            {/* Article 5 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogSmartRestaurant} 
+                  alt="Restauración inteligente: agentes que gestionan reservas y pedidos"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
+                  Restauración inteligente: agentes que gestionan reservas y pedidos
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Explora cómo los agentes de IA están revolucionando la industria gastronómica con gestión automatizada de reservas y optimización de pedidos.
+                </p>
+                <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
+                  Leer más
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </article>
+
+            {/* Article 6 */}
+            <article className="bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 group">
+              <div className="relative overflow-hidden">
+                <img 
+                  src={blogAIEducation} 
+                  alt="La educación del futuro: tutores virtuales con IA"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-maia-blue transition-colors duration-300">
+                  La educación del futuro: tutores virtuales con IA
+                </h3>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                  Conoce cómo los tutores virtuales impulsados por IA están personalizando la educación y creando experiencias de aprendizaje más efectivas.
                 </p>
                 <button className="inline-flex items-center px-4 py-2 text-sm font-medium text-maia-blue bg-maia-blue/10 rounded-lg hover:bg-maia-blue hover:text-white transition-all duration-300">
                   Leer más
