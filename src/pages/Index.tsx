@@ -506,7 +506,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Agents Section */}
+      {/* Agents Section with Integrated Quiz */}
       <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
@@ -517,7 +517,7 @@ const Index = () => {
           </p>
 
           {/* Agents Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
+          <div className="grid md:grid-cols-3 gap-8 mt-16 mb-20">
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
@@ -560,20 +560,15 @@ const Index = () => {
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Quiz Section - Descubre tu agente ideal */}
-      <section id="quiz-section" className="py-20 px-6 bg-gradient-to-br from-slate-50 to-blue-50">
-        <div className="max-w-4xl mx-auto">
-          {/* Quiz Intro */}
-          {!showQuiz && answers.length === 0 && (
-            <div className="text-center space-y-8 mb-12">
-              <div className="bg-white rounded-2xl p-8 shadow-lg border border-blue-100">
+          {/* Integrated Quiz Section */}
+          <div className="max-w-4xl mx-auto">
+            {!showQuiz && answers.length === 0 && (
+              <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 shadow-lg">
                 <h3 className="text-2xl md:text-3xl font-bold text-blue-900 mb-4">
                   Descubre tu agente ideal
                 </h3>
-                <p className="text-lg text-blue-700 mb-6">
+                <p className="text-lg text-blue-800 mb-6">
                   Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
                 </p>
                 <Button 
@@ -583,107 +578,107 @@ const Index = () => {
                   Comenzar test <ChevronRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Quiz Content */}
-          {showQuiz && answers.length < quizQuestions.length && (
-            <div className="bg-white rounded-2xl p-8 shadow-lg border border-blue-100 mb-12">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl md:text-2xl font-bold text-blue-900">
-                  {currentStep === 0 ? "SELECCIONA TU SECTOR" : quizQuestions[currentStep].question}
-                </h3>
-                <div className="flex items-center space-x-2">
-                  {currentStep > 0 && (
-                    <Button 
-                      onClick={goBack}
+            {/* Quiz Content */}
+            {showQuiz && answers.length < quizQuestions.length && (
+              <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 shadow-lg">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl md:text-2xl font-bold text-blue-900">
+                    {currentStep === 0 ? "SELECCIONA TU SECTOR" : quizQuestions[currentStep].question}
+                  </h3>
+                  <div className="flex items-center space-x-2">
+                    {currentStep > 0 && (
+                      <Button 
+                        onClick={goBack}
+                        variant="outline"
+                        size="sm"
+                        className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </Button>
+                    )}
+                    <span className="text-sm text-blue-800">
+                      {currentStep + 1} / {quizQuestions.length}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  {quizQuestions[currentStep].options.map((option, index) => (
+                    <Button
+                      key={index}
+                      onClick={() => handleAnswerSelect(option)}
                       variant="outline"
-                      size="sm"
-                      className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
+                      className="p-4 h-auto text-left justify-start border-2 border-white/50 bg-white/10 hover:border-maia-blue hover:bg-white/30 transition-all duration-300"
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <span className="text-blue-900 font-medium">{option.text}</span>
                     </Button>
-                  )}
-                  <span className="text-sm text-blue-600">
-                    {currentStep + 1} / {quizQuestions.length}
-                  </span>
+                  ))}
                 </div>
               </div>
+            )}
 
-              <div className="grid md:grid-cols-2 gap-4">
-                {quizQuestions[currentStep].options.map((option, index) => (
-                  <Button
-                    key={index}
-                    onClick={() => handleAnswerSelect(option)}
-                    variant="outline"
-                    className="p-4 h-auto text-left justify-start border-2 border-blue-200 hover:border-maia-blue hover:bg-blue-50 transition-all duration-300"
-                  >
-                    <span className="text-blue-900 font-medium">{option.text}</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Quiz Results */}
-          {answers.length === quizQuestions.length && (
-            <div className="bg-white rounded-2xl p-8 shadow-lg border border-blue-100 mb-12">
-              <div className="text-center space-y-6">
-                <h3 className="text-2xl md:text-3xl font-bold text-blue-900">
-                  ¡Tu agente ideal es!
-                </h3>
-                
-                {(() => {
-                  const recommendedAgentKey = getRecommendedAgent();
-                  const agent = getAgentDetails(recommendedAgentKey);
+            {/* Quiz Results */}
+            {answers.length === quizQuestions.length && (
+              <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 shadow-lg">
+                <div className="text-center space-y-6">
+                  <h3 className="text-2xl md:text-3xl font-bold text-blue-900">
+                    ¡Tu agente ideal es!
+                  </h3>
                   
-                  return (
-                    <div className="max-w-md mx-auto">
-                      <div className="relative mb-6">
-                        <img 
-                          src={agent.image} 
-                          alt={agent.name}
-                          className="w-32 h-32 mx-auto rounded-full object-cover shadow-lg"
-                        />
-                        <div className="absolute -bottom-2 -right-2 bg-maia-blue text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
-                          IA
+                  {(() => {
+                    const recommendedAgentKey = getRecommendedAgent();
+                    const agent = getAgentDetails(recommendedAgentKey);
+                    
+                    return (
+                      <div className="max-w-md mx-auto">
+                        <div className="relative mb-6">
+                          <img 
+                            src={agent.image} 
+                            alt={agent.name}
+                            className="w-32 h-32 mx-auto rounded-full object-cover shadow-lg"
+                          />
+                          <div className="absolute -bottom-2 -right-2 bg-maia-blue text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
+                            IA
+                          </div>
+                        </div>
+                        
+                        <h4 className="text-2xl font-bold text-blue-900 mb-2">{agent.name}</h4>
+                        <p className="text-lg text-maia-blue font-semibold mb-4">{agent.role}</p>
+                        <p className="text-blue-800 mb-6">{agent.description}</p>
+                        
+                        <div className="space-y-3 mb-6">
+                          <h5 className="font-semibold text-blue-900">Beneficios clave:</h5>
+                          {agent.benefits.map((benefit, index) => (
+                            <div key={index} className="flex items-center space-x-2 text-sm text-blue-800">
+                              <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                              <span>{benefit}</span>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="flex flex-col sm:flex-row gap-4">
+                          <Link to="/contacto" className="flex-1">
+                            <Button className="w-full bg-maia-blue hover:bg-maia-blue-dark text-white">
+                              Solicitar demo
+                            </Button>
+                          </Link>
+                          <Button 
+                            onClick={resetQuiz}
+                            variant="outline"
+                            className="flex-1 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
+                          >
+                            Repetir test
+                          </Button>
                         </div>
                       </div>
-                      
-                      <h4 className="text-2xl font-bold text-blue-900 mb-2">{agent.name}</h4>
-                      <p className="text-lg text-maia-blue font-semibold mb-4">{agent.role}</p>
-                      <p className="text-blue-700 mb-6">{agent.description}</p>
-                      
-                      <div className="space-y-3 mb-6">
-                        <h5 className="font-semibold text-blue-900">Beneficios clave:</h5>
-                        {agent.benefits.map((benefit, index) => (
-                          <div key={index} className="flex items-center space-x-2 text-sm text-blue-700">
-                            <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
-                            <span>{benefit}</span>
-                          </div>
-                        ))}
-                      </div>
-                      
-                      <div className="flex flex-col sm:flex-row gap-4">
-                        <Link to="/contacto" className="flex-1">
-                          <Button className="w-full bg-maia-blue hover:bg-maia-blue-dark text-white">
-                            Solicitar demo
-                          </Button>
-                        </Link>
-                        <Button 
-                          onClick={resetQuiz}
-                          variant="outline"
-                          className="flex-1 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
-                        >
-                          Repetir test
-                        </Button>
-                      </div>
-                    </div>
-                  );
-                })()}
+                    );
+                  })()}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
