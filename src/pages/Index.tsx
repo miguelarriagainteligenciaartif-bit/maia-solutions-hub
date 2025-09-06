@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Check, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Check, ChevronRight, ChevronLeft, Clock, Zap, TrendingUp } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -384,14 +384,19 @@ const Index = () => {
 
               {/* Main CTA Buttons */}
               <div className="mt-12 flex flex-col sm:flex-row gap-4">
-                <Link to="/beneficios">
-                  <Button 
-                    size="lg" 
-                    className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
-                  >
-                    Beneficios de MAIA
-                  </Button>
-                </Link>
+                <Button 
+                  size="lg" 
+                  onClick={() => {
+                    const benefitsSection = document.getElementById('benefits-section');
+                    benefitsSection?.scrollIntoView({ 
+                      behavior: 'smooth',
+                      block: 'center'
+                    });
+                  }}
+                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                >
+                  Beneficios de MAIA
+                </Button>
                 
                 <Button 
                   size="lg" 
@@ -421,6 +426,79 @@ const Index = () => {
                 {/* Overlay glow effect */}
                 <div className="absolute inset-0 rounded-2xl bg-maia-blue/10 opacity-50"></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section id="benefits-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          {/* Title Section */}
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
+              Beneficios de MAIA
+            </h2>
+            <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto">
+              Descubre cómo nuestros agentes de IA impulsan tu negocio
+            </p>
+          </div>
+
+          {/* Benefits Grid */}
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+            {/* Benefit 1 */}
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <Clock 
+                  className="w-16 h-16" 
+                  color="#1e40af" 
+                  strokeWidth={2}
+                  fill="none"
+                />
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">
+                Disponible 24/7
+              </h3>
+              <p className="text-lg text-blue-800">
+                Siempre operativo en todos los canales, sin interrupciones.
+              </p>
+            </div>
+
+            {/* Benefit 2 */}
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <Zap 
+                  className="w-16 h-16" 
+                  color="#1e40af" 
+                  strokeWidth={2}
+                  fill="none"
+                  style={{ filter: 'drop-shadow(0 0 8px rgba(30, 64, 175, 0.3))' }}
+                />
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">
+                Ejecución instantánea
+              </h3>
+              <p className="text-lg text-blue-800">
+                Automatiza tareas repetitivas con rapidez y precisión.
+              </p>
+            </div>
+
+            {/* Benefit 3 */}
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <TrendingUp 
+                  className="w-16 h-16" 
+                  color="#1e40af" 
+                  strokeWidth={2}
+                  fill="none"
+                />
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">
+                Escalabilidad global
+              </h3>
+              <p className="text-lg text-blue-800">
+                Se adapta a tu negocio y crece contigo sin fricciones.
+              </p>
             </div>
           </div>
         </div>
