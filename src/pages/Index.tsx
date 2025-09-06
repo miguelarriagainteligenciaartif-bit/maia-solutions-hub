@@ -382,8 +382,8 @@ const Index = () => {
                 ))}
               </div>
 
-              {/* Main CTA Buttons */}
-              <div className="mt-12 flex flex-col sm:flex-row gap-4">
+              {/* Main CTA Button */}
+              <div className="mt-12">
                 <Button 
                   size="lg" 
                   onClick={() => {
@@ -396,21 +396,6 @@ const Index = () => {
                   className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
                 >
                   Beneficios de MAIA
-                </Button>
-                
-                <Button 
-                  size="lg" 
-                  onClick={() => {
-                    const agentsSection = document.getElementById('agents-section');
-                    agentsSection?.scrollIntoView({ 
-                      behavior: 'smooth',
-                      block: 'center'
-                    });
-                  }}
-                  variant="outline"
-                  className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
-                >
-                  Conoce a tus agentes MAIA
                 </Button>
               </div>
             </div>
@@ -500,6 +485,23 @@ const Index = () => {
                 Se adapta a tu negocio y crece contigo sin fricciones.
               </p>
             </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center mt-16">
+            <Button 
+              size="lg" 
+              onClick={() => {
+                const agentsSection = document.getElementById('agents-section');
+                agentsSection?.scrollIntoView({ 
+                  behavior: 'smooth',
+                  block: 'center'
+                });
+              }}
+              className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+            >
+              Conoce a tus agentes MAIA
+            </Button>
           </div>
         </div>
       </section>
