@@ -180,10 +180,10 @@ const Index = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
-              Beneficios de MAIA
+              {t.benefits.title}
             </h2>
             <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto">
-              Descubre cómo nuestros agentes de IA impulsan tu negocio
+              {t.benefits.subtitle}
             </p>
           </div>
 
@@ -195,8 +195,8 @@ const Index = () => {
                   <polyline points="12 6 12 12 16 14"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-blue-900 mb-4">Disponible 24/7</h3>
-              <p className="text-lg text-blue-800">Siempre operativo en todos los canales, sin interrupciones.</p>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">{t.benefits.items[0].title}</h3>
+              <p className="text-lg text-blue-800">{t.benefits.items[0].description}</p>
             </div>
 
             <div className="text-center space-y-8">
@@ -205,8 +205,8 @@ const Index = () => {
                   <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-blue-900 mb-4">Ejecución instantánea</h3>
-              <p className="text-lg text-blue-800">Automatiza tareas repetitivas con rapidez y precisión.</p>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">{t.benefits.items[1].title}</h3>
+              <p className="text-lg text-blue-800">{t.benefits.items[1].description}</p>
             </div>
 
             <div className="text-center space-y-8">
@@ -216,8 +216,8 @@ const Index = () => {
                   <polyline points="16 7 22 7 22 13"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-blue-900 mb-4">Escalabilidad global</h3>
-              <p className="text-lg text-blue-800">Se adapta a tu negocio y crece contigo sin fricciones.</p>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">{t.benefits.items[2].title}</h3>
+              <p className="text-lg text-blue-800">{t.benefits.items[2].description}</p>
             </div>
           </div>
 
@@ -230,7 +230,7 @@ const Index = () => {
               }}
               className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
-              Conoce a tus agentes MAIA
+              {t.benefits.cta}
             </Button>
           </div>
         </div>

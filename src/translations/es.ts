@@ -15,6 +15,25 @@ export const es = {
     ctaBenefits: "Beneficios de MAIA",
     ctaAgents: "Conoce a tus agentes MAIA"
   },
+  benefits: {
+    title: "Beneficios de MAIA",
+    subtitle: "Descubre cómo nuestros agentes de IA impulsan tu negocio",
+    items: [
+      {
+        title: "Disponible 24/7",
+        description: "Siempre operativo en todos los canales, sin interrupciones."
+      },
+      {
+        title: "Ejecución instantánea",
+        description: "Automatiza tareas repetitivas con rapidez y precisión."
+      },
+      {
+        title: "Escalabilidad global",
+        description: "Se adapta a tu negocio y crece contigo sin fricciones."
+      }
+    ],
+    cta: "Conoce a tus agentes MAIA"
+  },
   agents: {
     title: "Conoce a tus Agentes MAIA",
     subtitle: "Descubre cómo los agentes de IA pueden integrarse en tu negocio y asumir tareas clave.",
