@@ -7,41 +7,23 @@ import martaImage from '@/assets/agent-appointments.jpg';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { es } from '@/translations/es';
+import { en } from '@/translations/en';
+import { LanguageSelector } from '@/components/LanguageSelector';
 
 const Index = () => {
+  const { language } = useLanguage();
+  const t = language === 'es' ? es : en;
   const [isScrolled, setIsScrolled] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
 
-  const quizQuestions = [
-    {
-      question: "Selecciona tu sector",
-      options: [
-        { text: "Recursos Humanos", value: "rrhh" },
-        { text: "Educación", value: "educacion" },
-        { text: "Legal", value: "legal" },
-        { text: "Retail", value: "retail" },
-        { text: "Turismo", value: "turismo" },
-        { text: "Finanzas", value: "finanzas" },
-        { text: "Sector Público", value: "publico" }
-      ]
-    },
-    {
-      question: "Selecciona tu necesidad principal",
-      options: [
-        { text: "Reducir costes", value: "costes" },
-        { text: "Mejorar atención al cliente", value: "atencion" },
-        { text: "Automatizar ventas", value: "ventas" },
-        { text: "Procesar datos rápidamente", value: "datos" }
-      ]
-    }
-  ];
-
   const agents = {
-    clara: { name: "Clara", role: "Atención al Cliente", image: claraImage },
-    diego: { name: "Diego", role: "Comercial de Ventas", image: diegoImage },
-    marta: { name: "Marta", role: "Programadora de Citas", image: martaImage }
+    clara: { name: t.agents.clara.name, role: t.agents.clara.role, image: claraImage },
+    diego: { name: t.agents.diego.name, role: t.agents.diego.role, image: diegoImage },
+    marta: { name: t.agents.marta.name, role: t.agents.marta.role, image: martaImage }
   };
 
   useEffect(() => {
@@ -57,7 +39,7 @@ const Index = () => {
     const newAnswers = [...answers, option.value];
     setAnswers(newAnswers);
     
-    if (currentStep < quizQuestions.length - 1) {
+    if (currentStep < t.quiz.questions.length - 1) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -114,12 +96,15 @@ const Index = () => {
             />
           </div>
 
-          {/* CTA Button */}
-          <Link to="/contacto">
-            <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
-              Solicita tu demo gratuita
-            </Button>
-          </Link>
+          {/* Language Selector & CTA Button */}
+          <div className="flex items-center gap-4">
+            <LanguageSelector />
+            <Link to="/contacto">
+              <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+                {t.header.cta}
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -130,23 +115,16 @@ const Index = () => {
             {/* Left Column - Text */}
             <div className="space-y-8 z-10 relative">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-maia-blue leading-tight">
-                La nueva era del trabajo: agentes de IA que potencian tu negocio como nunca antes.
+                {t.hero.title}
               </h1>
               
               <p className="text-xl md:text-2xl text-gray-700 font-medium">
-                Con MAIA, la inteligencia artificial se convierte en tu mejor equipo.
+                {t.hero.subtitle}
               </p>
 
               {/* Benefits List */}
               <div className="space-y-4">
-                {[
-                  'Automatiza tareas complejas de principio a fin.',
-                  'Reduce costes operativos hasta un 80%.',
-                  'Procesa datos y ejecuta acciones en segundos.',
-                  'Libera a tu equipo de tareas repetitivas.',
-                  'Se integra fácilmente con tus sistemas actuales.',
-                  'Trading y DeFi con IA en crypto, acciones, forex, índices, metales y más.'
-                ].map((benefit, index) => (
+                {t.hero.benefits.map((benefit, index) => (
                   <div key={index} className="flex items-center space-x-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" />
@@ -163,7 +141,7 @@ const Index = () => {
                     size="lg" 
                     className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
                   >
-                    Beneficios de MAIA
+                    {t.hero.ctaBenefits}
                   </Button>
                 </Link>
                 
@@ -176,7 +154,7 @@ const Index = () => {
                   variant="outline"
                   className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
                 >
-                  Conoce a tus agentes MAIA
+                  {t.hero.ctaAgents}
                 </Button>
               </div>
             </div>
@@ -201,10 +179,10 @@ const Index = () => {
       <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
-            Conoce a tus Agentes MAIA
+            {t.agents.title}
           </h2>
           <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
-            Descubre cómo los agentes de IA pueden integrarse en tu negocio y asumir tareas clave.
+            {t.agents.subtitle}
           </p>
 
           {/* Agents Cards */}
@@ -212,42 +190,42 @@ const Index = () => {
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
-                <img src={claraImage} alt="Clara - AI Customer Service Agent" className="w-full h-full object-cover" />
+                <img src={claraImage} alt={`${t.agents.clara.name} - AI Customer Service Agent`} className="w-full h-full object-cover" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Clara — Atención al Cliente</h3>
+              <h3 className="text-2xl font-bold text-maia-blue mb-3">{t.agents.clara.name} — {t.agents.clara.role}</h3>
               <p className="text-red-600 font-semibold mb-4">
-                Problema: altos tiempos de espera y respuestas inconsistentes.
+                {t.agents.clara.problem}
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Responde 24/7 por chat, email y voz, gestiona FAQs, recupera pedidos y escala casos complejos a humanos.
+                <span className="font-semibold text-maia-blue">{language === 'es' ? 'Solución:' : 'Solution:'}</span> {t.agents.clara.solution}
               </p>
             </div>
 
             {/* Diego - Sales */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
-                <img src={diegoImage} alt="Diego - AI Sales Agent" className="w-full h-full object-cover" />
+                <img src={diegoImage} alt={`${t.agents.diego.name} - AI Sales Agent`} className="w-full h-full object-cover" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Diego — Comercial de Ventas</h3>
+              <h3 className="text-2xl font-bold text-maia-blue mb-3">{t.agents.diego.name} — {t.agents.diego.role}</h3>
               <p className="text-red-600 font-semibold mb-4">
-                Problema: pipeline irregular y falta de seguimiento.
+                {t.agents.diego.problem}
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Califica leads, agenda demos y ejecuta secuencias de ventas automatizadas conectadas a tu CRM.
+                <span className="font-semibold text-maia-blue">{language === 'es' ? 'Solución:' : 'Solution:'}</span> {t.agents.diego.solution}
               </p>
             </div>
 
             {/* Marta - Appointments */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
-                <img src={martaImage} alt="Marta - AI Appointments Agent" className="w-full h-full object-cover" />
+                <img src={martaImage} alt={`${t.agents.marta.name} - AI Appointments Agent`} className="w-full h-full object-cover" />
               </div>
-              <h3 className="text-2xl font-bold text-maia-blue mb-3">Marta — Programadora de Citas</h3>
+              <h3 className="text-2xl font-bold text-maia-blue mb-3">{t.agents.marta.name} — {t.agents.marta.role}</h3>
               <p className="text-red-600 font-semibold mb-4">
-                Problema: interminables idas y vueltas para cerrar reuniones.
+                {t.agents.marta.problem}
               </p>
               <p className="text-gray-700 leading-relaxed">
-                <span className="font-semibold text-maia-blue">Solución:</span> Gestiona disponibilidad, envía recordatorios automáticos y reprograma citas en tiempo real.
+                <span className="font-semibold text-maia-blue">{language === 'es' ? 'Solución:' : 'Solution:'}</span> {t.agents.marta.solution}
               </p>
             </div>
           </div>
@@ -259,7 +237,7 @@ const Index = () => {
               onClick={() => setShowQuiz(!showQuiz)}
               className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
-              {showQuiz ? 'Ocultar cuestionario' : 'Descubre tu agente ideal'}
+              {showQuiz ? t.agents.hideQuiz : t.agents.ctaQuiz}
             </Button>
           </div>
         </div>
@@ -269,24 +247,24 @@ const Index = () => {
       {showQuiz && (
         <section className="py-20 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
-            {answers.length < quizQuestions.length ? (
+            {answers.length < t.quiz.questions.length ? (
               <div className="text-center">
                 <div className="mb-8">
                   <div className="flex justify-center mb-4">
                     <div className="bg-maia-blue/10 rounded-full px-4 py-2">
                       <span className="text-maia-blue font-semibold">
-                        Pregunta {currentStep + 1} de {quizQuestions.length}
+                        {t.quiz.questionLabel} {currentStep + 1} {t.quiz.of} {t.quiz.questions.length}
                       </span>
                     </div>
                   </div>
                   
                   <h3 className="text-2xl md:text-3xl font-bold text-maia-blue mb-8">
-                    {quizQuestions[currentStep].question}
+                    {t.quiz.questions[currentStep].question}
                   </h3>
                 </div>
 
                 <div className="space-y-4 max-w-2xl mx-auto">
-                  {quizQuestions[currentStep].options.map((option, index) => (
+                  {t.quiz.questions[currentStep].options.map((option, index) => (
                     <button
                       key={index}
                       onClick={() => handleAnswerSelect(option)}
@@ -310,7 +288,7 @@ const Index = () => {
                       className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white"
                     >
                       <ChevronLeft className="w-4 h-4 mr-2" />
-                      Anterior
+                      {t.quiz.previous}
                     </Button>
                   </div>
                 )}
@@ -319,26 +297,26 @@ const Index = () => {
               <div className="text-center">
                 <div className="bg-maia-blue/5 rounded-2xl p-8 mb-8">
                   <h3 className="text-3xl font-bold text-maia-blue mb-6">
-                    ¡Cuestionario completado!
+                    {t.quiz.completed.title}
                   </h3>
                   
                   <p className="text-xl text-gray-700 mb-6">
-                    Gracias por completar nuestro cuestionario.
+                    {t.quiz.completed.thanks}
                   </p>
                   
                   <div className="bg-white rounded-xl p-6 mb-6 max-w-md mx-auto">
-                    <h4 className="font-semibold text-maia-blue mb-4">Tus respuestas:</h4>
+                    <h4 className="font-semibold text-maia-blue mb-4">{t.quiz.completed.answersTitle}</h4>
                     <div className="space-y-2 text-left">
                       {answers.map((answer, index) => (
                         <div key={index} className="text-gray-600">
-                          <span className="font-medium">Pregunta {index + 1}:</span> {answer}
+                          <span className="font-medium">{t.quiz.completed.questionPrefix} {index + 1}:</span> {answer}
                         </div>
                       ))}
                     </div>
                   </div>
                   
                   <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-                    Pronto implementaremos la lógica para recomendarte el agente ideal basado en tus respuestas.
+                    {t.quiz.completed.note}
                   </p>
                 </div>
 
@@ -348,7 +326,7 @@ const Index = () => {
                       size="lg"
                       className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-3 rounded-xl font-semibold"
                     >
-                      Solicitar demo personalizada
+                      {t.quiz.completed.ctaDemo}
                     </Button>
                   </Link>
                   
@@ -358,7 +336,7 @@ const Index = () => {
                     size="lg"
                     className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-3 rounded-xl font-semibold"
                   >
-                    Repetir cuestionario
+                    {t.quiz.completed.ctaRepeat}
                   </Button>
                 </div>
               </div>
