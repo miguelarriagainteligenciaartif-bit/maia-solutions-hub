@@ -16,7 +16,7 @@ export const LanguageSelector = () => {
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
         } font-semibold transition-all duration-300`}
       >
-        🇪🇸 ES
+        🇪🇸
       </Button>
       <Button
         onClick={() => setLanguage('en')}
@@ -28,7 +28,7 @@ export const LanguageSelector = () => {
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
         } font-semibold transition-all duration-300`}
       >
-        🇺🇸 EN
+        🇺🇸
       </Button>
     </div>
   );
