@@ -114,10 +114,18 @@ All colors MUST be HSL.
   /* MAIA Gradient Background */
   .bg-maia-gradient {
     background: linear-gradient(180deg, 
-      rgba(230, 242, 255, 1) 0%, 
-      rgba(255, 255, 255, 1) 40%, 
-      rgba(245, 247, 250, 1) 70%, 
+      rgba(100, 180, 255, 1) 0%, 
+      rgba(220, 240, 255, 1) 50%, 
       rgba(255, 255, 255, 1) 100%
+    );
+  }
+  
+  /* MAIA Hero Background - Azul intenso */
+  .bg-maia-hero {
+    background: linear-gradient(135deg, 
+      #4A90E2 0%, 
+      #64B5F6 50%,
+      #90CAF9 100%
     );
   }
 

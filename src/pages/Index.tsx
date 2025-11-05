@@ -88,7 +88,7 @@ const Index = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-maia-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-white relative overflow-hidden">
       {/* Animated floating balls */}
       <div className="floating-balls">
         <div className="floating-ball ball-1"></div>
@@ -129,16 +129,25 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-32 pb-20 px-6 bg-maia-hero relative overflow-hidden">
+        {/* Floating balls for hero section */}
+        <div className="floating-balls">
+          <div className="floating-ball ball-1"></div>
+          <div className="floating-ball ball-2"></div>
+          <div className="floating-ball ball-3"></div>
+          <div className="floating-ball ball-4"></div>
+          <div className="floating-ball ball-5"></div>
+          <div className="floating-ball ball-6"></div>
+        </div>
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             {/* Left Column - Text */}
             <div className="space-y-8 z-10 relative">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-maia-blue leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight drop-shadow-lg">
                 {t.hero.title}
               </h1>
               
-              <p className="text-xl md:text-2xl text-gray-700 font-medium">
+              <p className="text-xl md:text-2xl text-white/95 font-medium">
                 {t.hero.subtitle}
               </p>
 
@@ -149,7 +158,7 @@ const Index = () => {
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" />
                     </div>
-                    <span className="text-gray-700 text-lg">{benefit}</span>
+                    <span className="text-white text-lg">{benefit}</span>
                   </div>
                 ))}
               </div>
@@ -172,7 +181,7 @@ const Index = () => {
                     agentsSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   variant="outline"
-                  className="border-2 border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                  className="border-2 border-white text-white bg-white/10 hover:bg-white hover:text-maia-blue px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto backdrop-blur-sm"
                 >
                   {t.hero.ctaAgents}
                 </Button>
@@ -196,7 +205,7 @@ const Index = () => {
       </section>
 
       {/* Agents Section */}
-      <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section id="agents-section" className="py-20 px-6 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             {t.agents.title}
@@ -208,7 +217,7 @@ const Index = () => {
           {/* Agents Cards */}
           <div className="grid md:grid-cols-3 gap-8 mt-16">
             {/* Clara - Customer Service */}
-            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={claraImage} alt="Clara - AI Customer Service Agent" className="w-full h-full object-cover" />
               </div>
@@ -222,7 +231,7 @@ const Index = () => {
             </div>
 
             {/* Diego - Sales */}
-            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={diegoImage} alt="Diego - AI Sales Agent" className="w-full h-full object-cover" />
               </div>
@@ -236,7 +245,7 @@ const Index = () => {
             </div>
 
             {/* Marta - Appointments */}
-            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={martaImage} alt="Marta - AI Appointments Agent" className="w-full h-full object-cover" />
               </div>
