@@ -416,6 +416,108 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Trading & DeFi Section */}
+      <section className="py-20 px-6 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-400 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+              Trading & DeFi con Inteligencia Artificial
+            </h2>
+            <p className="text-xl md:text-2xl text-blue-100 font-medium max-w-4xl mx-auto">
+              Operamos con IA en todos los mercados financieros del mundo
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {[
+              {
+                title: "Criptomonedas",
+                description: "Bitcoin, Ethereum, altcoins y tokens DeFi con estrategias automatizadas 24/7",
+                icon: "₿"
+              },
+              {
+                title: "Acciones",
+                description: "Bolsas globales con análisis predictivo en tiempo real y ejecución inteligente",
+                icon: "📈"
+              },
+              {
+                title: "Forex",
+                description: "Pares de divisas principales y exóticos con algoritmos de alta frecuencia",
+                icon: "💱"
+              },
+              {
+                title: "Índices",
+                description: "S&P 500, NASDAQ, DAX y más con estrategias de seguimiento inteligente",
+                icon: "📊"
+              },
+              {
+                title: "Metales Preciosos",
+                description: "Oro, plata, platino y paladio con análisis de tendencias macroeconómicas",
+                icon: "🥇"
+              },
+              {
+                title: "Commodities",
+                description: "Petróleo, gas natural, agrícolas y más con predicción de volatilidad",
+                icon: "🛢️"
+              }
+            ].map((asset, index) => (
+              <div 
+                key={index}
+                className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 hover:bg-white/15 transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+              >
+                <div className="text-5xl mb-4">{asset.icon}</div>
+                <h3 className="text-xl font-bold text-white mb-3">{asset.title}</h3>
+                <p className="text-blue-100">{asset.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-white/5 backdrop-blur-md border border-white/20 rounded-2xl p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
+                  ¿Por qué elegir nuestros agentes de IA para trading?
+                </h3>
+                <ul className="space-y-4">
+                  {[
+                    "Análisis de millones de datos en milisegundos",
+                    "Ejecución automática sin emociones",
+                    "Monitoreo 24/7 de todos los mercados",
+                    "Adaptación a cambios de mercado en tiempo real",
+                    "Gestión de riesgo inteligente y personalizada"
+                  ].map((benefit, idx) => (
+                    <li key={idx} className="flex items-start space-x-3">
+                      <div className="flex-shrink-0 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mt-1">
+                        <Check className="w-4 h-4 text-blue-900" />
+                      </div>
+                      <span className="text-blue-50 text-lg">{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-xl p-8 border border-cyan-400/30">
+                <div className="text-center mb-6">
+                  <TrendingUp className="w-16 h-16 text-cyan-400 mx-auto mb-4" />
+                  <h4 className="text-xl font-bold text-white mb-2">Rendimiento Superior</h4>
+                  <p className="text-blue-100">Nuestros agentes superan consistentemente al mercado gracias al análisis predictivo avanzado</p>
+                </div>
+                <Link to="/contacto">
+                  <Button className="w-full bg-cyan-400 hover:bg-cyan-300 text-blue-900 font-bold py-4 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105">
+                    Solicita una demostración
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Benefits Section */}
       <section id="benefits-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
