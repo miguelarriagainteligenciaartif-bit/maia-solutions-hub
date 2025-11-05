@@ -111,11 +111,12 @@ All colors MUST be HSL.
     background-color: #0056CC;
   }
 
-  /* MAIA Gradient Background - Unified for all sections */
+  /* MAIA Gradient Background */
   .bg-maia-gradient {
     background: linear-gradient(180deg, 
-      #0A84FF 0%, 
-      rgba(255, 255, 255, 0.9) 40%, 
+      #007BFF 0%, 
+      rgba(255, 255, 255, 0.9) 30%, 
+      rgba(232, 232, 232, 0.5) 70%, 
       #FFFFFF 100%
     );
   }
