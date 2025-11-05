@@ -111,23 +111,15 @@ All colors MUST be HSL.
     background-color: #0056CC;
   }
 
-  /* MAIA Gradient Background */
+  /* MAIA Gradient Background - Azul claro degradado */
   .bg-maia-gradient {
     background: linear-gradient(180deg, 
-      rgba(100, 180, 255, 1) 0%, 
-      rgba(220, 240, 255, 1) 50%, 
-      rgba(255, 255, 255, 1) 100%
+      hsl(210, 100%, 85%) 0%, 
+      hsl(210, 100%, 92%) 50%, 
+      hsl(0, 0%, 100%) 100%
     );
   }
   
-  /* MAIA Hero Background - Azul intenso */
-  .bg-maia-hero {
-    background: linear-gradient(135deg, 
-      #4A90E2 0%, 
-      #64B5F6 50%,
-      #90CAF9 100%
-    );
-  }
 
   /* Floating Balls Animation */
   .floating-balls {

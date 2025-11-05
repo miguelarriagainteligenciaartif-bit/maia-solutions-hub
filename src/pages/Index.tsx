@@ -129,25 +129,16 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-maia-hero relative overflow-hidden">
-        {/* Floating balls for hero section */}
-        <div className="floating-balls">
-          <div className="floating-ball ball-1"></div>
-          <div className="floating-ball ball-2"></div>
-          <div className="floating-ball ball-3"></div>
-          <div className="floating-ball ball-4"></div>
-          <div className="floating-ball ball-5"></div>
-          <div className="floating-ball ball-6"></div>
-        </div>
+      <section className="pt-32 pb-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             {/* Left Column - Text */}
             <div className="space-y-8 z-10 relative">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight drop-shadow-lg">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
                 {t.hero.title}
               </h1>
               
-              <p className="text-xl md:text-2xl text-white/95 font-medium">
+              <p className="text-xl md:text-2xl text-blue-800 font-medium">
                 {t.hero.subtitle}
               </p>
 
@@ -158,32 +149,22 @@ const Index = () => {
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" />
                     </div>
-                    <span className="text-white text-lg">{benefit}</span>
+                    <span className="text-blue-800 text-lg">{benefit}</span>
                   </div>
                 ))}
               </div>
 
               {/* Main CTA Buttons */}
-              <div className="mt-12 flex flex-col sm:flex-row gap-4">
-                <Link to="/beneficios">
-                  <Button 
-                    size="lg" 
-                    className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
-                  >
-                    {t.hero.ctaBenefits}
-                  </Button>
-                </Link>
-                
+              <div className="mt-12">
                 <Button 
                   size="lg" 
                   onClick={() => {
-                    const agentsSection = document.getElementById('agents-section');
-                    agentsSection?.scrollIntoView({ behavior: 'smooth' });
+                    const benefitsSection = document.getElementById('benefits-section');
+                    benefitsSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  variant="outline"
-                  className="border-2 border-white text-white bg-white/10 hover:bg-white hover:text-maia-blue px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto backdrop-blur-sm"
+                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
                 >
-                  {t.hero.ctaAgents}
+                  {t.hero.ctaBenefits}
                 </Button>
               </div>
             </div>
@@ -204,20 +185,81 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Benefits Section */}
+      <section id="benefits-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
+              Beneficios de MAIA
+            </h2>
+            <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto">
+              Descubre cómo nuestros agentes de IA impulsan tu negocio
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1e40af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">Disponible 24/7</h3>
+              <p className="text-lg text-blue-800">Siempre operativo en todos los canales, sin interrupciones.</p>
+            </div>
+
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1e40af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 8px rgba(30, 64, 175, 0.3))' }}>
+                  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">Ejecución instantánea</h3>
+              <p className="text-lg text-blue-800">Automatiza tareas repetitivas con rapidez y precisión.</p>
+            </div>
+
+            <div className="text-center space-y-8">
+              <div className="flex justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1e40af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                  <polyline points="16 7 22 7 22 13"/>
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">Escalabilidad global</h3>
+              <p className="text-lg text-blue-800">Se adapta a tu negocio y crece contigo sin fricciones.</p>
+            </div>
+          </div>
+
+          <div className="text-center mt-16">
+            <Button 
+              size="lg" 
+              onClick={() => {
+                const agentsSection = document.getElementById('agents-section');
+                agentsSection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+            >
+              Conoce a tus agentes MAIA
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Agents Section */}
-      <section id="agents-section" className="py-20 px-6 bg-white relative overflow-hidden">
+      <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
             {t.agents.title}
           </h2>
-          <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
+          <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto mb-16">
             {t.agents.subtitle}
           </p>
 
           {/* Agents Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
+          <div className="grid md:grid-cols-3 gap-8 mt-16 mb-20">
             {/* Clara - Customer Service */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
+            <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={claraImage} alt="Clara - AI Customer Service Agent" className="w-full h-full object-cover" />
               </div>
@@ -231,7 +273,7 @@ const Index = () => {
             </div>
 
             {/* Diego - Sales */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
+            <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={diegoImage} alt="Diego - AI Sales Agent" className="w-full h-full object-cover" />
               </div>
@@ -245,7 +287,7 @@ const Index = () => {
             </div>
 
             {/* Marta - Appointments */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:shadow-xl transition-all duration-300">
+            <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={martaImage} alt="Marta - AI Appointments Agent" className="w-full h-full object-cover" />
               </div>
@@ -259,15 +301,21 @@ const Index = () => {
             </div>
           </div>
 
-          {/* CTA Button */}
-          <div className="mt-12 text-center">
-            <Button 
-              size="lg" 
-              onClick={() => setShowQuiz(!showQuiz)}
-              className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
-            >
-              {showQuiz ? t.agents.hideQuiz : t.agents.ctaQuiz}
-            </Button>
+          {/* Quiz CTA Card */}
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 shadow-lg">
+              <h3 className="text-2xl md:text-3xl font-bold text-blue-900 mb-4">Descubre tu agente ideal</h3>
+              <p className="text-lg text-blue-800 mb-6">
+                Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
+              </p>
+              <Button 
+                onClick={() => setShowQuiz(!showQuiz)}
+                className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-3 text-lg rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                {showQuiz ? t.agents.hideQuiz : t.agents.ctaQuiz}
+                {!showQuiz && <ChevronRight className="ml-2 w-5 h-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -375,7 +423,7 @@ const Index = () => {
       )}
 
       {/* Integrations Section */}
-      <section className="py-20 px-6 bg-white">
+      <section id="integrations-section" className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             {t.integrations.title}
