@@ -114,10 +114,9 @@ All colors MUST be HSL.
   /* MAIA Gradient Background */
   .bg-maia-gradient {
     background: linear-gradient(180deg, 
-      #007BFF 0%, 
-      rgba(255, 255, 255, 0.9) 30%, 
-      rgba(232, 232, 232, 0.5) 70%, 
-      #FFFFFF 100%
+      rgba(255, 255, 255, 1) 0%, 
+      rgba(245, 247, 250, 1) 50%, 
+      rgba(255, 255, 255, 1) 100%
     );
   }
 
