@@ -6,16 +6,6 @@ import diegoImage from '@/assets/agent-sales.jpg';
 import martaImage from '@/assets/agent-appointments.jpg';
 import googleDriveIcon from '@/assets/google-drive.png';
 import excelIcon from '@/assets/microsoft-excel.png';
-import slackIcon from '@/assets/slack.png';
-import salesforceIcon from '@/assets/salesforce.png';
-import notionIcon from '@/assets/notion.png';
-import shopifyIcon from '@/assets/shopify.png';
-import zapierIcon from '@/assets/zapier.png';
-import gmailIcon from '@/assets/gmail.png';
-import wordpressIcon from '@/assets/wordpress.png';
-import trelloIcon from '@/assets/trello.png';
-import hubspotIcon from '@/assets/hubspot.png';
-import asanaIcon from '@/assets/asana.png';
 import blogImage1 from '@/assets/blog-ai-agents-coordination.jpg';
 import blogImage2 from '@/assets/blog-ai-sales-transformation.jpg';
 import blogImage3 from '@/assets/blog-excel-to-ai.jpg';
@@ -436,16 +426,16 @@ const Index = () => {
             {[
               { icon: googleDriveIcon, name: 'Google Drive' },
               { icon: excelIcon, name: 'Excel' },
-              { icon: slackIcon, name: 'Slack' },
-              { icon: salesforceIcon, name: 'Salesforce' },
-              { icon: notionIcon, name: 'Notion' },
-              { icon: shopifyIcon, name: 'Shopify' },
-              { icon: zapierIcon, name: 'Zapier' },
-              { icon: gmailIcon, name: 'Gmail' },
-              { icon: wordpressIcon, name: 'WordPress' },
-              { icon: trelloIcon, name: 'Trello' },
-              { icon: hubspotIcon, name: 'HubSpot' },
-              { icon: asanaIcon, name: 'Asana' },
+              { icon: '/images/slack-logo.png', name: 'Slack' },
+              { icon: '/images/salesforce-logo.png', name: 'Salesforce' },
+              { icon: '/images/notion-logo.png', name: 'Notion' },
+              { icon: '/images/shopify-logo.png', name: 'Shopify' },
+              { icon: '/images/zapier-logo.png', name: 'Zapier' },
+              { icon: '/images/gmail-logo.png', name: 'Gmail' },
+              { icon: '/images/wordpress-logo.png', name: 'WordPress' },
+              { icon: '/images/trello-logo.png', name: 'Trello' },
+              { icon: '/images/hubspot-logo.png', name: 'HubSpot' },
+              { icon: '/images/asana-logo.png', name: 'Asana' },
             ].map((tool, index) => (
               <div key={index} className="flex flex-col items-center justify-center p-8 bg-white rounded-xl hover:bg-white/80 transition-all duration-300 hover:shadow-xl border border-gray-200">
                 <img src={tool.icon} alt={tool.name} className="w-24 h-24 object-contain mb-4" />
