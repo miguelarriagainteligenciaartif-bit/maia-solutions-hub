@@ -247,7 +247,7 @@ const Index = () => {
           </p>
 
           {/* Agents Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mt-16 mb-20">
+          <div className="grid md:grid-cols-3 gap-8 mt-16">
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
@@ -257,9 +257,22 @@ const Index = () => {
               <p className="text-red-600 font-semibold mb-4">
                 {t.agents.clara.problem}
               </p>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-gray-700 leading-relaxed mb-6">
                 {t.agents.clara.solution}
               </p>
+              
+              <div className="border-t border-white/30 pt-6 mt-6">
+                <p className="text-sm text-blue-800 mb-4">
+                  Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
+                </p>
+                <Button 
+                  onClick={() => setShowQuiz(!showQuiz)}
+                  className="w-full bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-lg"
+                >
+                  Descubre tu agente ideal
+                  <ChevronRight className="ml-2 w-4 h-4" />
+                </Button>
+              </div>
             </div>
 
             {/* Diego - Sales */}
@@ -271,9 +284,22 @@ const Index = () => {
               <p className="text-red-600 font-semibold mb-4">
                 {t.agents.diego.problem}
               </p>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-gray-700 leading-relaxed mb-6">
                 {t.agents.diego.solution}
               </p>
+              
+              <div className="border-t border-white/30 pt-6 mt-6">
+                <p className="text-sm text-blue-800 mb-4">
+                  Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
+                </p>
+                <Button 
+                  onClick={() => setShowQuiz(!showQuiz)}
+                  className="w-full bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-lg"
+                >
+                  Descubre tu agente ideal
+                  <ChevronRight className="ml-2 w-4 h-4" />
+                </Button>
+              </div>
             </div>
 
             {/* Marta - Appointments */}
@@ -285,26 +311,22 @@ const Index = () => {
               <p className="text-red-600 font-semibold mb-4">
                 {t.agents.marta.problem}
               </p>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-gray-700 leading-relaxed mb-6">
                 {t.agents.marta.solution}
               </p>
-            </div>
-          </div>
-
-          {/* Quiz CTA Card */}
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 shadow-lg">
-              <h3 className="text-2xl md:text-3xl font-bold text-blue-900 mb-4">Descubre tu agente ideal</h3>
-              <p className="text-lg text-blue-800 mb-6">
-                Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
-              </p>
-              <Button 
-                onClick={() => setShowQuiz(!showQuiz)}
-                className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-3 text-lg rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-105"
-              >
-                {showQuiz ? t.agents.hideQuiz : t.agents.ctaQuiz}
-                {!showQuiz && <ChevronRight className="ml-2 w-5 h-5" />}
-              </Button>
+              
+              <div className="border-t border-white/30 pt-6 mt-6">
+                <p className="text-sm text-blue-800 mb-4">
+                  Responde 2 preguntas rápidas y te recomendaremos el agente MAIA perfecto para tu negocio
+                </p>
+                <Button 
+                  onClick={() => setShowQuiz(!showQuiz)}
+                  className="w-full bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-lg"
+                >
+                  Descubre tu agente ideal
+                  <ChevronRight className="ml-2 w-4 h-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
