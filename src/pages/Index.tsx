@@ -20,6 +20,7 @@ import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Footer from '@/components/Footer';
 
 const Index = () => {
   const { language } = useLanguage();
@@ -566,6 +567,8 @@ const Index = () => {
           </Accordion>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 };

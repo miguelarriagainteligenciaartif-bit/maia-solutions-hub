@@ -193,5 +193,71 @@ export const es = {
       ctaDemo: "Solicita una demo",
       ctaRepeat: "Repetir test"
     }
+  },
+  footer: {
+    description: "Soluciones de Inteligencia Artificial para tu negocio",
+    quickLinks: "Enlaces rápidos",
+    legal: "Legal",
+    rights: "Todos los derechos reservados.",
+    links: {
+      agents: "Agentes",
+      benefits: "Beneficios",
+      contact: "Contacto",
+      privacy: "Política de Privacidad"
+    }
+  },
+  privacy: {
+    title: "Política de Privacidad",
+    back: "Volver al inicio",
+    intro: "En MAIA - Soluciones de Inteligencia Artificial valoramos la privacidad y seguridad de los datos personales de nuestros usuarios y clientes. Esta política explica cómo recopilamos, utilizamos, protegemos y gestionamos tu información, cumpliendo con la normativa vigente, especialmente el Reglamento General de Protección de Datos (GDPR).",
+    sections: {
+      responsible: {
+        title: "1. Responsable del tratamiento",
+        content: "MAIA LLC\nEmail de contacto: maiallc@proton.me\nDirección: Registered Agents INC, 30 N Gould ST, Site R, Sheridan WY, 82801, United States"
+      },
+      dataCollected: {
+        title: "2. Datos que recopilamos",
+        items: [
+          "Información de contacto (nombre, email, teléfono)",
+          "Datos para gestión de citas, consultas y atención personalizada",
+          "Uso de la web y preferencias de usuario",
+          "No se recopilan datos sensibles sin consentimiento explícito"
+        ]
+      },
+      purpose: {
+        title: "3. Finalidad del tratamiento",
+        items: [
+          "Gestión y respuesta a solicitudes o consultas",
+          "Organización de citas y reuniones",
+          "Mejora de nuestros servicios y funcionalidad web",
+          "Cumplimiento de obligaciones legales"
+        ]
+      },
+      retention: {
+        title: "4. Conservación",
+        content: "Los datos serán conservados mientras sean necesarios para la prestación del servicio y se eliminarán cuando no sean requeridos o el usuario solicite su supresión."
+      },
+      legitimation: {
+        title: "5. Legitimación",
+        content: "La recogida y uso de datos se basa en el consentimiento del usuario y en el interés legítimo para la prestación de nuestros servicios."
+      },
+      recipients: {
+        title: "6. Destinatarios",
+        content: "No se cederán datos personales a terceros salvo obligación legal o para la prestación eficaz del servicio (p.ej. proveedores tecnológicos con contrato de confidencialidad y cumplimiento GDPR)."
+      },
+      rights: {
+        title: "7. Derechos del usuario",
+        content: "Puedes acceder, rectificar, suprimir, oponerte, limitar y solicitar la portabilidad de tus datos escribiendo a maiallc@proton.me.\nTambién tienes derecho a presentar reclamación ante la Agencia Española de Protección de Datos."
+      },
+      security: {
+        title: "8. Seguridad",
+        content: "Aplicamos medidas de seguridad técnicas y organizativas para proteger tus datos (encriptación, acceso restringido, cumplimiento GDPR y SOC2)."
+      },
+      modifications: {
+        title: "9. Modificaciones",
+        content: "Nos reservamos el derecho de modificar esta política de privacidad para adaptarla a novedades legislativas o mejoras operativas. Las actualizaciones se publicarán en esta misma página."
+      }
+    },
+    lastUpdated: "Última actualización: 05 de Noviembre de 2025"
   }
 };

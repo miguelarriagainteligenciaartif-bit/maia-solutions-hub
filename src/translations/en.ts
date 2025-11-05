@@ -120,6 +120,72 @@ export const en = {
     cta: "Ready to transform your business like them?",
     ctaButton: "Request your free demo"
   },
+  footer: {
+    description: "Artificial Intelligence Solutions for your business",
+    quickLinks: "Quick Links",
+    legal: "Legal",
+    rights: "All rights reserved.",
+    links: {
+      agents: "Agents",
+      benefits: "Benefits",
+      contact: "Contact",
+      privacy: "Privacy Policy"
+    }
+  },
+  privacy: {
+    title: "Privacy Policy",
+    back: "Back to home",
+    intro: "At MAIA - Artificial Intelligence Solutions, we value the privacy and security of our users' and clients' personal data. This policy explains how we collect, use, protect, and manage your information, complying with current regulations, especially the General Data Protection Regulation (GDPR).",
+    sections: {
+      responsible: {
+        title: "1. Data Controller",
+        content: "MAIA LLC\nContact email: maiallc@proton.me\nAddress: Registered Agents INC, 30 N Gould ST, Site R, Sheridan WY, 82801, United States"
+      },
+      dataCollected: {
+        title: "2. Data We Collect",
+        items: [
+          "Contact information (name, email, phone)",
+          "Data for appointment management, inquiries, and personalized service",
+          "Website usage and user preferences",
+          "Sensitive data is not collected without explicit consent"
+        ]
+      },
+      purpose: {
+        title: "3. Purpose of Processing",
+        items: [
+          "Management and response to requests or inquiries",
+          "Organization of appointments and meetings",
+          "Improvement of our services and website functionality",
+          "Compliance with legal obligations"
+        ]
+      },
+      retention: {
+        title: "4. Data Retention",
+        content: "Data will be retained as long as necessary for the provision of the service and will be deleted when no longer required or when the user requests deletion."
+      },
+      legitimation: {
+        title: "5. Legal Basis",
+        content: "The collection and use of data is based on user consent and legitimate interest for the provision of our services."
+      },
+      recipients: {
+        title: "6. Data Recipients",
+        content: "Personal data will not be shared with third parties except for legal obligations or for the effective provision of the service (e.g., technology providers with confidentiality agreements and GDPR compliance)."
+      },
+      rights: {
+        title: "7. User Rights",
+        content: "You can access, rectify, delete, object to, limit, and request portability of your data by writing to maiallc@proton.me.\nYou also have the right to file a complaint with the Spanish Data Protection Agency."
+      },
+      security: {
+        title: "8. Security",
+        content: "We apply technical and organizational security measures to protect your data (encryption, restricted access, GDPR and SOC2 compliance)."
+      },
+      modifications: {
+        title: "9. Modifications",
+        content: "We reserve the right to modify this privacy policy to adapt it to legislative developments or operational improvements. Updates will be published on this same page."
+      }
+    },
+    lastUpdated: "Last updated: November 5, 2025"
+  },
   faq: {
     title: "Frequently Asked Questions",
     questions: [

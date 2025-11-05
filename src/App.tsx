@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import AgentsGallery from "./pages/AgentsGallery";
 import BeneficiosMaia from "./pages/BeneficiosMaia";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/agentes" element={<AgentsGallery />} />
             <Route path="/beneficios" element={<BeneficiosMaia />} />
             <Route path="/contacto" element={<ContactPage />} />
+            <Route path="/privacidad" element={<PrivacyPolicy />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
