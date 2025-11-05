@@ -447,9 +447,9 @@ const Index = () => {
               { icon: hubspotIcon, name: 'HubSpot' },
               { icon: asanaIcon, name: 'Asana' },
             ].map((tool, index) => (
-              <div key={index} className="flex flex-col items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-maia-blue/5 transition-all duration-300 hover:shadow-lg">
-                <img src={tool.icon} alt={tool.name} className="w-16 h-16 object-contain mb-3" />
-                <span className="text-gray-700 font-medium text-sm">{tool.name}</span>
+              <div key={index} className="flex flex-col items-center justify-center p-8 bg-white rounded-xl hover:bg-white/80 transition-all duration-300 hover:shadow-xl border border-gray-200">
+                <img src={tool.icon} alt={tool.name} className="w-24 h-24 object-contain mb-4" />
+                <span className="text-gray-800 font-semibold text-base">{tool.name}</span>
               </div>
             ))}
           </div>
