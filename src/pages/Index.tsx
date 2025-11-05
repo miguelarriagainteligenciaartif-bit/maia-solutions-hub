@@ -144,7 +144,8 @@ const Index = () => {
                   'Reduce costes operativos hasta un 80%.',
                   'Procesa datos y ejecuta acciones en segundos.',
                   'Libera a tu equipo de tareas repetitivas.',
-                  'Se integra fácilmente con tus sistemas actuales.'
+                  'Se integra fácilmente con tus sistemas actuales.',
+                  'Trading y DeFi con IA en crypto, acciones, forex, índices, metales y más.'
                 ].map((benefit, index) => (
                   <div key={index} className="flex items-center space-x-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
