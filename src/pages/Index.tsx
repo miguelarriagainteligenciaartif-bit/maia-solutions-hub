@@ -1,9 +1,27 @@
 import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import claraImage from '@/assets/agent-customer-service.jpg';
 import diegoImage from '@/assets/agent-sales.jpg';
 import martaImage from '@/assets/agent-appointments.jpg';
+import googleDriveIcon from '@/assets/google-drive.png';
+import excelIcon from '@/assets/microsoft-excel.png';
+import slackIcon from '@/assets/slack.png';
+import salesforceIcon from '@/assets/salesforce.png';
+import notionIcon from '@/assets/notion.png';
+import shopifyIcon from '@/assets/shopify.png';
+import zapierIcon from '@/assets/zapier.png';
+import gmailIcon from '@/assets/gmail.png';
+import wordpressIcon from '@/assets/wordpress.png';
+import trelloIcon from '@/assets/trello.png';
+import hubspotIcon from '@/assets/hubspot.png';
+import asanaIcon from '@/assets/asana.png';
+import blogImage1 from '@/assets/blog-ai-agents-coordination.jpg';
+import blogImage2 from '@/assets/blog-ai-sales-transformation.jpg';
+import blogImage3 from '@/assets/blog-excel-to-ai.jpg';
+import blogImage4 from '@/assets/blog-ai-finance.jpg';
+import blogImage5 from '@/assets/blog-smart-restaurant.jpg';
+import blogImage6 from '@/assets/blog-ai-education.jpg';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
@@ -11,6 +29,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const Index = () => {
   const { language } = useLanguage();
@@ -345,6 +364,139 @@ const Index = () => {
           </div>
         </section>
       )}
+
+      {/* Integrations Section */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+            {t.integrations.title}
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-16">
+            {t.integrations.subtitle}
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {[
+              { icon: googleDriveIcon, name: 'Google Drive' },
+              { icon: excelIcon, name: 'Excel' },
+              { icon: slackIcon, name: 'Slack' },
+              { icon: salesforceIcon, name: 'Salesforce' },
+              { icon: notionIcon, name: 'Notion' },
+              { icon: shopifyIcon, name: 'Shopify' },
+              { icon: zapierIcon, name: 'Zapier' },
+              { icon: gmailIcon, name: 'Gmail' },
+              { icon: wordpressIcon, name: 'WordPress' },
+              { icon: trelloIcon, name: 'Trello' },
+              { icon: hubspotIcon, name: 'HubSpot' },
+              { icon: asanaIcon, name: 'Asana' },
+            ].map((tool, index) => (
+              <div key={index} className="flex flex-col items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-maia-blue/5 transition-all duration-300 hover:shadow-lg">
+                <img src={tool.icon} alt={tool.name} className="w-16 h-16 object-contain mb-3" />
+                <span className="text-gray-700 font-medium text-sm">{tool.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section className="py-20 px-6 bg-maia-gradient">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+              {t.blog.title}
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto">
+              {t.blog.subtitle}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {[blogImage1, blogImage2, blogImage3, blogImage4, blogImage5, blogImage6].map((image, index) => (
+              <article key={index} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                <div className="h-48 overflow-hidden">
+                  <img src={image} alt={t.blog.articles[index].title} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-maia-blue mb-3">{t.blog.articles[index].title}</h3>
+                  <p className="text-gray-600 mb-4">{t.blog.articles[index].description}</p>
+                  <Button variant="outline" className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white">
+                    {t.blog.cta}
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button size="lg" className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl">
+              {t.blog.ctaAll}
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
+              {t.testimonials.title}
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-700 font-medium">
+              {t.testimonials.subtitle}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {t.testimonials.items.map((testimonial, index) => (
+              <div key={index} className="bg-maia-gradient rounded-2xl p-8 shadow-lg">
+                <p className="text-gray-700 text-lg mb-6 italic">"{testimonial.quote}"</p>
+                <div className="flex items-center">
+                  <div className="w-12 h-12 bg-maia-blue text-white rounded-full flex items-center justify-center font-bold mr-4">
+                    {testimonial.initials}
+                  </div>
+                  <div>
+                    <p className="font-bold text-maia-blue">{testimonial.author}</p>
+                    <p className="text-gray-600 text-sm">{testimonial.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <h3 className="text-2xl font-bold text-maia-blue mb-6">{t.testimonials.cta}</h3>
+            <Link to="/contacto">
+              <Button size="lg" className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl">
+                {t.testimonials.ctaButton}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 px-6 bg-maia-gradient">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-12 text-center">
+            {t.faq.title}
+          </h2>
+
+          <Accordion type="single" collapsible className="space-y-4">
+            {t.faq.questions.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`} className="bg-white rounded-xl border-none shadow-md overflow-hidden">
+                <AccordionTrigger className="px-6 py-4 text-left text-lg font-semibold text-maia-blue hover:no-underline hover:bg-maia-blue/5">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="px-6 pb-4 text-gray-700">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
     </div>
   );
 };
