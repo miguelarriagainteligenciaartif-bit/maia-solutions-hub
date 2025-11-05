@@ -196,7 +196,7 @@ const Index = () => {
       </section>
 
       {/* Agents Section */}
-      <section id="agents-section" className="py-20 px-6 bg-white relative overflow-hidden">
+      <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
             {t.agents.title}
@@ -208,7 +208,7 @@ const Index = () => {
           {/* Agents Cards */}
           <div className="grid md:grid-cols-3 gap-8 mt-16">
             {/* Clara - Customer Service */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={claraImage} alt="Clara - AI Customer Service Agent" className="w-full h-full object-cover" />
               </div>
@@ -222,7 +222,7 @@ const Index = () => {
             </div>
 
             {/* Diego - Sales */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={diegoImage} alt="Diego - AI Sales Agent" className="w-full h-full object-cover" />
               </div>
@@ -236,7 +236,7 @@ const Index = () => {
             </div>
 
             {/* Marta - Appointments */}
-            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
+            <div className="bg-white/70 backdrop-blur-sm border border-blue-100 rounded-2xl p-8 text-left hover:bg-white transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
                 <img src={martaImage} alt="Marta - AI Appointments Agent" className="w-full h-full object-cover" />
               </div>
