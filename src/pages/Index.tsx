@@ -23,7 +23,6 @@ const Index = () => {
         { text: "Legal", value: "legal" },
         { text: "Retail", value: "retail" },
         { text: "Turismo", value: "turismo" },
-        { text: "Restauración", value: "restauracion" },
         { text: "Finanzas", value: "finanzas" },
         { text: "Sector Público", value: "publico" }
       ]
@@ -145,7 +144,8 @@ const Index = () => {
                   'Reduce costes operativos hasta un 80%.',
                   'Procesa datos y ejecuta acciones en segundos.',
                   'Libera a tu equipo de tareas repetitivas.',
-                  'Se integra fácilmente con tus sistemas actuales.'
+                  'Se integra fácilmente con tus sistemas actuales.',
+                  'Trading y DeFi con IA en crypto, acciones, forex, índices, metales y más.'
                 ].map((benefit, index) => (
                   <div key={index} className="flex items-center space-x-3">
                     <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
@@ -256,18 +256,7 @@ const Index = () => {
           <div className="mt-12 text-center">
             <Button 
               size="lg" 
-              onClick={() => {
-                if (!showQuiz) {
-                  setShowQuiz(true);
-                  // Hacer scroll al cuestionario después de un pequeño delay para que se renderice
-                  setTimeout(() => {
-                    const quizSection = document.getElementById('quiz-section');
-                    quizSection?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                } else {
-                  setShowQuiz(false);
-                }
-              }}
+              onClick={() => setShowQuiz(!showQuiz)}
               className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
             >
               {showQuiz ? 'Ocultar cuestionario' : 'Descubre tu agente ideal'}
@@ -278,7 +267,7 @@ const Index = () => {
 
       {/* Quiz Section */}
       {showQuiz && (
-        <section id="quiz-section" className="py-20 px-6 bg-white">
+        <section className="py-20 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             {answers.length < quizQuestions.length ? (
               <div className="text-center">
