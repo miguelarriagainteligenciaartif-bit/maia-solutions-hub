@@ -14,9 +14,10 @@ export const LanguageSelector = () => {
           language === 'es'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300`}
+        } font-semibold transition-all duration-300 flex flex-col items-center gap-1 py-3`}
       >
-        ES
+        <span className="text-lg">🇪🇸</span>
+        <span>ES</span>
       </Button>
       <Button
         onClick={() => setLanguage('en')}
@@ -26,9 +27,10 @@ export const LanguageSelector = () => {
           language === 'en'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300`}
+        } font-semibold transition-all duration-300 flex flex-col items-center gap-1 py-3`}
       >
-        EN
+        <span className="text-lg">🇺🇸</span>
+        <span>EN</span>
       </Button>
     </div>
   );
