@@ -93,22 +93,22 @@ const Index = () => {
       {/* Fixed Header */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-white/80 backdrop-blur-md shadow-lg' 
-          : 'bg-transparent'
+          ? 'bg-white/90 backdrop-blur-md shadow-lg' 
+          : 'bg-white/50 backdrop-blur-sm'
       }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1 sm:py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1 sm:py-3 flex items-center justify-between h-14 sm:h-auto">
           {/* Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center flex-shrink-0">
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-16 h-16 sm:w-32 sm:h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 object-contain drop-shadow-lg animate-spin-slow"
+              className="w-12 h-12 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-contain drop-shadow-lg animate-spin-slow"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
 
           {/* Language Selector and CTA Button */}
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-4 flex-shrink-0">
             <LanguageSelector />
             <Link to="/contacto" className="hidden sm:block">
               <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg text-sm sm:text-base">
@@ -120,40 +120,40 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-20 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-16 sm:pt-32 pb-8 sm:pb-20 px-3 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center min-h-[60vh] sm:min-h-[80vh]">
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 items-center min-h-[calc(100vh-4rem)] sm:min-h-[80vh]">
             {/* Left Column - Text */}
-            <div className="space-y-6 sm:space-y-8 z-10 relative">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
+            <div className="space-y-4 sm:space-y-8 z-10 relative">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
                 {t.hero.title}
               </h1>
               
-              <p className="text-lg sm:text-xl md:text-2xl text-blue-800 font-medium">
+              <p className="text-base sm:text-xl md:text-2xl text-blue-800 font-medium">
                 {t.hero.subtitle}
               </p>
 
               {/* Benefits List */}
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {t.hero.benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center space-x-3">
-                    <div className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" />
+                  <div key={index} className="flex items-center space-x-2 sm:space-x-3">
+                    <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <Check className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                     </div>
-                    <span className="text-blue-800 text-lg">{benefit}</span>
+                    <span className="text-blue-800 text-sm sm:text-lg">{benefit}</span>
                   </div>
                 ))}
               </div>
 
               {/* Main CTA Buttons */}
-              <div className="mt-8 sm:mt-12">
+              <div className="mt-6 sm:mt-12">
                 <Button 
                   size="lg" 
                   onClick={() => {
                     const benefitsSection = document.getElementById('benefits-section');
                     benefitsSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto min-h-[44px]"
+                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto min-h-[44px]"
                 >
                   {t.hero.ctaBenefits}
                 </Button>
