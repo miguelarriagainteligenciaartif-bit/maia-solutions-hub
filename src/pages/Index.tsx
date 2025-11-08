@@ -96,22 +96,22 @@ const Index = () => {
           ? 'bg-white/80 backdrop-blur-md shadow-lg' 
           : 'bg-transparent'
       }`}>
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 sm:py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-64 h-64 object-contain drop-shadow-lg animate-spin-slow"
+              className="w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 object-contain drop-shadow-lg animate-spin-slow"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
 
           {/* Language Selector and CTA Button */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <LanguageSelector />
-            <Link to="/contacto">
-              <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+            <Link to="/contacto" className="hidden sm:block">
+              <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg text-sm sm:text-base">
                 {t.header.cta}
               </Button>
             </Link>
@@ -120,16 +120,16 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center min-h-[60vh] sm:min-h-[80vh]">
             {/* Left Column - Text */}
-            <div className="space-y-8 z-10 relative">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
+            <div className="space-y-6 sm:space-y-8 z-10 relative">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
                 {t.hero.title}
               </h1>
               
-              <p className="text-xl md:text-2xl text-blue-800 font-medium">
+              <p className="text-lg sm:text-xl md:text-2xl text-blue-800 font-medium">
                 {t.hero.subtitle}
               </p>
 
@@ -146,14 +146,14 @@ const Index = () => {
               </div>
 
               {/* Main CTA Buttons */}
-              <div className="mt-12">
+              <div className="mt-8 sm:mt-12">
                 <Button 
                   size="lg" 
                   onClick={() => {
                     const benefitsSection = document.getElementById('benefits-section');
                     benefitsSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
+                  className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105 w-full sm:w-auto min-h-[44px]"
                 >
                   {t.hero.ctaBenefits}
                 </Button>
@@ -177,18 +177,18 @@ const Index = () => {
       </section>
 
       {/* Benefits Section */}
-      <section id="benefits-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section id="benefits-section" className="py-12 sm:py-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-4 sm:mb-6">
               {t.benefits.title}
             </h2>
-            <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto">
+            <p className="text-lg sm:text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto">
               {t.benefits.subtitle}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
             <div className="text-center space-y-8">
               <div className="flex justify-center mb-6">
                 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1e40af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -238,17 +238,17 @@ const Index = () => {
       </section>
 
       {/* Agents Section */}
-      <section id="agents-section" className="py-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section id="agents-section" className="py-12 sm:py-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-4 sm:mb-6">
             {t.agents.title}
           </h2>
-          <p className="text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto mb-16">
+          <p className="text-lg sm:text-xl md:text-2xl text-blue-800 font-medium max-w-4xl mx-auto mb-12 sm:mb-16">
             {t.agents.subtitle}
           </p>
 
           {/* Agents Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-16">
             {/* Clara - Customer Service */}
             <div className="bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-8 text-left hover:bg-white/30 transition-all duration-300 hover:shadow-xl">
               <div className="w-full h-32 rounded-xl mb-6 overflow-hidden">
@@ -569,6 +569,13 @@ const Index = () => {
       </section>
 
       <Footer />
+      
+      {/* Floating Contact Button for Mobile */}
+      <Link to="/contacto" className="sm:hidden fixed bottom-6 right-6 z-50">
+        <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-3 rounded-full font-semibold shadow-2xl transition-all duration-300 hover:shadow-xl hover:scale-105 min-h-[56px] min-w-[56px]">
+          {t.header.cta}
+        </Button>
+      </Link>
     </div>
   );
 };
