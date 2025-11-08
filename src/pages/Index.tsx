@@ -120,16 +120,16 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-24 sm:pt-32 pb-8 sm:pb-20 px-3 sm:px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-32 sm:pt-40 pb-8 sm:pb-20 px-3 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 items-center min-h-[calc(100vh-6rem)] sm:min-h-[80vh]">
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 items-center">
             {/* Left Column - Text */}
             <div className="space-y-4 sm:space-y-8 z-10 relative">
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
                 {t.hero.title}
               </h1>
               
-              <p className="text-base sm:text-xl md:text-2xl text-blue-800 font-medium">
+              <p className="text-lg sm:text-xl md:text-2xl text-blue-800 font-medium">
                 {t.hero.subtitle}
               </p>
 
