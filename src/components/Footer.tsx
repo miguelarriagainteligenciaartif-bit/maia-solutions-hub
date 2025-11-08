@@ -47,7 +47,7 @@ const Footer = () => {
               </li>
             </ul>
             <div className="mt-4">
-              <p className="text-sm text-white/60">
+              <p className="text-sm text-white font-semibold">
                 MAIA LLC<br />
                 maiallc@proton.me
               </p>
