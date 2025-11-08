@@ -96,13 +96,13 @@ const Index = () => {
           ? 'bg-white/80 backdrop-blur-md shadow-lg' 
           : 'bg-transparent'
       }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 sm:py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1 sm:py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-20 h-20 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-64 lg:h-64 object-contain drop-shadow-lg animate-spin-slow"
+              className="w-16 h-16 sm:w-32 sm:h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 object-contain drop-shadow-lg animate-spin-slow"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
@@ -120,7 +120,7 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-28 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-20 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center min-h-[60vh] sm:min-h-[80vh]">
             {/* Left Column - Text */}
