@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Flag } from 'lucide-react';
 
 export const LanguageSelector = () => {
   const { language, setLanguage } = useLanguage();
@@ -14,9 +15,9 @@ export const LanguageSelector = () => {
           language === 'es'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300 flex flex-col items-center gap-1 py-3`}
+        } font-semibold transition-all duration-300 flex items-center gap-2`}
       >
-        <span className="text-lg">🇪🇸</span>
+        <Flag className="w-4 h-4" />
         <span>ES</span>
       </Button>
       <Button
@@ -27,9 +28,9 @@ export const LanguageSelector = () => {
           language === 'en'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300 flex flex-col items-center gap-1 py-3`}
+        } font-semibold transition-all duration-300 flex items-center gap-2`}
       >
-        <span className="text-lg">🇺🇸</span>
+        <Flag className="w-4 h-4" />
         <span>EN</span>
       </Button>
     </div>
