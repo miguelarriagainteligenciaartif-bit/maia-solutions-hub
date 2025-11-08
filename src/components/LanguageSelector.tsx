@@ -7,7 +7,7 @@ export const LanguageSelector = () => {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex gap-1.5 sm:gap-2">
+    <div className="flex gap-2">
       <Button
         onClick={() => setLanguage('es')}
         variant={language === 'es' ? 'default' : 'outline'}
@@ -16,10 +16,10 @@ export const LanguageSelector = () => {
           language === 'es'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 min-h-[44px]`}
+        } font-semibold transition-all duration-300 flex items-center gap-2`}
       >
-        <SpainFlag className="w-4 h-3 sm:w-5 sm:h-4" />
-        <span className="text-xs sm:text-sm">ES</span>
+        <SpainFlag className="w-5 h-4" />
+        <span>ES</span>
       </Button>
       <Button
         onClick={() => setLanguage('en')}
@@ -29,10 +29,10 @@ export const LanguageSelector = () => {
           language === 'en'
             ? 'bg-maia-blue hover:bg-maia-blue-dark text-white'
             : 'border-maia-blue text-maia-blue hover:bg-maia-blue/10'
-        } font-semibold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 min-h-[44px]`}
+        } font-semibold transition-all duration-300 flex items-center gap-2`}
       >
-        <USFlag className="w-4 h-3 sm:w-5 sm:h-4" />
-        <span className="text-xs sm:text-sm">EN</span>
+        <USFlag className="w-5 h-4" />
+        <span>EN</span>
       </Button>
     </div>
   );

@@ -8,29 +8,29 @@ const Footer = () => {
   const t = language === 'es' ? es : en;
 
   return (
-    <footer className="bg-maia-blue text-white py-8 px-4 sm:px-6">
+    <footer className="bg-maia-blue text-white py-8 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
-          <div className="sm:col-span-2 md:col-span-1">
-            <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">MAIA</h3>
-            <p className="text-sm sm:text-base text-white/80">{t.footer.description}</p>
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="text-xl font-bold mb-4">MAIA</h3>
+            <p className="text-white/80">{t.footer.description}</p>
           </div>
           
           <div>
-            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">{t.footer.quickLinks}</h4>
-            <ul className="space-y-2 text-sm sm:text-base text-white/80">
+            <h4 className="font-semibold mb-4">{t.footer.quickLinks}</h4>
+            <ul className="space-y-2 text-white/80">
               <li>
-                <Link to="/agentes" className="hover:text-white transition-colors inline-block py-1 min-h-[44px] flex items-center">
+                <Link to="/agentes" className="hover:text-white transition-colors">
                   {t.footer.links.agents}
                 </Link>
               </li>
               <li>
-                <Link to="/beneficios" className="hover:text-white transition-colors inline-block py-1 min-h-[44px] flex items-center">
+                <Link to="/beneficios" className="hover:text-white transition-colors">
                   {t.footer.links.benefits}
                 </Link>
               </li>
               <li>
-                <Link to="/contacto" className="hover:text-white transition-colors inline-block py-1 min-h-[44px] flex items-center">
+                <Link to="/contacto" className="hover:text-white transition-colors">
                   {t.footer.links.contact}
                 </Link>
               </li>
@@ -38,16 +38,16 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">{t.footer.legal}</h4>
-            <ul className="space-y-2 text-sm sm:text-base text-white/80">
+            <h4 className="font-semibold mb-4">{t.footer.legal}</h4>
+            <ul className="space-y-2 text-white/80">
               <li>
-                <Link to="/privacidad" className="hover:text-white transition-colors inline-block py-1 min-h-[44px] flex items-center">
+                <Link to="/privacidad" className="hover:text-white transition-colors">
                   {t.footer.links.privacy}
                 </Link>
               </li>
             </ul>
             <div className="mt-4">
-              <p className="text-xs sm:text-sm text-white font-semibold">
+              <p className="text-sm text-white font-semibold">
                 MAIA LLC<br />
                 maiallc@proton.me
               </p>
