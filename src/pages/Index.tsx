@@ -96,19 +96,19 @@ const Index = () => {
           ? 'bg-white/90 backdrop-blur-md shadow-lg' 
           : 'bg-white/50 backdrop-blur-sm'
       }`}>
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1 sm:py-3 flex items-center justify-between h-14 sm:h-auto">
-          {/* Logo */}
-          <div className="flex items-center flex-shrink-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between">
+          {/* Logo - Hidden on mobile */}
+          <div className="hidden sm:flex items-center flex-shrink-0">
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-12 h-12 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-contain drop-shadow-lg animate-spin-slow"
+              className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-contain drop-shadow-lg animate-spin-slow"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
 
           {/* Language Selector and CTA Button */}
-          <div className="flex items-center gap-1.5 sm:gap-4 flex-shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 w-full sm:w-auto justify-end">
             <LanguageSelector />
             <Link to="/contacto" className="hidden sm:block">
               <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg text-sm sm:text-base">
@@ -120,9 +120,9 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-16 sm:pt-32 pb-8 sm:pb-20 px-3 sm:px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-24 sm:pt-32 pb-8 sm:pb-20 px-3 sm:px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 items-center min-h-[calc(100vh-4rem)] sm:min-h-[80vh]">
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-12 items-center min-h-[calc(100vh-6rem)] sm:min-h-[80vh]">
             {/* Left Column - Text */}
             <div className="space-y-4 sm:space-y-8 z-10 relative">
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-blue-900 leading-tight">
