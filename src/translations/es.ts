@@ -153,6 +153,12 @@ export const es = {
     cta: "¿Listo para optimizar tu operativa como ellos?",
     ctaButton: "Audita tu operativa gratis"
   },
+  ctaFomo: {
+    title: "Tu competencia ya está implementando IA.",
+    subtitle: "¿Cuánto tiempo puedes permitirte esperar?",
+    cta: "Solicita tu auditoría gratuita",
+    phone: "O llámanos directamente: +1 (XXX) XXX-XXXX | WhatsApp disponible"
+  },
   faq: {
     title: "Preguntas Frecuentes",
     questions: [

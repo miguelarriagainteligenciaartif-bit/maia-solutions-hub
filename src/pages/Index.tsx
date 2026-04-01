@@ -130,12 +130,42 @@ const Index = () => {
           <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
             {t.aiModels.title}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
-            {['OpenAI', 'Anthropic', 'Meta AI', 'Google Gemini', 'xAI'].map((name) => (
-              <span key={name} className="text-xl md:text-2xl font-bold text-gray-400 hover:text-gray-600 transition-colors duration-300">
-                {name}
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16">
+            {/* OpenAI */}
+            <div className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+              <svg width="120" height="34" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 2C8.716 2 2 8.716 2 17s6.716 15 15 15 15-6.716 15-15S25.284 2 17 2zm0 5.5a2.25 2.25 0 110 4.5 2.25 2.25 0 010-4.5zm-4.5 6h9v1.5h-3.75V24h-1.5v-9h-3.75v-1.5z" fill="#000"/>
+                <text x="38" y="23" fontFamily="system-ui, sans-serif" fontSize="18" fontWeight="700" fill="#000">OpenAI</text>
+              </svg>
+            </div>
+            {/* Anthropic */}
+            <div className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+              <svg width="130" height="34" viewBox="0 0 130 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 26L17 6h4l7 20h-4l-1.5-4.5h-7L14 26h-4zm6.5-8h5L19 11l-2.5 7z" fill="#C96442"/>
+                <text x="34" y="23" fontFamily="system-ui, sans-serif" fontSize="16" fontWeight="700" fill="#191919">Anthropic</text>
+              </svg>
+            </div>
+            {/* Meta AI */}
+            <div className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+              <svg width="100" height="34" viewBox="0 0 100 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 26V8h5l4 12 4-12h5v18h-3.5V13l-4.2 13h-2.6L11.5 13V26H8z" fill="#0668E1"/>
+                <text x="32" y="23" fontFamily="system-ui, sans-serif" fontSize="16" fontWeight="700" fill="#0668E1">Meta AI</text>
+              </svg>
+            </div>
+            {/* Google Gemini */}
+            <div className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+              <svg width="140" height="34" viewBox="0 0 140 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 4c-2 4-4.5 8-8 11 3.5 3 6 7 8 11 2-4 4.5-8 8-11-3.5-3-6-7-8-11z" fill="url(#gemini-grad)"/>
+                <defs><linearGradient id="gemini-grad" x1="9" y1="4" x2="25" y2="26"><stop stopColor="#4285F4"/><stop offset="0.5" stopColor="#9B72CB"/><stop offset="1" stopColor="#D96570"/></linearGradient></defs>
+                <text x="30" y="23" fontFamily="system-ui, sans-serif" fontSize="16" fontWeight="700" fill="#1A73E8">Gemini</text>
+              </svg>
+            </div>
+            {/* xAI */}
+            <div className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+              <svg width="60" height="34" viewBox="0 0 60 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="4" y="24" fontFamily="system-ui, sans-serif" fontSize="22" fontWeight="800" fill="#000">xAI</text>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -386,6 +416,29 @@ const Index = () => {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* CTA FOMO Section */}
+      <section className="py-20 px-6 bg-blue-950">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+            {t.ctaFomo.title}
+          </h2>
+          <p className="text-xl md:text-2xl text-blue-200 font-medium mb-10">
+            {t.ctaFomo.subtitle}
+          </p>
+          <Link to="/contacto">
+            <Button 
+              size="lg" 
+              className="bg-white text-blue-950 hover:bg-blue-100 px-10 py-5 text-xl font-bold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+            >
+              {t.ctaFomo.cta}
+            </Button>
+          </Link>
+          <p className="text-blue-300/70 text-sm mt-6">
+            {t.ctaFomo.phone}
+          </p>
         </div>
       </section>
 
