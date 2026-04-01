@@ -419,6 +419,29 @@ const Index = () => {
         </div>
       </section>
 
+      {/* CTA FOMO Section */}
+      <section className="py-20 px-6 bg-blue-950">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+            {t.ctaFomo.title}
+          </h2>
+          <p className="text-xl md:text-2xl text-blue-200 font-medium mb-10">
+            {t.ctaFomo.subtitle}
+          </p>
+          <Link to="/contacto">
+            <Button 
+              size="lg" 
+              className="bg-white text-blue-950 hover:bg-blue-100 px-10 py-5 text-xl font-bold rounded-xl transition-all duration-300 hover:shadow-xl hover:scale-105"
+            >
+              {t.ctaFomo.cta}
+            </Button>
+          </Link>
+          <p className="text-blue-300/70 text-sm mt-6">
+            {t.ctaFomo.phone}
+          </p>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20 px-6 bg-maia-gradient">
         <div className="max-w-4xl mx-auto">

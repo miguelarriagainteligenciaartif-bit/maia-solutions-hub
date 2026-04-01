@@ -153,6 +153,12 @@ export const en = {
     cta: "Ready to optimize your operations like them?",
     ctaButton: "Get a free operations audit"
   },
+  ctaFomo: {
+    title: "Your competitors are already implementing AI.",
+    subtitle: "How long can you afford to wait?",
+    cta: "Request your free audit",
+    phone: "Or call us directly: +1 (XXX) XXX-XXXX | WhatsApp available"
+  },
   footer: {
     description: "Strategic AI Consulting for Enterprises",
     quickLinks: "Quick Links",
