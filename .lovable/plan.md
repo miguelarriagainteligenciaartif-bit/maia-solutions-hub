@@ -1,47 +1,42 @@
 
 
-# Plan: Reposicionamiento B2B de MAIA
+# Plan: 3 mejoras de diseño y conversión
 
-## Resumen
-Transformar la landing page de "catálogo de bots" a "consultora estratégica B2B de IA". Solo cambios de contenido, estructura de secciones y SEO. Sin tocar diseño base, paleta, tipografía ni rutas.
+## 1. Logos tecnológicos reales (AI Models Strip)
 
-## Archivos a modificar
+**Archivo:** `src/pages/Index.tsx` (líneas 127-141)
 
-### 1. `index.html` — SEO y Schema
-- Cambiar `<title>` a "MAIA | Consultoría e Implementación de Agentes de IA para Empresas"
-- Cambiar `<meta description>` al nuevo texto corporativo
-- Inyectar bloque JSON-LD Schema Markup de Organization
+Reemplazar los textos planos ("OpenAI", "Anthropic", etc.) por SVGs inline de cada logo. Cada logo tendrá `grayscale` + `opacity-70` por defecto, y en hover recuperará color completo y opacidad 100%. Layout flex responsive que en móvil se distribuye en 2-3 columnas.
 
-### 2. `src/translations/es.ts` — Todos los textos en español
-- **Hero**: nuevo H1, subtítulo, 4 bullets (en vez de 5), CTA "Audita tu operativa gratis"
-- **Agents section** → renombrar a "Automatizamos los pilares clave de tu negocio" con nuevo subtítulo. Reemplazar Clara/Diego/Marta por 4 casos de uso B2B (Ventas, Atención, Soporte Interno, BI) con estructura Problema/Solución/KPIs
-- **Integrations**: cambiar título a "Integración nativa con tu stack tecnológico actual"
-- **Testimonials**: reescribir quotes con tono corporativo orientado a KPIs
-- **FAQ**: reescribir respuestas reflejando consultora que audita procesos y asume KPIs
-- **Header CTA**: cambiar a "Audita tu operativa gratis"
+Los logos serán SVGs simplificados (wordmarks) directamente en el JSX, ya que no hay assets de estas marcas en el proyecto. Esto es limpio y no requiere archivos externos.
 
-### 3. `src/translations/en.ts` — Equivalente en inglés
-- Mismos cambios traducidos al inglés
+## 2. Verificar Hero 2 columnas (imagen a la derecha)
 
-### 4. `src/pages/Index.tsx` — Estructura de secciones
-- **Agents section**: cambiar de 3 tarjetas (con imagen) a 4 tarjetas B2B sin imagen, con 3 bloques internos: "El Problema" (texto rojo), "La Solución" (texto gris), "KPIs que mejoramos" (badges/chips). Usar `grid md:grid-cols-2` en vez de `md:grid-cols-3`. Eliminar quiz embebido en tarjetas.
-- **Nueva sección "Modelos IA"**: insertar entre Hero y Benefits. Franja gris claro (`bg-gray-50`) con título pequeño y logos en escala de grises (OpenAI, Anthropic, Meta AI, Google Gemini, xAI) usando texto/SVG placeholder ya que no tenemos los assets.
-- **Nueva sección "Cómo Trabajamos"**: insertar antes de Integraciones. Timeline de 4 pasos con iconos numerados, estilo horizontal en desktop / vertical en móvil. Pasos: Diagnóstico, Diseño, Despliegue, Operación.
-- **Hero CTA**: cambiar el botón para que haga scroll a la sección de contacto o navegue a `/contacto`, texto "Audita tu operativa gratis".
-- **Eliminar quiz section** (ya no aplica al modelo B2B de 4 tarjetas de casos de uso).
+**Archivo:** `src/pages/Index.tsx` (líneas 81-125)
 
-### 5. Logos de modelos IA
-- No tenemos assets de OpenAI, Anthropic, etc. Usaremos texto estilizado en escala de grises como placeholder (nombre de cada empresa en fuente bold, color gris, similar a secciones "trusted by" estándar). Esto evita problemas de copyright y se ve profesional.
+El layout actual YA tiene `grid lg:grid-cols-2` con texto a la izquierda e imagen (`aiAgentsImage`) a la derecha. Esto parece correcto en el código. Verificaré visualmente pero el código está bien estructurado. Solo me aseguraré de que la imagen no esté oculta por algún CSS y que el grid funcione correctamente en todas las resoluciones.
 
-## Lo que NO se toca
-- Paleta de azules, tipografía, animaciones floating balls
-- Secciones Blog, Footer, Privacy Policy
-- Rutas existentes en App.tsx
-- Diseño responsive base
-- Componentes UI (Button, Card, Accordion, etc.)
+## 3. Nueva sección CTA FOMO (antes del FAQ)
 
-## Orden de implementación
-1. `index.html` (SEO)
-2. `src/translations/es.ts` y `src/translations/en.ts` (contenido)
-3. `src/pages/Index.tsx` (nueva sección modelos, tarjetas B2B, sección "Cómo Trabajamos", eliminar quiz)
+**Archivos:** `src/pages/Index.tsx`, `src/translations/es.ts`, `src/translations/en.ts`
+
+Insertar entre Testimonials y FAQ (línea 391) un bloque de ancho completo con:
+- Fondo `bg-blue-950` (azul oscuro corporativo)
+- Texto blanco
+- H2: "Tu competencia ya está implementando IA." / "Your competitors are already implementing AI."
+- Subtítulo: "¿Cuánto tiempo puedes permitirte esperar?" / "How long can you afford to wait?"
+- Botón blanco (`bg-white text-blue-950`) con texto "Solicita tu auditoría gratuita" → enlaza a `/contacto`
+- Texto sutil debajo: "O llámanos directamente: +1 (XXX) XXX-XXXX | WhatsApp disponible"
+
+Añadir las traducciones en ambos archivos (`es.ts` y `en.ts`) bajo una nueva key `ctaFomo`.
+
+## Resumen de archivos
+
+| Archivo | Cambio |
+|---|---|
+| `src/pages/Index.tsx` | Logos SVG en AI strip, nueva sección CTA FOMO antes de FAQ |
+| `src/translations/es.ts` | Añadir key `ctaFomo` |
+| `src/translations/en.ts` | Añadir key `ctaFomo` |
+
+No se toca: paleta, tipografía, rutas, componentes UI, responsive base.
 
