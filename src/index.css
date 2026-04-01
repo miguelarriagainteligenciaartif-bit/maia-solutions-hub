@@ -272,6 +272,9 @@ All colors MUST be HSL.
   /* MAIA Logo 3D Rotation Animation */
   .animate-spin-slow {
     animation: spin-3d-slow 12s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+    backface-visibility: visible;
   }
 
   @keyframes spin-3d-slow {
@@ -280,6 +283,21 @@ All colors MUST be HSL.
     }
     to {
       transform: rotateY(360deg);
+    }
+  }
+
+  @keyframes spin-flat-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .animate-spin-slow {
+      animation: spin-flat-slow 10s linear infinite;
     }
   }
 }
