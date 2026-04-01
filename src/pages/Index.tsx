@@ -58,19 +58,19 @@ const Index = () => {
           ? 'bg-white/80 backdrop-blur-md shadow-lg' 
           : 'bg-transparent'
       }`}>
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center shrink-0">
             <img
               src="/lovable-uploads/5950e532-4893-4880-bdb6-83898f6cb1e2.png"
               alt="MAIA Logo"
-              className="w-64 h-64 object-contain drop-shadow-lg animate-spin-slow"
+              className="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-64 lg:h-64 object-contain drop-shadow-lg animate-spin-slow shrink-0"
               style={{ filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))' }}
             />
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-end gap-2 sm:gap-4 flex-wrap">
             <LanguageSelector />
             <Link to="/contacto">
-              <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+              <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-3 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center leading-tight">
                 {t.header.cta}
               </Button>
             </Link>
@@ -79,7 +79,7 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-maia-gradient relative overflow-hidden">
+      <section className="pt-40 sm:pt-36 lg:pt-32 pb-20 px-6 bg-maia-gradient relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
             <div className="space-y-8 z-10 relative">
