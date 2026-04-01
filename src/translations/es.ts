@@ -1,65 +1,98 @@
 export const es = {
   header: {
-    cta: "Solicita tu demo gratuita"
+    cta: "Audita tu operativa gratis"
   },
   hero: {
-    title: "La nueva era del trabajo: agentes de IA que potencian tu negocio como nunca antes.",
-    subtitle: "Con MAIA, la inteligencia artificial se convierte en tu mejor equipo.",
+    title: "Sistemas de Inteligencia Artificial que Operan y Escalan tu Negocio",
+    subtitle: "Diseñamos, implementamos y operamos agentes de IA autónomos que asumen procesos clave en ventas, soporte y operaciones. Resultados medibles desde el primer mes.",
     benefits: [
-      "Automatiza tareas complejas de principio a fin.",
-      "Reduce costes operativos hasta un 80%.",
-      "Procesa datos y ejecuta acciones en segundos.",
-      "Libera a tu equipo de tareas repetitivas.",
-      "Se integra fácilmente con tus sistemas actuales."
+      "Menos carga operativa, más foco estratégico.",
+      "Sistemas autónomos operando 24/7 sin supervisión constante.",
+      "Ventaja competitiva medible desde el primer mes.",
+      "Integración nativa con tus herramientas actuales."
     ],
-    ctaBenefits: "Beneficios de MAIA",
-    ctaAgents: "Conoce a tus agentes MAIA"
+    ctaBenefits: "Audita tu operativa gratis",
+    ctaAgents: "Ver casos de uso"
   },
   benefits: {
-    title: "Beneficios de MAIA",
-    subtitle: "Descubre cómo nuestros agentes de IA impulsan tu negocio",
+    title: "¿Por qué elegir MAIA?",
+    subtitle: "Operamos tus procesos con IA para que tu equipo se enfoque en lo estratégico",
     items: [
       {
-        title: "Disponible 24/7",
-        description: "Siempre operativo en todos los canales, sin interrupciones."
+        title: "Operación continua 24/7",
+        description: "Tus sistemas de IA trabajan sin descanso en todos los canales, sin interrupciones ni supervisión constante."
       },
       {
-        title: "Ejecución instantánea",
-        description: "Automatiza tareas repetitivas con rapidez y precisión."
+        title: "Ejecución autónoma",
+        description: "Automatiza procesos complejos de principio a fin con precisión y velocidad."
       },
       {
-        title: "Escalabilidad global",
-        description: "Se adapta a tu negocio y crece contigo sin fricciones."
+        title: "Escalabilidad sin fricciones",
+        description: "Crece sin añadir headcount. Nuestros sistemas se adaptan al volumen de tu negocio."
       }
     ],
-    cta: "Conoce a tus agentes MAIA"
+    cta: "Ver casos de uso"
+  },
+  aiModels: {
+    title: "Construido sobre los modelos más avanzados del mundo"
   },
   agents: {
-    title: "Conoce a tus Agentes MAIA",
-    subtitle: "Descubre cómo los agentes de IA pueden integrarse en tu negocio y asumir tareas clave.",
-    clara: {
-      name: "Clara",
-      role: "Atención al Cliente",
-      problem: "Problema: altos tiempos de espera y respuestas inconsistentes.",
-      solution: "Solución: Responde 24/7 por chat, email y voz, gestiona FAQs, recupera pedidos y escala casos complejos a humanos."
-    },
-    diego: {
-      name: "Diego",
-      role: "Comercial de Ventas",
-      problem: "Problema: pipeline irregular y falta de seguimiento.",
-      solution: "Solución: Califica leads, agenda demos y ejecuta secuencias de ventas automatizadas conectadas a tu CRM."
-    },
-    marta: {
-      name: "Marta",
-      role: "Programadora de Citas",
-      problem: "Problema: interminables idas y vueltas para cerrar reuniones.",
-      solution: "Solución: Gestiona disponibilidad, envía recordatorios automáticos y reprograma citas en tiempo real."
-    },
-    ctaQuiz: "Descubre tu agente ideal",
-    hideQuiz: "Ocultar test"
+    title: "Automatizamos los pilares clave de tu negocio",
+    subtitle: "Identificamos el cuello de botella, diseñamos el sistema y lo operamos en producción.",
+    useCases: [
+      {
+        title: "Operaciones de Ventas",
+        problem: "Seguimiento manual, leads fríos, tiempo perdido en prospección.",
+        solution: "Sistema autónomo de prospección, cualificación multicanal y agendado directo en CRM.",
+        kpis: ["Tasa conversión Lead-to-Deal", "CAC", "Pipeline Velocity"]
+      },
+      {
+        title: "Atención al Cliente",
+        problem: "Tiempos de espera largos, respuestas inconsistentes, saturación del equipo.",
+        solution: "Resolución automática 24/7 con SLA garantizado y escalado inteligente a humanos.",
+        kpis: ["Coste por Ticket", "Tiempo 1ª Respuesta", "CSAT"]
+      },
+      {
+        title: "Soporte Interno y Operaciones",
+        problem: "Talento atrapado en tareas repetitivas (Nivel 1), cuellos de botella internos.",
+        solution: "Resolución de incidencias comunes, gestión de accesos y documentación viva.",
+        kpis: ["Reducción Tickets N1", "MTTR", "Horas liberadas"]
+      },
+      {
+        title: "Análisis de Datos y BI",
+        problem: "Datos en silos, decisiones basadas en intuición, informes obsoletos.",
+        solution: "Consolidación en tiempo real, alertas proactivas y soporte analítico a dirección.",
+        kpis: ["Precisión de predicciones", "Velocidad de decisión"]
+      }
+    ],
+    problemLabel: "El Problema",
+    solutionLabel: "La Solución",
+    kpisLabel: "KPIs que mejoramos"
+  },
+  howWeWork: {
+    title: "Cómo Trabajamos",
+    subtitle: "Un proceso probado para transformar tu operativa con IA",
+    steps: [
+      {
+        title: "Diagnóstico Estratégico",
+        description: "Auditoría operativa para detectar ineficiencias monetizables."
+      },
+      {
+        title: "Diseño de Arquitectura",
+        description: "Integración con tus datos y flujos reales (sin demos vacías)."
+      },
+      {
+        title: "Despliegue Controlado",
+        description: "Implementación progresiva sin interrumpir la operativa actual."
+      },
+      {
+        title: "Operación y Optimización",
+        description: "Monitorización de KPIs y ajuste continuo del sistema."
+      }
+    ]
   },
   integrations: {
-    title: "Conecta MAIA con tus herramientas favoritas",
+    title: "Integración nativa con tu stack tecnológico actual",
     subtitle: "Más de 8.000 integraciones disponibles para que trabajes con lo que ya usas."
   },
   blog: {
@@ -95,112 +128,75 @@ export const es = {
     ctaAll: "Explora todos los artículos"
   },
   testimonials: {
-    title: "Lo que dicen nuestros clientes",
-    subtitle: "Descubre cómo MAIA está transformando negocios reales con resultados medibles",
+    title: "Resultados reales de nuestros clientes",
+    subtitle: "Empresas que ya operan con sistemas de IA de MAIA",
     items: [
       {
-        quote: "Clara revolucionó nuestra atención al cliente. Antes teníamos colas de espera de 20 minutos, ahora nuestros clientes reciben respuestas instantáneas las 24 horas. La satisfacción ha subido un 85%.",
+        quote: "El sistema de atención al cliente de MAIA redujo nuestros tiempos de espera un 85% y elevó el CSAT a niveles récord. Todo sin ampliar plantilla.",
         author: "María González",
-        role: "Directora de Atención al Cliente, TechSolutions",
+        role: "Directora de Operaciones, TechSolutions",
         initials: "MG"
       },
       {
-        quote: "Diego ha automatizado todo nuestro proceso de ventas. Califica leads, agenda reuniones y hace seguimiento sin intervención humana. Nuestro ROI ha aumentado un 150% en solo 3 meses.",
+        quote: "Desde que MAIA opera nuestro pipeline comercial, el ratio Lead-to-Deal ha mejorado un 150% y el CAC se ha reducido a la mitad en solo 3 meses.",
         author: "Carlos Ruiz",
         role: "CEO, InnovateCorp",
         initials: "CR"
       },
       {
-        quote: "Sofía transformó completamente nuestro departamento de RRHH. Las nóminas se procesan automáticamente, los onboardings son perfectos y los reportes se generan solos. Hemos reducido costes un 70%.",
+        quote: "MAIA automatizó por completo nuestro soporte interno de Nivel 1. Hemos liberado más de 400 horas/mes de talento senior que ahora se dedica a proyectos estratégicos.",
         author: "Ana López",
-        role: "Directora de RRHH, GlobalCorp",
+        role: "Directora de Operaciones, GlobalCorp",
         initials: "AL"
       }
     ],
-    cta: "¿Listo para transformar tu negocio como ellos?",
-    ctaButton: "Solicita tu demo gratuita"
+    cta: "¿Listo para optimizar tu operativa como ellos?",
+    ctaButton: "Audita tu operativa gratis"
   },
   faq: {
     title: "Preguntas Frecuentes",
     questions: [
       {
-        question: "¿Qué es un agente MAIA?",
-        answer: "Un agente MAIA es un asistente de inteligencia artificial diseñado para realizar tareas empresariales específicas de forma autónoma. Puede gestionar consultas de clientes, procesar ventas, programar citas y mucho más, trabajando 24/7 sin intervención humana."
+        question: "¿Qué hace MAIA exactamente?",
+        answer: "MAIA es una consultora especializada en IA aplicada. Auditamos tus procesos operativos, identificamos ineficiencias y diseñamos sistemas de agentes autónomos que asumen esas funciones en producción, con KPIs comprometidos desde el inicio."
       },
       {
-        question: "¿Necesito saber programar para usar MAIA?",
-        answer: "No. MAIA está diseñado para ser usado por cualquier persona en tu empresa, sin necesidad de conocimientos técnicos. Nuestra interfaz es intuitiva y nuestro equipo te ayuda con la configuración inicial."
+        question: "¿Necesito conocimientos técnicos para trabajar con MAIA?",
+        answer: "No. Nuestro equipo se encarga del diagnóstico, diseño, implementación y operación continua. Tú solo defines los objetivos de negocio; nosotros nos ocupamos de la tecnología."
       },
       {
-        question: "¿En qué sectores se puede aplicar MAIA?",
-        answer: "MAIA es versátil y se adapta a múltiples sectores: comercio electrónico, servicios financieros, restauración, educación, salud, inmobiliaria y más. Cualquier negocio que tenga procesos repetitivos puede beneficiarse."
+        question: "¿En qué sectores trabajáis?",
+        answer: "Trabajamos con empresas B2B de cualquier sector que tenga procesos repetitivos escalables: tecnología, servicios financieros, e-commerce, salud, educación, inmobiliaria y más. Si hay un proceso que consume recursos, podemos optimizarlo."
       },
       {
         question: "¿Cómo se integra con mis herramientas actuales?",
-        answer: "MAIA se conecta fácilmente con más de 8.000 aplicaciones como Salesforce, HubSpot, Shopify, Google Drive, Slack y más. Usamos APIs estándar para garantizar una integración fluida sin afectar tus sistemas existentes."
+        answer: "Nos integramos de forma nativa con más de 8.000 aplicaciones (Salesforce, HubSpot, Slack, Google Workspace, etc.) mediante APIs estándar. No necesitas cambiar tu stack; nosotros nos adaptamos a él."
       },
       {
-        question: "¿Puedo probar un agente antes de contratarlo?",
-        answer: "Sí. Ofrecemos demos gratuitas personalizadas donde puedes ver cómo funcionaría el agente en tu caso específico. También tenemos periodos de prueba para que evalúes los resultados antes de comprometerte."
+        question: "¿Puedo probar antes de comprometerme?",
+        answer: "Sí. Ofrecemos una auditoría operativa gratuita donde analizamos tus procesos y te mostramos exactamente dónde y cómo nuestros sistemas generarían impacto. Sin compromiso."
       },
       {
-        question: "¿Es seguro usar agentes MAIA?",
-        answer: "Absolutamente. Cumplimos con los más altos estándares de seguridad y privacidad de datos (GDPR, SOC 2). Toda la información se cifra en tránsito y en reposo, y solo tu empresa tiene acceso a sus datos."
+        question: "¿Cómo garantizáis la seguridad de los datos?",
+        answer: "Cumplimos con los más altos estándares de seguridad (GDPR, SOC 2). Toda la información se cifra en tránsito y en reposo. Firmamos acuerdos de confidencialidad y solo tu empresa tiene acceso a sus datos."
       },
       {
-        question: "¿Cuánto tiempo tarda en implementarse un agente?",
-        answer: "La implementación básica puede estar lista en 1-2 semanas. Configuraciones más complejas con múltiples integraciones pueden tomar 4-6 semanas. Nuestro equipo gestiona todo el proceso para minimizar la carga de tu equipo."
+        question: "¿Cuánto tiempo tarda en implementarse?",
+        answer: "Un sistema básico puede estar operativo en 2-3 semanas. Proyectos más complejos con múltiples integraciones requieren 4-8 semanas. Nuestro equipo gestiona todo el proceso para minimizar el impacto en tu operativa."
       },
       {
-        question: "¿Qué diferencia a MAIA de otros asistentes de IA?",
-        answer: "MAIA no es un chatbot simple. Son agentes especializados que ejecutan acciones reales: procesan transacciones, actualizan bases de datos, generan informes y toman decisiones basadas en datos. Además, se coordinan entre sí para tareas complejas."
+        question: "¿Qué diferencia a MAIA de otras soluciones de IA?",
+        answer: "No vendemos software enlatado. Somos una consultora que audita, diseña e implementa sistemas a medida. Operamos los procesos y nos comprometemos con KPIs reales. Si el sistema no mejora tus métricas, ajustamos hasta que lo haga."
       }
     ]
   },
-  quiz: {
-    questionLabel: "Pregunta",
-    of: "de",
-    questions: [
-      {
-        question: "¿En qué sector opera tu negocio?",
-        options: [
-          { text: "E-commerce / Retail", value: "clara" },
-          { text: "Servicios B2B / Consultoría", value: "diego" },
-          { text: "Salud / Bienestar", value: "marta" },
-          { text: "Tecnología / SaaS", value: "clara" },
-          { text: "Educación / Formación", value: "marta" },
-          { text: "Finanzas / Legal", value: "diego" }
-        ]
-      },
-      {
-        question: "¿Cuál es tu principal necesidad?",
-        options: [
-          { text: "Mejorar atención al cliente", value: "clara" },
-          { text: "Aumentar ventas y conversiones", value: "diego" },
-          { text: "Optimizar agenda y reuniones", value: "marta" },
-          { text: "Reducir costes operativos", value: "clara" },
-          { text: "Automatizar seguimiento de clientes", value: "diego" },
-          { text: "Gestionar reservas / citas", value: "marta" }
-        ]
-      }
-    ],
-    back: "Atrás",
-    completed: {
-      title: "¡Test completado!",
-      thanks: "Gracias por completar el cuestionario.",
-      answersTitle: "Tus respuestas:",
-      message: "Basándonos en tus respuestas, creemos que nuestros agentes pueden transformar tu negocio. ¿Quieres ver cómo funcionaría en tu caso específico?",
-      ctaDemo: "Solicita una demo",
-      ctaRepeat: "Repetir test"
-    }
-  },
   footer: {
-    description: "Soluciones de Inteligencia Artificial para tu negocio",
+    description: "Consultoría estratégica en Inteligencia Artificial para empresas",
     quickLinks: "Enlaces rápidos",
     legal: "Legal",
     rights: "Todos los derechos reservados.",
     links: {
-      agents: "Agentes",
+      agents: "Casos de uso",
       benefits: "Beneficios",
       contact: "Contacto",
       privacy: "Política de Privacidad"
