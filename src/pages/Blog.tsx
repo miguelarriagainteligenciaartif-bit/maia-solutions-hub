@@ -5,12 +5,13 @@ import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import Footer from '@/components/Footer';
-import { blogArticles } from '@/data/blogData';
+import { useBlogArticles } from '@/hooks/useBlogArticles';
 import { ArrowLeft } from 'lucide-react';
 
 const Blog = () => {
   const { language } = useLanguage();
   const t = language === 'es' ? es : en;
+  const { data: articles, isLoading } = useBlogArticles();
 
   return (
     <div className="min-h-screen bg-white">
@@ -52,36 +53,53 @@ const Blog = () => {
       {/* Articles Grid */}
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogArticles.map((article) => (
-              <Link key={article.slug} to={`/blog/${article.slug}`} className="group">
-                <article className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-gray-100">
-                  <div className="h-52 overflow-hidden">
-                    <img
-                      src={article.image}
-                      alt={article.title[language]}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
+          {isLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 animate-pulse">
+                  <div className="h-52 bg-gray-200" />
+                  <div className="p-6 space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-1/3" />
+                    <div className="h-6 bg-gray-200 rounded" />
+                    <div className="h-4 bg-gray-200 rounded w-2/3" />
                   </div>
-                  <div className="p-6">
-                    <p className="text-sm text-gray-500 mb-2">
-                      {new Date(article.date).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
-                        year: 'numeric', month: 'long', day: 'numeric'
-                      })}
-                    </p>
-                    <h2 className="text-xl font-bold text-maia-blue mb-3 group-hover:text-maia-blue-dark transition-colors">
-                      {article.title[language]}
-                    </h2>
-                    <p className="text-gray-600 mb-4 line-clamp-3">{article.excerpt[language]}</p>
-                    <span className="text-maia-blue font-semibold text-sm group-hover:underline">
-                      {t.blog.cta} →
-                    </span>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {articles?.map((article) => (
+                <Link key={article.slug} to={`/blog/${article.slug}`} className="group">
+                  <article className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-2 border border-gray-100">
+                    <div className="h-52 overflow-hidden">
+                      <img
+                        src={article.image_url || '/placeholder.svg'}
+                        alt={language === 'es' ? article.title_es : article.title_en}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <p className="text-sm text-gray-500 mb-2">
+                        {new Date(article.date).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
+                          year: 'numeric', month: 'long', day: 'numeric'
+                        })}
+                      </p>
+                      <h2 className="text-xl font-bold text-maia-blue mb-3 group-hover:text-maia-blue-dark transition-colors">
+                        {language === 'es' ? article.title_es : article.title_en}
+                      </h2>
+                      <p className="text-gray-600 mb-4 line-clamp-3">
+                        {language === 'es' ? article.excerpt_es : article.excerpt_en}
+                      </p>
+                      <span className="text-maia-blue font-semibold text-sm group-hover:underline">
+                        {t.blog.cta} →
+                      </span>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
