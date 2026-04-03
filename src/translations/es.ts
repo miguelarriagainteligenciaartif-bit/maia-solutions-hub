@@ -75,6 +75,28 @@ export const es = {
     solutionLabel: "La Solución",
     kpisLabel: "KPIs que mejoramos"
   },
+  tradingShowcase: {
+    title: "Soluciones Reales para Traders Profesionales",
+    subtitle: "Diseñamos y desarrollamos software especializado para el sector del trading. Estas son algunas de las plataformas que hemos construido.",
+    projects: [
+      {
+        name: "Sistema de Ejecución NASDAQ",
+        description: "Checklist pre-trading multi-timeframe, historial de operaciones con estadísticas avanzadas (win rate, correlación checklist vs resultado) y analytics de rendimiento.",
+        category: "Herramienta de Ejecución"
+      },
+      {
+        name: "CRM para Academias de Trading",
+        description: "CRM especializado con pipeline Kanban, gestión de leads por fuente (Instagram, YouTube, Telegram), seguimiento de alumnos y automatización del funnel de ventas.",
+        category: "CRM Especializado"
+      },
+      {
+        name: "Plataforma de Mentoring",
+        description: "SaaS educativo para mentores de trading con gestión de alumnos, seguimiento de progreso, módulos de formación y análisis de rendimiento de estudiantes.",
+        category: "Plataforma Educativa"
+      }
+    ],
+    cta: "¿Necesitas software para tu operativa de trading?"
+  },
   howWeWork: {
     title: "Cómo Trabajamos",
     subtitle: "Un proceso probado para transformar tu operativa con IA",
