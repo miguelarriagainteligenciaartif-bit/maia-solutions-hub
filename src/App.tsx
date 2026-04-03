@@ -9,6 +9,8 @@ import AgentsGallery from "./pages/AgentsGallery";
 import BeneficiosMaia from "./pages/BeneficiosMaia";
 import ContactPage from "./pages/ContactPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();

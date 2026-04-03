@@ -100,28 +100,28 @@ export const en = {
     subtitle: "Ideas and trends about Artificial Intelligence applied to business.",
     articles: [
       {
-        title: "The future of work with coordinated AI agents",
-        description: "Discover how teams of intelligent agents are revolutionizing business collaboration and creating new opportunities for productivity."
+        title: "Gartner confirms: enterprises will abandon assistive AI before 2028",
+        description: "Gartner's latest report marks a turning point: AI that merely assists is no longer enough. Leading enterprises migrate toward autonomous agents."
       },
       {
-        title: "How AI is transforming sales in 2025",
-        description: "Explore the new AI-driven sales strategies that are redefining the customer experience and improving results."
+        title: "72% of large enterprises already operate with AI agents in production",
+        description: "A March 2026 study reveals that autonomous agent adoption is no longer experimental. If large enterprises do it, mid-size can't wait."
       },
       {
-        title: "From Excel to MAIA Agent: the new era of productivity",
-        description: "A journey through the evolution of productivity tools, from spreadsheets to intelligent AI agents."
+        title: "monday.com, Alibaba and the new paradigm: AI agents as digital employees",
+        description: "Major enterprise platforms now integrate autonomous agents as digital employees. The infrastructure exists."
       },
       {
-        title: "AI and Finance: how to automate key decisions",
-        description: "Discover how artificial intelligence is transforming the financial sector with faster and more accurate automated decisions."
+        title: "Enterprise AI ROI: the 7 key reports of 2025-2026",
+        description: "McKinsey, Deloitte, BCG, Google Cloud and more. We synthesize the AI investment return data every CEO should know."
       },
       {
-        title: "Smart restaurant: agents that manage reservations and orders",
-        description: "Explore how AI agents are revolutionizing the food industry with automated reservation management and order optimization."
+        title: "From pilot to production: how to scale AI agents without losing control",
+        description: "70% of AI pilots never reach production. We analyze the real barriers and the framework MAIA uses to overcome each one."
       },
       {
-        title: "The education of the future: virtual tutors with AI",
-        description: "Learn how AI-powered virtual tutors are personalizing education and creating more effective learning experiences."
+        title: "82% of CEOs are more optimistic about AI. Here's what they know.",
+        description: "BCG's latest study reveals a radical shift in executive AI perception. CEOs no longer ask if it works."
       }
     ],
     cta: "Read more",

@@ -100,28 +100,28 @@ export const es = {
     subtitle: "Ideas y tendencias sobre Inteligencia Artificial aplicada a los negocios.",
     articles: [
       {
-        title: "El futuro del trabajo con agentes de IA coordinados",
-        description: "Descubre cómo los equipos de agentes inteligentes están revolucionando la colaboración empresarial y creando nuevas oportunidades de productividad."
+        title: "Gartner lo confirma: las empresas abandonarán la IA asistencial antes de 2028",
+        description: "El último informe de Gartner marca un punto de inflexión: la IA que solo asiste ya no es suficiente. Las empresas líderes migran hacia agentes autónomos."
       },
       {
-        title: "Cómo la IA está transformando las ventas en 2025",
-        description: "Explora las nuevas estrategias de ventas impulsadas por inteligencia artificial que están redefiniendo la experiencia del cliente y mejorando los resultados."
+        title: "El 72% de las grandes empresas ya opera con agentes de IA en producción",
+        description: "Un estudio de marzo 2026 revela que la adopción de agentes autónomos ya no es experimental. Si las grandes ya lo hacen, las medianas no pueden esperar."
       },
       {
-        title: "Del Excel al Agente MAIA: la nueva era de la productividad",
-        description: "Un recorrido por la evolución de las herramientas de productividad, desde las hojas de cálculo hasta los agentes de IA inteligentes."
+        title: "monday.com, Alibaba y el nuevo paradigma: agentes de IA como empleados digitales",
+        description: "Las mayores plataformas empresariales ya integran agentes autónomos como empleados digitales. La infraestructura existe."
       },
       {
-        title: "IA y Finanzas: cómo automatizar decisiones clave",
-        description: "Descubre cómo la inteligencia artificial está transformando el sector financiero con decisiones automatizadas más rápidas y precisas."
+        title: "ROI de la IA empresarial: los 7 informes clave de 2025-2026",
+        description: "McKinsey, Deloitte, BCG, Google Cloud y más. Sintetizamos los datos de retorno de inversión en IA que todo CEO debería conocer."
       },
       {
-        title: "Restauración inteligente: agentes que gestionan reservas y pedidos",
-        description: "Explora cómo los agentes de IA están revolucionando la industria gastronómica con gestión automatizada de reservas y optimización de pedidos."
+        title: "De piloto a producción: cómo escalar agentes de IA sin perder el control",
+        description: "El 70% de los pilotos de IA nunca llegan a producción. Analizamos las barreras reales y el framework que usamos en MAIA."
       },
       {
-        title: "La educación del futuro: tutores virtuales con IA",
-        description: "Conoce cómo los tutores virtuales impulsados por IA están personalizando la educación y creando experiencias de aprendizaje más efectivas."
+        title: "El 82% de los CEOs son más optimistas con la IA. Esto es lo que saben.",
+        description: "El último estudio de BCG revela un cambio radical en la percepción ejecutiva de la IA. Los CEOs ya no preguntan si funciona."
       }
     ],
     cta: "Leer más",
