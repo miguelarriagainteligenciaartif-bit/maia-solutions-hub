@@ -63,11 +63,39 @@ export const en = {
         problem: "Siloed data, intuition-based decisions, outdated reports.",
         solution: "Real-time consolidation, proactive alerts and analytical support for leadership.",
         kpis: ["Prediction Accuracy", "Decision Speed"]
+      },
+      {
+        title: "Trading Software & SaaS",
+        problem: "Generic tools that don't fit a trader's real workflow: no execution checklists, no structured journaling, no specialized CRMs.",
+        solution: "Custom SaaS platform development for traders: execution systems with checklists, performance dashboards, academy CRMs and educational platforms.",
+        kpis: ["Win Rate", "Student Retention", "Execution Time"]
       }
     ],
     problemLabel: "The Problem",
     solutionLabel: "The Solution",
     kpisLabel: "KPIs we improve"
+  },
+  tradingShowcase: {
+    title: "Real Solutions for Professional Traders",
+    subtitle: "We design and develop specialized software for the trading industry. Here are some of the platforms we've built.",
+    projects: [
+      {
+        name: "NASDAQ Execution System",
+        description: "Multi-timeframe pre-trading checklist, operation history with advanced statistics (win rate, checklist vs result correlation) and performance analytics.",
+        category: "Execution Tool"
+      },
+      {
+        name: "Trading Academy CRM",
+        description: "Specialized CRM with Kanban pipeline, lead management by source (Instagram, YouTube, Telegram), student tracking and sales funnel automation.",
+        category: "Specialized CRM"
+      },
+      {
+        name: "Mentoring Platform",
+        description: "Educational SaaS for trading mentors with student management, progress tracking, training modules and student performance analytics.",
+        category: "Educational Platform"
+      }
+    ],
+    cta: "Need software for your trading operations?"
   },
   howWeWork: {
     title: "How We Work",

@@ -12,6 +12,7 @@ import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Footer from '@/components/Footer';
+import TradingShowcase from '@/components/TradingShowcase';
 import { Badge } from '@/components/ui/badge';
 
 const Index = () => {
@@ -263,6 +264,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Trading Showcase Section */}
+      <TradingShowcase />
 
       {/* How We Work Section */}
       <section className="py-20 px-6 bg-white">
