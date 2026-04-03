@@ -265,6 +265,9 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Trading Showcase Section */}
+      <TradingShowcase />
+
       {/* How We Work Section */}
       <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
