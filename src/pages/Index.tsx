@@ -19,6 +19,7 @@ const Index = () => {
   const t = language === 'es' ? es : en;
   
   const [isScrolled, setIsScrolled] = useState(false);
+  const { data: blogArticles } = useBlogArticles(3);
 
   useEffect(() => {
     const handleScroll = () => {
