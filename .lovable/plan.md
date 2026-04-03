@@ -1,42 +1,52 @@
 
 
-# Plan: 3 mejoras de diseño y conversión
+# Plan: Blog con artículos actualizados y imagenes impactantes
 
-## 1. Logos tecnológicos reales (AI Models Strip)
+## Contexto
 
-**Archivo:** `src/pages/Index.tsx` (líneas 127-141)
+Los 6 artículos actuales tienen titulos genericos y fechados ("ventas en 2025", "Del Excel al Agente MAIA"). El usuario quiere contenido alineado con noticias reales de IA en 2026 y que refuerce lo que MAIA ofrece como consultora.
 
-Reemplazar los textos planos ("OpenAI", "Anthropic", etc.) por SVGs inline de cada logo. Cada logo tendrá `grayscale` + `opacity-70` por defecto, y en hover recuperará color completo y opacidad 100%. Layout flex responsive que en móvil se distribuye en 2-3 columnas.
+## Nuevos 6 articulos propuestos
 
-Los logos serán SVGs simplificados (wordmarks) directamente en el JSX, ya que no hay assets de estas marcas en el proyecto. Esto es limpio y no requiere archivos externos.
+Basados en tendencias reales de abril 2026:
 
-## 2. Verificar Hero 2 columnas (imagen a la derecha)
+| # | Titulo (ES) | Angulo MAIA |
+|---|---|---|
+| 1 | **Gartner lo confirma: las empresas abandonaran la IA asistencial antes de 2028** | Referencia al informe Gartner del 2 abril 2026. Posiciona a MAIA como quien ya implementa agentes autonomos orientados a resultados. |
+| 2 | **El 72% de las grandes empresas ya opera con agentes de IA en produccion** | Dato real de marzo 2026. Genera urgencia: si las grandes ya lo hacen, las medianas no pueden esperar. |
+| 3 | **monday.com, Alibaba y el nuevo paradigma: agentes de IA como empleados digitales** | Noticias reales de marzo 2026. Muestra que la infraestructura ya existe y MAIA la implementa. |
+| 4 | **ROI de la IA empresarial: lo que dicen los 7 informes clave de 2025-2026** | Sintesis de McKinsey, Deloitte, BCG, Google Cloud. Demuestra que la IA ya tiene retorno medible. |
+| 5 | **De piloto a produccion: como escalar agentes de IA sin perder el control** | Tema operativo central de MAIA. Aborda la barrera principal de las empresas. |
+| 6 | **El 82% de los CEOs son mas optimistas con la IA que hace un ano. Esto es lo que saben.** | Dato BCG abril 2026. Articulo dirigido a decision-makers. |
 
-**Archivo:** `src/pages/Index.tsx` (líneas 81-125)
+## Imagenes impactantes
 
-El layout actual YA tiene `grid lg:grid-cols-2` con texto a la izquierda e imagen (`aiAgentsImage`) a la derecha. Esto parece correcto en el código. Verificaré visualmente pero el código está bien estructurado. Solo me aseguraré de que la imagen no esté oculta por algún CSS y que el grid funcione correctamente en todas las resoluciones.
+Se generaran 6 imagenes con AI (modelo `google/gemini-3-pro-image-preview`) con estetica futurista, profesional y provocadora. Ejemplos de prompts:
 
-## 3. Nueva sección CTA FOMO (antes del FAQ)
+- Sala de reuniones con hologramas de agentes IA trabajando junto a ejecutivos
+- Dashboard futurista con metricas de ROI brillando en azul neon
+- CEO mirando una ciudad digital desde un rascacielos con datos flotando
 
-**Archivos:** `src/pages/Index.tsx`, `src/translations/es.ts`, `src/translations/en.ts`
+Las imagenes se guardaran como assets en `src/assets/` y reemplazaran las 6 imagenes de blog actuales.
 
-Insertar entre Testimonials y FAQ (línea 391) un bloque de ancho completo con:
-- Fondo `bg-blue-950` (azul oscuro corporativo)
-- Texto blanco
-- H2: "Tu competencia ya está implementando IA." / "Your competitors are already implementing AI."
-- Subtítulo: "¿Cuánto tiempo puedes permitirte esperar?" / "How long can you afford to wait?"
-- Botón blanco (`bg-white text-blue-950`) con texto "Solicita tu auditoría gratuita" → enlaza a `/contacto`
-- Texto sutil debajo: "O llámanos directamente: +1 (XXX) XXX-XXXX | WhatsApp disponible"
+## Archivos a crear/modificar
 
-Añadir las traducciones en ambos archivos (`es.ts` y `en.ts`) bajo una nueva key `ctaFomo`.
-
-## Resumen de archivos
-
-| Archivo | Cambio |
+| Archivo | Accion |
 |---|---|
-| `src/pages/Index.tsx` | Logos SVG en AI strip, nueva sección CTA FOMO antes de FAQ |
-| `src/translations/es.ts` | Añadir key `ctaFomo` |
-| `src/translations/en.ts` | Añadir key `ctaFomo` |
+| `src/assets/blog-*.jpg` (6 archivos) | Generar con IA y guardar |
+| `src/data/blogData.ts` | Crear con los 6 articulos completos (3-4 parrafos cada uno, ES/EN), slugs, fechas de abril 2026 |
+| `src/pages/Blog.tsx` | Crear pagina de listado |
+| `src/pages/BlogPost.tsx` | Crear vista individual |
+| `src/pages/Index.tsx` | Conectar links, mostrar 3 articulos en home |
+| `src/App.tsx` | Añadir rutas `/blog` y `/blog/:slug` |
+| `src/translations/es.ts` | Actualizar titulos y descripciones del blog |
+| `src/translations/en.ts` | Actualizar titulos y descripciones del blog |
 
-No se toca: paleta, tipografía, rutas, componentes UI, responsive base.
+## Flujo de implementacion
+
+1. Generar las 6 imagenes con IA y guardarlas como assets
+2. Crear `blogData.ts` con contenido completo bilingue basado en datos reales de 2026
+3. Actualizar traducciones con los nuevos titulos/descripciones
+4. Crear `Blog.tsx` (listado grid) y `BlogPost.tsx` (vista lectura)
+5. Conectar la home (3 articulos, links funcionales) y añadir rutas
 
