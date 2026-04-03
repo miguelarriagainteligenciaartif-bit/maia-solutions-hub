@@ -3,7 +3,7 @@ import { Check, Search, Pencil, Rocket, BarChart3 } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import googleDriveIcon from '@/assets/google-drive.png';
 import excelIcon from '@/assets/microsoft-excel.png';
-import { blogArticles } from '@/data/blogData';
+import { useBlogArticles } from '@/hooks/useBlogArticles';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -19,6 +19,7 @@ const Index = () => {
   const t = language === 'es' ? es : en;
   
   const [isScrolled, setIsScrolled] = useState(false);
+  const { data: blogArticles } = useBlogArticles(3);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -353,15 +354,15 @@ const Index = () => {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {blogArticles.slice(0, 3).map((article, index) => (
+            {blogArticles?.slice(0, 3).map((article) => (
               <Link key={article.slug} to={`/blog/${article.slug}`}>
                 <article className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
                   <div className="h-48 overflow-hidden">
-                    <img src={article.image} alt={article.title[language]} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <img src={article.image_url || '/placeholder.svg'} alt={language === 'es' ? article.title_es : article.title_en} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-maia-blue mb-3">{article.title[language]}</h3>
-                    <p className="text-gray-600 mb-4">{article.excerpt[language]}</p>
+                    <h3 className="text-xl font-bold text-maia-blue mb-3">{language === 'es' ? article.title_es : article.title_en}</h3>
+                    <p className="text-gray-600 mb-4">{language === 'es' ? article.excerpt_es : article.excerpt_en}</p>
                     <span className="text-maia-blue font-semibold">
                       {t.blog.cta} →
                     </span>

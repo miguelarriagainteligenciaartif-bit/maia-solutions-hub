@@ -5,7 +5,7 @@ import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import Footer from '@/components/Footer';
-import { blogArticles } from '@/data/blogData';
+import { useBlogArticle, useBlogArticles } from '@/hooks/useBlogArticles';
 import { ArrowLeft } from 'lucide-react';
 
 const BlogPost = () => {
@@ -13,10 +13,25 @@ const BlogPost = () => {
   const { language } = useLanguage();
   const t = language === 'es' ? es : en;
 
-  const article = blogArticles.find((a) => a.slug === slug);
-  if (!article) return <Navigate to="/blog" replace />;
+  const { data: article, isLoading, error } = useBlogArticle(slug);
+  const { data: allArticles } = useBlogArticles();
 
-  const relatedArticles = blogArticles.filter((a) => a.slug !== slug).slice(0, 3);
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="animate-pulse text-maia-blue text-xl">
+          {language === 'es' ? 'Cargando artículo...' : 'Loading article...'}
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !article) return <Navigate to="/blog" replace />;
+
+  const relatedArticles = allArticles?.filter((a) => a.slug !== slug).slice(0, 3) || [];
+
+  const content = language === 'es' ? article.content_es : article.content_en;
+  const title = language === 'es' ? article.title_es : article.title_en;
 
   return (
     <div className="min-h-screen bg-white">
@@ -36,7 +51,7 @@ const BlogPost = () => {
             <Link to="/blog">
               <Button variant="ghost" size="sm" className="text-maia-blue">
                 <ArrowLeft className="w-4 h-4 mr-1" />
-                {language === 'es' ? 'Blog' : 'Blog'}
+                Blog
               </Button>
             </Link>
           </div>
@@ -46,8 +61,8 @@ const BlogPost = () => {
       {/* Hero Image */}
       <div className="w-full h-64 md:h-96 overflow-hidden">
         <img
-          src={article.image}
-          alt={article.title[language]}
+          src={article.image_url || '/placeholder.svg'}
+          alt={title}
           className="w-full h-full object-cover"
         />
       </div>
@@ -63,12 +78,12 @@ const BlogPost = () => {
             {article.author}
           </p>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-blue-900 leading-tight">
-            {article.title[language]}
+            {title}
           </h1>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          {article.content[language].map((paragraph, index) => (
+          {content.map((paragraph, index) => (
             <p key={index} className="text-gray-700 leading-relaxed mb-6 text-lg">
               {paragraph}
             </p>
@@ -89,37 +104,39 @@ const BlogPost = () => {
       </article>
 
       {/* Related Articles */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl font-bold text-blue-900 mb-8 text-center">
-            {language === 'es' ? 'Artículos relacionados' : 'Related articles'}
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {relatedArticles.map((related) => (
-              <Link key={related.slug} to={`/blog/${related.slug}`} className="group">
-                <article className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
-                  <div className="h-44 overflow-hidden">
-                    <img
-                      src={related.image}
-                      alt={related.title[language]}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-maia-blue mb-2 line-clamp-2">
-                      {related.title[language]}
-                    </h3>
-                    <span className="text-maia-blue text-sm font-semibold group-hover:underline">
-                      {t.blog.cta} →
-                    </span>
-                  </div>
-                </article>
-              </Link>
-            ))}
+      {relatedArticles.length > 0 && (
+        <section className="py-16 px-6 bg-gray-50">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-2xl font-bold text-blue-900 mb-8 text-center">
+              {language === 'es' ? 'Artículos relacionados' : 'Related articles'}
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              {relatedArticles.map((related) => (
+                <Link key={related.slug} to={`/blog/${related.slug}`} className="group">
+                  <article className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1">
+                    <div className="h-44 overflow-hidden">
+                      <img
+                        src={related.image_url || '/placeholder.svg'}
+                        alt={language === 'es' ? related.title_es : related.title_en}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="text-lg font-bold text-maia-blue mb-2 line-clamp-2">
+                        {language === 'es' ? related.title_es : related.title_en}
+                      </h3>
+                      <span className="text-maia-blue text-sm font-semibold group-hover:underline">
+                        {t.blog.cta} →
+                      </span>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Footer />
     </div>
