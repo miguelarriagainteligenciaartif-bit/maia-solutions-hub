@@ -3,7 +3,7 @@ import { Check, Search, Pencil, Rocket, BarChart3 } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import googleDriveIcon from '@/assets/google-drive.png';
 import excelIcon from '@/assets/microsoft-excel.png';
-import { blogArticles } from '@/data/blogData';
+import { useBlogArticles } from '@/hooks/useBlogArticles';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
