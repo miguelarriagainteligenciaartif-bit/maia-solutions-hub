@@ -63,6 +63,12 @@ export const es = {
         problem: "Datos en silos, decisiones basadas en intuición, informes obsoletos.",
         solution: "Consolidación en tiempo real, alertas proactivas y soporte analítico a dirección.",
         kpis: ["Precisión de predicciones", "Velocidad de decisión"]
+      },
+      {
+        title: "Software & SaaS para Trading",
+        problem: "Herramientas genéricas que no se adaptan al flujo real del trader: sin checklists de ejecución, sin journaling estructurado, sin CRMs especializados.",
+        solution: "Desarrollo a medida de plataformas SaaS para traders: sistemas de ejecución con checklists, dashboards de rendimiento, CRMs para academias y plataformas educativas.",
+        kpis: ["Win Rate", "Retención de alumnos", "Tiempo de ejecución"]
       }
     ],
     problemLabel: "El Problema",
