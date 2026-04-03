@@ -3,12 +3,7 @@ import { Check, Search, Pencil, Rocket, BarChart3 } from 'lucide-react';
 import aiAgentsImage from '@/assets/humans-ai-agents-collaboration.jpg';
 import googleDriveIcon from '@/assets/google-drive.png';
 import excelIcon from '@/assets/microsoft-excel.png';
-import blogImage1 from '@/assets/blog-ai-agents-coordination.jpg';
-import blogImage2 from '@/assets/blog-ai-sales-transformation.jpg';
-import blogImage3 from '@/assets/blog-excel-to-ai.jpg';
-import blogImage4 from '@/assets/blog-ai-finance.jpg';
-import blogImage5 from '@/assets/blog-smart-restaurant.jpg';
-import blogImage6 from '@/assets/blog-ai-education.jpg';
+import { blogArticles } from '@/data/blogData';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -358,25 +353,29 @@ const Index = () => {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {[blogImage1, blogImage2, blogImage3, blogImage4, blogImage5, blogImage6].map((image, index) => (
-              <article key={index} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
-                <div className="h-48 overflow-hidden">
-                  <img src={image} alt={t.blog.articles[index].title} className="w-full h-full object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-maia-blue mb-3">{t.blog.articles[index].title}</h3>
-                  <p className="text-gray-600 mb-4">{t.blog.articles[index].description}</p>
-                  <Button variant="outline" className="border-maia-blue text-maia-blue hover:bg-maia-blue hover:text-white">
-                    {t.blog.cta}
-                  </Button>
-                </div>
-              </article>
+            {blogArticles.slice(0, 3).map((article, index) => (
+              <Link key={article.slug} to={`/blog/${article.slug}`}>
+                <article className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                  <div className="h-48 overflow-hidden">
+                    <img src={article.image} alt={article.title[language]} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-maia-blue mb-3">{article.title[language]}</h3>
+                    <p className="text-gray-600 mb-4">{article.excerpt[language]}</p>
+                    <span className="text-maia-blue font-semibold">
+                      {t.blog.cta} →
+                    </span>
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
           <div className="text-center">
-            <Button size="lg" className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl">
-              {t.blog.ctaAll}
-            </Button>
+            <Link to="/blog">
+              <Button size="lg" className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl">
+                {t.blog.ctaAll}
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
