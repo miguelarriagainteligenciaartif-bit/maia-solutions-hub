@@ -51,7 +51,7 @@ const CasosReales = () => {
             <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-44">
               <h2 id={`${id}-title`} className="text-2xl sm:text-3xl font-bold text-maia-blue mb-3">{title}</h2>
               <p className="text-lg text-foreground mb-6">{line}</p>
-              <video controls playsInline preload="metadata" className="aspect-video w-full rounded-lg border border-border bg-black">
+              <video controls playsInline preload="metadata" className="aspect-[9/16] w-full max-w-[400px] mx-auto rounded-lg border border-border bg-black">
                 <source src={video} type="video/mp4" />
               </video>
             </section>
