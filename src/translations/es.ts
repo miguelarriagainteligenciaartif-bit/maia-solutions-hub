@@ -185,7 +185,9 @@ export const es = {
     title: "Tu competencia ya está implementando IA.",
     subtitle: "¿Cuánto tiempo puedes permitirte esperar?",
     cta: "Solicita tu auditoría gratuita",
-    phone: "O llámanos directamente: +1 (XXX) XXX-XXXX | WhatsApp disponible"
+    phoneLabel: "O llámanos directamente:",
+    phone: "+34 659 597 995",
+    whatsapp: "WhatsApp disponible"
   },
   faq: {
     title: "Preguntas Frecuentes",

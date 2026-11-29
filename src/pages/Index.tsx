@@ -443,7 +443,22 @@ const Index = () => {
             </Button>
           </Link>
           <p className="text-blue-300/70 text-sm mt-6">
-            {t.ctaFomo.phone}
+            {t.ctaFomo.phoneLabel}{" "}
+            <a
+              href="tel:+34659597995"
+              className="text-white font-semibold hover:underline transition-colors"
+            >
+              {t.ctaFomo.phone}
+            </a>
+            {" | "}
+            <a
+              href="https://wa.me/34659597995"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white font-semibold hover:underline transition-colors"
+            >
+              {t.ctaFomo.whatsapp}
+            </a>
           </p>
         </div>
       </section>

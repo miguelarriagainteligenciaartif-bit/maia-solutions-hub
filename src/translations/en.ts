@@ -185,7 +185,9 @@ export const en = {
     title: "Your competitors are already implementing AI.",
     subtitle: "How long can you afford to wait?",
     cta: "Request your free audit",
-    phone: "Or call us directly: +1 (XXX) XXX-XXXX | WhatsApp available"
+    phoneLabel: "Or call us directly:",
+    phone: "+34 659 597 995",
+    whatsapp: "WhatsApp available"
   },
   footer: {
     description: "Strategic AI Consulting for Enterprises",
