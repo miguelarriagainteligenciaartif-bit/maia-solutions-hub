@@ -387,44 +387,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-maia-blue mb-6">
-              {t.testimonials.title}
-            </h2>
-            <p className="text-xl md:text-2xl text-gray-700 font-medium">
-              {t.testimonials.subtitle}
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {t.testimonials.items.map((testimonial, index) => (
-              <div key={index} className="bg-maia-gradient rounded-2xl p-8 shadow-lg">
-                <p className="text-gray-700 text-lg mb-6 italic">"{testimonial.quote}"</p>
-                <div className="flex items-center">
-                  <div className="w-12 h-12 bg-maia-blue text-white rounded-full flex items-center justify-center font-bold mr-4">
-                    {testimonial.initials}
-                  </div>
-                  <div>
-                    <p className="font-bold text-maia-blue">{testimonial.author}</p>
-                    <p className="text-gray-600 text-sm">{testimonial.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center">
-            <h3 className="text-2xl font-bold text-maia-blue mb-6">{t.testimonials.cta}</h3>
-            <Link to="/contacto">
-              <Button size="lg" className="bg-maia-blue hover:bg-maia-blue-dark text-white px-8 py-4 text-xl font-semibold rounded-xl">
-                {t.testimonials.ctaButton}
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* CTA FOMO Section */}
       <section className="py-20 px-6 bg-blue-950">
         <div className="max-w-4xl mx-auto text-center">

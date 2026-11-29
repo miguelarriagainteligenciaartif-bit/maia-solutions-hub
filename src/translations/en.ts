@@ -156,28 +156,6 @@ export const en = {
     ctaAll: "Explore all articles"
   },
   testimonials: {
-    title: "Real Results from Our Clients",
-    subtitle: "Companies already operating with MAIA's AI systems",
-    items: [
-      {
-        quote: "MAIA's customer support system reduced our wait times by 85% and pushed CSAT to record levels. All without expanding headcount.",
-        author: "María González",
-        role: "Director of Operations, TechSolutions",
-        initials: "MG"
-      },
-      {
-        quote: "Since MAIA operates our sales pipeline, the Lead-to-Deal ratio improved 150% and CAC dropped by half in just 3 months.",
-        author: "Carlos Ruiz",
-        role: "CEO, InnovateCorp",
-        initials: "CR"
-      },
-      {
-        quote: "MAIA fully automated our Level 1 internal support. We've freed over 400 hours/month of senior talent now dedicated to strategic projects.",
-        author: "Ana López",
-        role: "Director of Operations, GlobalCorp",
-        initials: "AL"
-      }
-    ],
     cta: "Ready to optimize your operations like them?",
     ctaButton: "Get a free operations audit"
   },

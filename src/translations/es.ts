@@ -156,28 +156,6 @@ export const es = {
     ctaAll: "Explora todos los artículos"
   },
   testimonials: {
-    title: "Resultados reales de nuestros clientes",
-    subtitle: "Empresas que ya operan con sistemas de IA de MAIA",
-    items: [
-      {
-        quote: "El sistema de atención al cliente de MAIA redujo nuestros tiempos de espera un 85% y elevó el CSAT a niveles récord. Todo sin ampliar plantilla.",
-        author: "María González",
-        role: "Directora de Operaciones, TechSolutions",
-        initials: "MG"
-      },
-      {
-        quote: "Desde que MAIA opera nuestro pipeline comercial, el ratio Lead-to-Deal ha mejorado un 150% y el CAC se ha reducido a la mitad en solo 3 meses.",
-        author: "Carlos Ruiz",
-        role: "CEO, InnovateCorp",
-        initials: "CR"
-      },
-      {
-        quote: "MAIA automatizó por completo nuestro soporte interno de Nivel 1. Hemos liberado más de 400 horas/mes de talento senior que ahora se dedica a proyectos estratégicos.",
-        author: "Ana López",
-        role: "Directora de Operaciones, GlobalCorp",
-        initials: "AL"
-      }
-    ],
     cta: "¿Listo para optimizar tu operativa como ellos?",
     ctaButton: "Audita tu operativa gratis"
   },
