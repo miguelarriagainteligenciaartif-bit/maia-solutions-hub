@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Videos reales de casos (superan el límite de 10 MB por archivo en Git; se sirven desde public/videos/)
+public/videos/

@@ -8,10 +8,10 @@ import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 
 const cases = [
-  { id: 'cocina', title: 'Cocina a medida', line: 'Visualización de una cocina a medida.' },
-  { id: 'suelo', title: 'Suelo', line: 'Visualización de un suelo.' },
-  { id: 'terraza', title: 'Terraza', line: 'Visualización de una terraza.' },
-  { id: 'cardon', title: 'Casa del Cardón', line: 'Visualización de la Casa del Cardón.' },
+  { id: 'cocina', title: 'Cocina a medida', line: 'Visualización de una cocina a medida.', video: '/videos/MAIA_03_Cocina_Proceso.mp4' },
+  { id: 'suelo', title: 'Suelo', line: 'Visualización de un suelo.', video: '/videos/MAIA_05_Arriaga_Suelo.mp4' },
+  { id: 'terraza', title: 'Terraza', line: 'Visualización de una terraza.', video: '/videos/MAIA_02_Terraza_Proceso.mp4' },
+  { id: 'cardon', title: 'Casa del Cardón', line: 'Visualización de la Casa del Cardón.', video: '/videos/MAIA_04_Cardon_Proceso.mp4' },
 ];
 
 const CasosReales = () => {
@@ -47,14 +47,13 @@ const CasosReales = () => {
           </div>
         </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12 sm:space-y-16">
-          {cases.map(({ id, title, line }) => (
+          {cases.map(({ id, title, line, video }) => (
             <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-44">
               <h2 id={`${id}-title`} className="text-2xl sm:text-3xl font-bold text-maia-blue mb-3">{title}</h2>
               <p className="text-lg text-foreground mb-6">{line}</p>
-              {/* Replace the contents with a YouTube iframe only when a video is supplied. */}
-              <div className="aspect-video w-full rounded-lg border border-border bg-maia-gradient flex items-center justify-center">
-                <span className="text-lg sm:text-xl text-maia-blue font-semibold">Vídeo próximamente</span>
-              </div>
+              <video controls playsInline preload="metadata" className="aspect-video w-full rounded-lg border border-border bg-black">
+                <source src={video} type="video/mp4" />
+              </video>
             </section>
           ))}
         </div>
