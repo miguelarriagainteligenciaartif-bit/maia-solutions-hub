@@ -5,6 +5,7 @@ import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import Footer from '@/components/Footer';
+import RealCasesLink from '@/components/RealCasesLink';
 import { useBlogArticles } from '@/hooks/useBlogArticles';
 import { ArrowLeft } from 'lucide-react';
 
@@ -26,7 +27,8 @@ const Blog = () => {
             />
             <span className="text-xl font-bold text-maia-blue">MAIA</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-end flex-wrap gap-2 sm:gap-4">
+            <RealCasesLink />
             <LanguageSelector />
             <Link to="/">
               <Button variant="ghost" size="sm" className="text-maia-blue">

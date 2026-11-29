@@ -10,6 +10,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { es } from '@/translations/es';
 import { en } from '@/translations/en';
 import { LanguageSelector } from '@/components/LanguageSelector';
+import RealCasesLink from '@/components/RealCasesLink';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Footer from '@/components/Footer';
 import TradingShowcase from '@/components/TradingShowcase';
@@ -65,6 +66,7 @@ const Index = () => {
             />
           </div>
           <div className="flex items-center justify-end gap-2 sm:gap-4 flex-wrap">
+            <RealCasesLink />
             <LanguageSelector />
             <Link to="/contacto">
               <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-3 sm:px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center leading-tight">

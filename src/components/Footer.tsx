@@ -25,6 +25,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/casos-reales" className="hover:underline transition-colors">
+                  {t.footer.links.realCases}
+                </Link>
+              </li>
+              <li>
                 <Link to="/beneficios" className="hover:text-white transition-colors">
                   {t.footer.links.benefits}
                 </Link>

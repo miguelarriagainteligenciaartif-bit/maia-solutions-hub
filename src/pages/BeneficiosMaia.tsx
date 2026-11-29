@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Clock, Zap, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import RealCasesLink from '@/components/RealCasesLink';
 
 const BeneficiosMaia = () => {
   return (
@@ -31,11 +32,14 @@ const BeneficiosMaia = () => {
           </div>
 
           {/* CTA Button */}
+          <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <RealCasesLink />
           <Link to="/contacto">
             <Button className="bg-maia-blue hover:bg-maia-blue-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
               Solicita tu demo gratuita
             </Button>
           </Link>
+          </div>
         </div>
       </header>
 

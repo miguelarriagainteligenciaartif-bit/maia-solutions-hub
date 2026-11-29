@@ -194,6 +194,7 @@ export const en = {
     rights: "All rights reserved.",
     links: {
       agents: "Use Cases",
+      realCases: "Real cases",
       benefits: "Benefits",
       contact: "Contact",
       privacy: "Privacy Policy"

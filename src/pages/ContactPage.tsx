@@ -18,6 +18,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
+import RealCasesLink from '@/components/RealCasesLink';
 
 const contactSchema = z.object({
   name: z.string().min(1, 'El nombre es obligatorio'),
@@ -147,7 +148,8 @@ const ContactPage = () => {
 
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-end">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-end gap-4 flex-wrap">
+          <RealCasesLink />
           <Link to="/">
             <Button variant="outline" className="flex items-center gap-2">
               <ArrowLeft className="w-4 h-4" />

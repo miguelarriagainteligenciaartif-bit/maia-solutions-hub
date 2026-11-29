@@ -231,6 +231,7 @@ export const es = {
     rights: "Todos los derechos reservados.",
     links: {
       agents: "Casos de uso",
+      realCases: "Casos reales",
       benefits: "Beneficios",
       contact: "Contacto",
       privacy: "Política de Privacidad"

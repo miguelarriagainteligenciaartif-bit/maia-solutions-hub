@@ -8,6 +8,7 @@ import inventoryAgent from '@/assets/agent-inventory.jpg';
 import analyticsAgent from '@/assets/agent-analytics.jpg';
 import salesAgent from '@/assets/agent-sales.jpg';
 import hrAgent from '@/assets/agent-hr.jpg';
+import RealCasesLink from '@/components/RealCasesLink';
 
 const AgentsGallery = () => {
   const navigate = useNavigate();
@@ -71,14 +72,17 @@ const AgentsGallery = () => {
       {/* Header */}
       <header className="py-8 px-6 border-b border-border/50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between gap-4 mb-6">
           <Button
             onClick={() => navigate('/')}
             variant="ghost"
-            className="mb-6 font-montserrat"
+            className="font-montserrat"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Volver a MAIA
           </Button>
+          <RealCasesLink />
+          </div>
           
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-montserrat font-bold text-foreground mb-4">
