@@ -12,6 +12,7 @@ const cases = [
   { id: 'suelo', title: 'Suelo', line: 'Visualización de un suelo.', video: '/videos/MAIA_05_Arriaga_Suelo.mp4' },
   { id: 'terraza', title: 'Terraza', line: 'Visualización de una terraza.', video: '/videos/MAIA_02_Terraza_Proceso.mp4' },
   { id: 'cardon', title: 'Casa del Cardón', line: 'Visualización de la Casa del Cardón.', video: '/videos/MAIA_04_Cardon_Proceso.mp4' },
+  { id: 'dormitorio', title: 'Dormitorio', line: 'Visualización del proceso de diseño de un dormitorio.', video: '/videos/MAIA_06_Dormitorio_Proceso.mp4' },
 ];
 
 const CasosReales = () => {
