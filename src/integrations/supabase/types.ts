@@ -30,6 +30,7 @@ export type Database = {
           title_en: string
           title_es: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           content_en?: string[]
